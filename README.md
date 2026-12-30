@@ -2,9 +2,9 @@
 
 A simulated Franka Panda follows language instructions to pick up objects and place them in a basket. A fine-tuned **SmolVLA** proposes actions, a learned model predicts how each grasp will move the object, and feedback rules adjust the motion. The final system succeeded in **628 of 640 trials (98.13%)** on five transfer objects in MuJoCo.
 
-[![Watch the 78-second demo of a simulated Panda arm picking up objects, with matched comparisons of failed and successful grasps](docs/media/demo-poster.jpg)](docs/media/smolvla-demo.mp4)
+[![Watch the 78-second demo of a simulated Panda arm picking up objects, with matched comparisons of failed and successful grasps](docs/media/demo-poster.jpg)](https://mccree0919.github.io/smolvla-pick-and-place/)
 
-[Watch or download the MP4](docs/media/smolvla-demo.mp4) · [Demo chapters](docs/demo/README.md) · [Experiment data](evidence/README.md) · [中文实验记录](README.zh-CN.md)
+[Watch the 78-second demo](https://mccree0919.github.io/smolvla-pick-and-place/) · [Demo chapters](docs/demo/README.md) · [Experiment data](evidence/README.md) · [中文实验记录](README.zh-CN.md)
 
 ## What changed the outcome?
 

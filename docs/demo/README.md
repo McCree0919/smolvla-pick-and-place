@@ -1,8 +1,8 @@
 # Pick and place in 78 seconds
 
-[![Play the SmolVLA demo](../media/demo-poster.jpg)](../media/smolvla-demo.mp4)
+[![Play the SmolVLA demo](../media/demo-poster.jpg)](https://mccree0919.github.io/smolvla-pick-and-place/)
 
-[Download the video](../media/smolvla-demo.mp4) · [Trial IDs and trace hashes](clips.json) · [Experiment tables](../../evidence/README.md) · [Project overview](../../README.md)
+[Watch or download the video](https://mccree0919.github.io/smolvla-pick-and-place/) · [Trial IDs and trace hashes](clips.json) · [Experiment tables](../../evidence/README.md) · [Project overview](../../README.md)
 
 The silent film uses English captions and MuJoCo replays of 13 selected trials. In each split screen the left and right controllers start from the same state with the same policy checkpoint. The captions report the full test counts for the indicated object or panel. Each shot illustrates a mechanism and is only one example.
 

@@ -1,6 +1,6 @@
 # SmolVLA 操作实验室 · 早期实验与本地环境
 
-[English overview](README.md) · [演示视频](docs/media/smolvla-demo.mp4) · [第 8–10 阶段结果和复核方法](evidence/README.md)
+[English overview](README.md) · [演示视频](https://mccree0919.github.io/smolvla-pick-and-place/) · [第 8–10 阶段结果和复核方法](evidence/README.md)
 
 本页保留原单任务和第 4–6C 阶段的实验记录。下文的 `runs/` 路径指向本地运行归档。仓库只附少量早期记录，未包含完整轨迹、策略权重和本机报告。当前版本的评估与局限见英文主页。
 
