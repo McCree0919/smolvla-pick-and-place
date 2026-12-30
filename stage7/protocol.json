@@ -1,0 +1,107 @@
+{
+  "name": "Stage 7 | independent fixed-control comparison",
+  "version": 1,
+  "scope": "One local RTX 5080 and host CPU. Simulation only. No external compute. All findings conditional on the two fixed SmolVLA checkpoints, task definitions, crop priors, menu and 280-step cap.",
+  "origin": "Frozen Stage 6C 5d91de1; baseline option 2 from stage6.options with default heuristic downstream. 945 of 960 is the historical reference only.",
+  "development": {
+    "master_seed": 970710,
+    "rows_per_task": 56,
+    "fit": [
+      0,
+      31
+    ],
+    "validation": [
+      32,
+      39
+    ],
+    "pilot": [
+      40,
+      55
+    ],
+    "policy": 42,
+    "source": "Original 10 object tasks only. No Stage 6 scored episodes used as new training or tuning samples. Development numbers never count toward confirmation. Existing Stage 6B placement weights can be reused as previously trained."
+  },
+  "paired": {
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "seeds": [
+      42,
+      137
+    ],
+    "steps": 280,
+    "max_block": 50,
+    "hz": 20,
+    "reset_seed": 1000,
+    "warmup": 10,
+    "noise": "seed + task*1000000 + physical_row*10000 + absolute_control_step",
+    "success": "Native simulator terminal success, including first successful contact on platform, no dwell requirement. All matched episodes count, no rejection by controller score."
+  },
+  "confirmation": {
+    "master_seed": 970721,
+    "bank": "rep1",
+    "per_task": 112,
+    "rows_inclusive": {
+      "clean": [
+        0,
+        63
+      ],
+      "delay": [
+        0,
+        63
+      ],
+      "random": [
+        64,
+        79
+      ],
+      "object": [
+        80,
+        95
+      ],
+      "platform": [
+        96,
+        111
+      ]
+    },
+    "primary": [
+      "clean",
+      "delay"
+    ],
+    "secondary": [
+      "random",
+      "object",
+      "platform"
+    ],
+    "description": "Ten source tasks with 64 distinct native layouts each in both nominal close and 14-step first-close delay, repeated on two checkpoints, 2560 paired cases per method. Three separate panels, each uses 16 other layouts per task and both checkpoints, 320 paired cases per panel and method. Secondary panels are descriptive, omitted from primary decision.",
+    "disturbance": "Area-uniform 32 mm disk around the native target position plus uniform integer initial closure latency 0..18 inclusive using a separate random stream per start. Neither shift nor latency provided at inference.",
+    "object": "Five physically new robosuite meshes, each in two source scenes. Never fit on their rollouts. Evaluate as five mesh groups. Same location hint by source scene for every arm, explicit actual object text. Unknown foundation model exposure.",
+    "platform": "Actual platform instead of basket. On predicate in place of In, instruction names the new relation. Evaluate all 10 source objects. No retraining.",
+    "exclusions": "Only stage6c.draw raw reset reasons. Redraw and replay every initial observation twice. Any invalid warmup, duplicate with historical or development layouts or state mismatch stops the bank, never replace according to results."
+  },
+  "inference": {
+    "unit": "Joint exchange of method labels for all four paired outcomes for each task/start, exact count of at-least-observed signed sums under conditional exchangeability. Also report task sign flip as sensitivity and Stage 6 exact percentile 95% task-cluster interval, descriptive on the fixed ten tasks.",
+    "family": "Each successive independent confirmatory study j=1,2,... receives one-sided alpha 0.05 / 2**j. No early looks, no reuse of scored starts, no tuning on confirmation. Cumulative alpha <= 0.05. A formal claim requires ALL gates in a study, including model attribution. Do not report exploratory contrasts as confirmatory.",
+    "alpha": 0.025,
+    "primary_arm": "full",
+    "control": "fixed",
+    "learning_control": "direct",
+    "gates": [
+      "All complete and audited, all specified panels and ablations included",
+      "Strictly above the historical 945/960 on equal-weight native clean plus delay",
+      "Positive paired gains versus fixed for both seeds separately and both preassigned even and odd blocks separately",
+      "Nonnegative versus fixed in each native condition",
+      "Full minus fixed exact start-cluster p <= alpha and 95% task-cluster lower bound > 0 on primary",
+      "Full minus direct image correction without learned decisions exact start-cluster p <= alpha and 95% task-cluster lower bound > 0 on primary. This is a conjunctive co-requirement to support learned advantage."
+    ],
+    "explanatory": "Report all deltas and failures separately. No claim of individual component significance without further preplanned tests. Count transfer assets, not scene duplicates. Preserve negative study results."
+  }
+}

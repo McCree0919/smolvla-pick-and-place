@@ -1,0 +1,46 @@
+Windows LIBERO-Object, 20 Hz, ten settling steps. Integration checks, excluded from evaluation.
+Every row passed first-soft == hard == repeat-soft reset RGB/state hash checks.
+All dense and sparse chunk endpoints matched RGB/state hashes, flags and per-step state/reward bytes.
+Tasks 0 and 1: check_multi.py --tasks 0 1 --demo, random commands, seeds 1000 and 1001.
+Tasks 2..9: replay_misses.py --check, first 15 commands of first training demonstration, seed 123.
+Extra task 6 init 31: training demo 1012, seed 1000. Early terminal step in 15-action sparse chunk.
+task init reset_sha256 last_sha256 soft_reset_s dense_s sparse_s steps success instruction
+0 0 4f899ff552c9d2e96f88a47f313600b1fd2723dac33d83058607073abdd025c1 3d2537560b311987eff21dc4977eb65bad4a82e8c60cef6f539d1dec5703ec9c 0.1250 0.1639 0.1211 15 False pick up the alphabet soup and place it in the basket
+1 0 0580eb203fad6c88a9b87f7670f4ae9f191d008f79e3a3e83f287bdb1085ed1e e30c4e57fff6163c0377b1bba5b8c44d29f0df9417138dcd5ed0015d109083b8 0.1264 0.1544 0.1227 15 False pick up the cream cheese and place it in the basket
+2 0 14c947dfaff26f343f5b35f7a231c0663b43f051f8b61c94cb9d0bc78fb67a7e 1563547b0783b1dcb584a266fae08ac799eaa7e7f39c4988aab26bf8dcf07acd 0.1326 0.1645 0.1072 15 False pick up the salad dressing and place it in the basket
+3 0 882aedbaf6eebb34b67de901d3d14b7180cd068eeac5e2f990da47f9ce44447a 030dd1095d046575af7e52f0039e2990934db5c5f628fb36475bdbe174ed4952 0.1056 0.1475 0.1080 15 False pick up the bbq sauce and place it in the basket
+4 0 43cbfab7bfb74ebd761075c9e8c5f0cee992722a01eab3e631041550303a65d1 5220e45b1a86b22d7c5ea655fb60e89c69226bce9acff96475ea7949bffa8ec9 0.1112 0.1479 0.1128 15 False pick up the ketchup and place it in the basket
+5 0 e8314b5db0003653b4c60d684e0419c54f811b46cdee87cf6d6db6abfa804e3d 7f7e3dfb40f282b4d6df2ff32c7243958cc3687d6f6cb0c50484ccee03454cd4 0.1039 0.1478 0.1126 15 False pick up the tomato sauce and place it in the basket
+6 0 d879ad866193c35b5c469f29f634dac5f341b95005a311bb8e368134415fdf47 8ff0fa0cd7e865d8be5cfc660c1af1317b05a7c2ba454c509403c000f3496082 0.1108 0.1480 0.1045 15 False pick up the butter and place it in the basket
+7 0 52584354a26825224bd27ae21575f23fb80ce9baf577b0b5a4a81e35e3c3bd8d ef897ed17ca6f51e26583bbb705c59ce57cddd992c7cbd9ff4804d8c40256f24 0.1017 0.1404 0.1076 15 False pick up the milk and place it in the basket
+8 0 16d9535287963c060c717e0333631df7164d2ef23c74008fa72a03cf1267508a 6e20f6b5468fe9e0b71c6308a593b3e20653031a69698943629ae93ccda1b0d4 0.1084 0.1484 0.1036 15 False pick up the chocolate pudding and place it in the basket
+9 0 0414a29ef35f3a2b4944e2c23c9329ae622b7f77aaec038200161c34ef317cdf 02aa166db75c8aba40e8325016c3456ed17bd567e6764b4ce9dafea5efcc2ce6 0.1034 0.1483 0.1054 15 False pick up the orange juice and place it in the basket
+6 31 82c17e722f7b64650fd4ab201ec009fc7428b108585b616f4c53f066034f5e6f 879f8002565f18a1df42b659be01f22b45b4fb9b56ea9c00daa73a1160a266df 0.0921 1.3414 1.1033 141 True pick up the butter and place it in the basket
+
+Means for ten 15-step checks (seconds): soft_reset 0.1129, dense 0.1511, sparse 0.1105.
+
+Training-only replay archive verification. Incomplete = demonstration ended before a terminal state.
+replay task rows steps successes incomplete
+replay 0 4 576 4 0
+replay 1 4 529 4 0
+replay 2 4 492 2 2
+replay 3 4 524 3 1
+replay 4 4 585 2 2
+replay 5 4 548 4 0
+replay 6 4 603 4 0
+replay 7 4 534 2 2
+replay 8 4 588 4 0
+replay 9 4 649 0 4
+replay total 40 5628 29 11
+misses task rows steps successes incomplete
+misses 0 3 474 0 3
+misses 1 3 370 0 3
+misses 2 3 439 1 2
+misses 3 3 395 0 3
+misses 4 3 433 0 3
+misses 5 3 403 0 3
+misses 6 3 446 1 2
+misses 7 3 423 0 3
+misses 8 3 436 3 0
+misses 9 3 464 0 3
+misses total 30 4283 5 25

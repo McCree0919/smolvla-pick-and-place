@@ -1,0 +1,46 @@
+{
+  "task": 5,
+  "init": 19,
+  "seed": 137,
+  "arm": "heuristic",
+  "stress": false,
+  "success": true,
+  "steps": 119,
+  "trace": "traces/t5_i19_s137_heuristic.npz",
+  "trace_sha256": "d8a09af833cfe9e0b29319d8b2c7fd87399e41fcffb335b2ffdc5b122d912536",
+  "verified": true,
+  "environment_seed": 1000,
+  "action_field": "action",
+  "initial_hash": "95d9d9ffd777a64f2a9be2c9fb5e03ad1cd6f28053e4b68400c4def5fad331b1",
+  "query_steps": [
+    0,
+    20,
+    40,
+    50,
+    60,
+    70,
+    90,
+    110
+  ],
+  "exact_matches": {
+    "initial_cameras": 2,
+    "states": 120,
+    "query_camera_pairs": 8,
+    "reward": 119,
+    "done": 119,
+    "success_flags": 119
+  },
+  "video": "final_t5_i19_s137_heuristic.mp4",
+  "video_sha256": "b5dd371122addce9d4266338c848008030dbc76ac526c2138304291b1df4a039",
+  "raw_rgb_sha256_before_encoding": "315cc4915dbcb75e3048f1db21710c7c3f670b0e5c9a2b44d5c9b560958ee9f4",
+  "frames": 120,
+  "fps": 20,
+  "size": [
+    512,
+    256
+  ],
+  "left": "agentview",
+  "right": "robot0_eye_in_hand",
+  "run": "final",
+  "setup_sha256": "41d07b1f1806d780e66b8fdf9ff6adbc8be0decf177468ac97ed32be6671d97e"
+}

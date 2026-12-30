@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "candidate_sha256": "b9dce54b10656be986fa1e282196ea77d6c41a2019f458d59732473a122f7935",
+  "rollouts_sha256": {
+    "final": "9fcbc61d5bb91ce054d77842d5b42492869e3de457b1659d26d9d453b5c504d3",
+    "stress": "9ef8df54398746fdcca906e50f7a7f54cd7744d209f20f9e1dfdb633ebc50519"
+  },
+  "distinct_simulations": 1833,
+  "unique_steps": 276662,
+  "reused": 2967,
+  "logical_trials": 4800,
+  "options": {
+    "servo": {
+      "0": 960
+    },
+    "fixed": {
+      "2": 960
+    },
+    "prior": {
+      "2": 960
+    },
+    "grasp": {
+      "2": 928,
+      "3": 8,
+      "5": 12,
+      "1": 8,
+      "0": 4
+    },
+    "wam": {
+      "2": 928,
+      "3": 8,
+      "5": 12,
+      "1": 8,
+      "0": 4
+    }
+  },
+  "motions": {
+    "servo": {
+      "inactive": 960
+    },
+    "fixed": {
+      "0": 937,
+      "inactive": 23
+    },
+    "prior": {
+      "0": 937,
+      "inactive": 23
+    },
+    "grasp": {
+      "0": 939,
+      "inactive": 21
+    },
+    "wam": {
+      "0": 880,
+      "inactive": 21,
+      "1": 53,
+      "2": 5,
+      "3": 1
+    }
+  },
+  "matched_prefixes": 3840,
+  "forecasts": 960,
+  "cases": 960
+}

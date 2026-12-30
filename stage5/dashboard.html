@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmolVLA · 抓取前的最后三步</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#182f38;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:26px 34px 60px}
+header,.row,.nav,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}header{font:600 13px/1.6 ui-monospace,monospace;color:#2c6466;letter-spacing:.7px;border-bottom:1px solid #b6c9c6;padding-bottom:15px}h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,4.6vw,54px);line-height:1.24;letter-spacing:-.04em;margin:26px 0 12px}h2{font-size:24px;margin:30px 0 13px}h3{font-size:18px}p{margin:8px 0}strong,.ok{color:#006e61}.bad{color:#ae4a22}.lead{font-size:17px;max-width:920px;color:#415c62}.tab,button,select{font:inherit;border:0;padding:8px 14px;cursor:pointer;border-radius:9px;color:#345862;background:#e4ebe8}button:hover{background:#d3e8e2}select{background:white;border:1px solid #c4d6d4;max-width:100%}button.on,button.go{background:#126762;color:white}.nav{justify-content:flex-start;gap:5px;margin:16px 0}button:focus-visible{outline:3px solid #f0a96c}.hero{border-radius:16px;overflow:hidden;background:#102e39;color:white;display:grid;grid-template-columns:repeat(3,1fr)}.hero>div{padding:20px 24px}.hero b{display:block;font-size:clamp(25px,3.3vw,37px);line-height:1.42;color:#82ecce;font-variant-numeric:tabular-nums}.hero small{color:#bed5d6}.card{padding:20px;background:#fff;border-radius:16px;border:1px solid #d9e2de;margin:12px 0}.foot,small{font-size:13px;color:#526d72}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;min-width:100%;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:10px 12px;border-bottom:1px solid #e3ece8}td:first-child,th:first-child{text-align:left}thead{color:#466369;font-weight:600;background:#f4f8f7}tr.focus{background:#e3f7f0;font-weight:bold;color:#066553}tr:hover{background:#eef5f1}details{margin:16px 0 5px}summary{cursor:pointer;color:#11665f;font-weight:bold}details .scroll{max-height:420px;margin-top:12px}thead th{position:sticky;top:0;background:#eef4f2}.tag{color:#11665f;font-size:13px;letter-spacing:.4px;font-weight:700}.status{padding:14px 19px;background:#e1eeea;border-left:4px solid #26796a;margin:18px 0}.video{background:#0b2932;border-radius:10px;overflow:hidden}video{display:block;width:100%;aspect-ratio:2}.legend{justify-content:flex-start;font-size:13px}.dot{display:inline-block;width:13px;height:4px;margin-right:4px;vertical-align:middle}svg{width:100%;height:auto;display:block}.mono{font:12px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}#scrub{width:100%;accent-color:#126762}.pill{padding:2px 8px;background:#d9ede8;color:#19544c;border-radius:7px;white-space:nowrap}.counter{font-size:13px;font-variant-numeric:tabular-nums}footer{margin-top:22px;border-top:1px solid #bfcfc9;padding-top:12px}
+@media(max-width:760px){main{padding:15px}.hero,.cols{grid-template-columns:1fr}.hero>div{padding:12px 18px}.card{padding:12px}.row{gap:6px}h2{font-size:21px}.nav button{padding:6px 9px;font-size:14px}}
+</style></head>
+<body><main>
+<header><span>SMOLVLA　/　LIBERO-OBJECT</span><span>05　·　RTX 5080　/　MuJoCo</span></header>
+<h1>伸手之后，什么时候该闭爪？</h1>
+<p class="lead">让同一套 SmolVLA 操作机械臂，把指定物体放进篮子。四种控制器在相同起点上完成 960 次仿真，检验抓取前的位置校正、闭合反馈与动力学预测分别能带来多少收益。</p>
+<div id="verdict" class="status"></div>
+<div class="row"><div class="nav"><button id="bfinal">正常抓取</button><button id="bstress">延迟闭合</button><button id="bequal">等权汇总</button></div><button id="csv">导出全部回合 CSV</button></div>
+<div class="hero" id="hero"></div>
+<div class="card"><h3 id="setting"></h3><p id="net"></p><div class="scroll" id="score"></div>
+<p class="foot">胜 / 负为与简单规则成败不同的配对数。策略调用包含复用相同输入的逻辑查询。控制步包括等待、退回和超时。调用次数不能换算成系统耗时。</p></div>
+<h2>哪一部分起作用？</h2>
+<div class="card"><div id="mechanism" class="scroll"></div><p id="attrib"></p>
+<details><summary>四组的区别</summary>
+<p><b>简单规则</b>　根据 SmolVLA 预测的开合变化选择执行 10 步或 20 步。连续闭合但夹爪几乎合拢时，最多退回一次。</p>
+<p><b>只增加等待</b>　连续要求闭合 4 步后，若实测半开度仍至少 38 毫米，就暂停平移并维持闭合，等待夹爪响应。</p>
+<p><b>比例校正</b>　从初始画面和任务估计示范抓取位置。策略接近闭合时，每 3 步按位置偏差修正，闭合后等待手指收窄并试提。</p>
+<p><b>预测校正</b>　在上一组的基础上，用示范学习未来 3 步的位移。根据当前位置和上一动作的运动惯性反算动作，混合 65% 预测控制与 35% 比例控制。随后让 SmolVLA 继续搬运与投放。</p>
+</details></div>
+<div class="row"><h2>按任务拆开看</h2><select id="seed"><option value="all">两个训练种子</option><option value="42">种子 42</option><option value="137">种子 137</option></select></div>
+<div class="card"><div class="scroll" id="objects"></div><p class="foot">表中是成功数 / 回合数。种子筛选仅影响此表。两个种子同时改变训练权重与推理噪声。</p>
+<details><summary>展开当前条件下的完整配对</summary><div class="scroll" id="grid"></div><p class="foot">✓ 成功，× 超时。括号内为策略查询次数。↺ 表示退回重试。</p></details></div>
+<h2>对照回放与夹爪轨迹</h2>
+<div class="card"><div class="row"><select id="caseId"></select><button class="go" id="play">同步播放</button></div><p class="foot" id="caption"></p>
+<div class="cols" id="movie"></div>
+<div class="row"><b>夹爪半开度　·　毫米</b><span class="counter" id="time"></span></div>
+<div id="plot"></div>
+<input aria-label="仿真时间步" id="scrub" type="range" value="0" min="0" max="280">
+<div class="legend"><span><i class="dot" style="background:#c47440"></i>简单规则</span><span><i class="dot" style="background:#007c70"></i>预测校正</span><span id="events"></span></div>
+<p class="foot">两路画面分别为外部和腕部相机。按仿真时钟 20 Hz 回放，提前结束时定格。时间线可拖动。半开度是两指位置差的一半，不能单独判断是否抓对物体。各条件优先展示新增成功的例子，若有新增失败也展示首例。案例为事后选取，独立于上方的条件切换。</p></div>
+<h2>是否满足预定的稳定性要求？</h2>
+<div class="card"><div id="gates"></div><div id="strata" class="scroll"></div>
+<p class="foot">A 批使用 14、27、32 号起点，B 批使用 19、28、35。每个起点都跑两种条件，等权汇总仅代表设定的压力测试分布。置信区间按 10 个任务整组重采样，保留每个任务内的起点、种子和条件。区间由经验分布精确计算。样本量有限，区间退化为零不证明普遍等效。</p></div>
+<h2>模型和证据</h2>
+<div class="card"><p id="fit"></p><div class="scroll" id="local"></div>
+<p class="foot">表中的位置目标由示范和图像估计。距目标近不保证夹住物体。动态误差只在控制器实际执行的三步校正窗口中测量，样本相关，且两组所访问的状态可能不同。</p>
+<details><summary>实验边界与校验摘要</summary><p>两个策略均从 SmolVLA 基座微调，每个种子各训练 3,000 步。旧实验和 40 个开发回合用于设计方法，排除在这里的统计之外。全程共用 280 步预算，不重置场景。基于 100 条示范和训练图像上的固定区域，任务编号用于选择视觉模板。有限场景可能与训练布局重合，未经真实机器人与新物体验证。</p><div id="hash" class="mono"></div></details></div>
+<footer class="foot">本地可复核实验　·　通过配置、视觉输入、请求动作、实际执行动作和终止信号校验。仅视频案例做了额外逐帧仿真复放。</footer>
+</main><script>
+const D=__RESULTS__, clips=__CLIPS__;
+const labels={heuristic:"简单规则",hold:"只增加等待",servo:"比例校正",guided:"预测校正"}, methods=Object.keys(labels), names=["字母汤罐","奶油奶酪","沙拉酱","烧烤酱","番茄酱","番茄意面酱","黄油","牛奶","巧克力布丁","橙汁"];
+const captions={final:"正常抓取",stress:"延迟闭合",equal:"等权汇总"},$=k=>document.getElementById(k),pct=x=>(100*x).toFixed(1)+"%",signed=x=>(x>0?"+":"")+x.toFixed(1),ci=c=>"["+c.ci95_pp.map(signed).join(", ")+"]";
+const table=(head,rows)=>"<table><thead><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>'<tr class="'+(row[0]===labels.guided?'focus':'')+'">'+row.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+let mode="final";
+function tasks(){
+ const seed=$("seed").value,rows=D.rollouts.filter(r=>(mode==="equal"||r.condition===mode)&&(seed==="all"||r.seed==seed));
+ $("objects").innerHTML=table(["指定物体",...methods.map(k=>labels[k]),"相对规则净胜"],names.map((name,i)=>{
+ const group=methods.map(k=>rows.filter(r=>r.task===i&&r.arm===k)),hits=group.map(g=>g.filter(r=>r.success).length);
+ return [name,...hits.map((n,j)=>n+" / "+group[j].length),hits[3]-hits[0]];
+ }));
+}
+function change(k){
+ mode=k;const g=D.groups[k],a=g.arms.guided,b=g.arms.heuristic,c=g.comparisons.guided_minus_heuristic;
+ for(const n in captions)$("b"+n).className=n===k?"on":"";
+ $("hero").innerHTML=[["预测校正成功率",pct(a.success_rate),a.successes+" / "+a.n+" 回合"],["简单规则成功率",pct(b.success_rate),b.successes+" / "+b.n+" 回合"],["成功率差 · 百分点",signed(c.delta_pp),"95% 区间 "+ci(c)]].map(r=>"<div>"+r[0]+"<b>"+r[1]+"</b><small>"+r[2]+"</small></div>").join("");
+ $("setting").textContent={final:"正常条件下，夹爪直接执行请求",stress:"第一次要求闭合时，强制保持张开 14 步",equal:"两种条件各占一半，不估计真实故障频率"}[k];
+ $("net").textContent="相同起点的 "+c.n_pairs+" 对中，预测校正独赢 "+c.win+" 场，独输 "+c.loss+" 场，双方都成功 "+c.both_success+" 场，双方都失败 "+c.both_failure+" 场。";
+ $("score").innerHTML=table(["控制器","成功","成功率","胜 / 负","总调用","每场调用","每场步数"],methods.map(n=>{
+ const z=g.arms[n],v=g.comparisons[n+"_minus_heuristic"];return [labels[n],z.successes+" / "+z.n,pct(z.success_rate),v?v.win+" / "+v.loss:"—",z.total_queries,z.mean_queries.toFixed(2),z.mean_steps.toFixed(1)]}));
+ $("mechanism").innerHTML=table(["预测校正对比","胜","负","差值（百分点）","95% 区间","每场调用差"],methods.slice(0,3).map(n=>{const v=g.comparisons["guided_minus_"+n];return [labels[n],v.win,v.loss,signed(v.delta_pp),ci(v),v.delta_mean_queries.toFixed(2)]}));
+ const v=g.comparisons.guided_minus_servo;
+ $("attrib").textContent="单独加入学习得到的动力学预测，成功率变化 "+signed(v.delta_pp)+" 个百分点。"+(v.ci95_pp[0]>0?"该条件下观察到正向增益。":v.ci95_pp[1]<0?"该条件下出现退化。":"区间含零，尚不能认定预测器本身提高了成功率。");
+ const entries={};
+ for(const t of D.rollouts)if(k==="equal"||t.condition===k){const id=[captions[t.condition],names[t.task],t.init,t.seed].join(" / ");(entries[id]??={})[t.arm]=t}
+ $("grid").innerHTML=table(["条件 / 任务 / 起点 / 种子",...methods.map(n=>labels[n])],Object.entries(entries).map(([name,x])=>[name,...methods.map(n=>'<span class="'+(x[n].success?'ok':'bad')+'">'+(x[n].success?"✓":"×")+" ("+x[n].queries+") "+(x[n].retries?"↺":"")+"</span>")]));
+ tasks();
+}
+for(const k in captions)$("b"+k).onclick=()=>change(k);
+$("seed").onchange=tasks;
+const stable=D.stability;
+$("verdict").textContent=(stable.passed?"达到":"未达到")+"事前锁定的四项稳定性要求。正常条件相对规则净胜 "+stable.condition_net.final+" 场，延迟条件净胜 "+stable.condition_net.stress+" 场。";
+$("gates").innerHTML=Object.entries({strict_gain_each_condition:"正常与延迟分别有净增",nonnegative_each_condition_seed:"每个条件和种子组合均不退步",strict_gain_each_equal_block_seed:"每个起点批次与种子组合均有净增",positive_equal_ci95_lower:"等权差值的 95% 区间下界大于零"}).map(([k,s])=>'<p><span class="'+(stable.checks[k]?"ok":"bad")+'">'+(stable.checks[k]?"✓ 通过":"× 未过")+"</span>　"+s+"</p>").join("");
+$("strata").innerHTML=table(["分组","种子 42 净胜","种子 137 净胜"],[...Object.keys(captions).slice(0,2).map(n=>[captions[n],...[42,137].map(s=>stable.condition_seed_net[n+"/"+s])]),...["A","B"].map(n=>[n+" 批 · 等权",...[42,137].map(s=>stable.equal_block_seed_net[n+"/"+s])])]);
+$("fit").textContent="用 100 条训练示范拟合局部模型。在 20 条验证示范的 "+D.training.val.n+" 个窗口中，3 步末端位置平均误差为 "+D.training.val.mm.toFixed(2)+" 毫米，保持当前位置为 "+D.training.val.persistence.toFixed(2)+" 毫米。首帧抓取位置相对示范的平均偏差为 "+D.vision.target.mean_xyz_mm.toFixed(2)+" 毫米。";
+$("local").innerHTML=table(["场景","矫正回合","平均校正步数","目标距离中位数 (mm)","三步预测误差 (mm)","保持原位 (mm)"],Object.entries(D.feedback).map(([k,m])=>{const [n,v]=k.split("/");return [captions[n]+" / "+labels[v],m.n,m.mean_correction_steps.toFixed(1),m.median_goal_mm.toFixed(1),m.dynamics_mm.toFixed(2),m.stationary_mm.toFixed(2)]}));
+$("hash").innerHTML=["Protocol　"+D.protocol,...Object.keys(D.sources).map(k=>k+"　"+D.sources[k].sha256)].join("<br>");
+$("csv").onclick=()=>{
+ const keys=Object.keys(D.rollouts[0]);const data=[keys.join(","),...D.rollouts.map(r=>keys.map(k=>r[k]).join(","))].join("\r\n");
+ const a=document.createElement("a");a.download="SmolVLA_960.csv";a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+change("final");
+let clock=0,videos=[],selected=null;
+const sides=["heuristic","guided"];
+const xy=(i,v)=>[38+900*i/280,131-2.35*v];
+function tick(t,jump){
+ const i=Math.max(0,Math.min(Math.round(t),Number($("scrub").max)));
+ $("scrub").value=i;
+ $("time").textContent="第 "+i+" 步　/　"+(i/20).toFixed(2)+" 秒";
+ const x=xy(i,0)[0];$("cursor").setAttribute("x1",x);$("cursor").setAttribute("x2",x);
+ if(jump)for(const v of videos)v.currentTime=Math.min(i/20,Number.isFinite(v.duration)?v.duration:i/20);
+}
+function stop(){
+ cancelAnimationFrame(clock);
+ videos.forEach(v=>v.pause());$("play").textContent="同步播放";
+}
+function draw(){
+ stop();const c=selected=clips[Number($("caseId").value)];
+ $("caption").textContent=captions[c.split]+"　/　"+names[c.task]+"　/　初态 "+c.init+"　/　种子 "+c.seed;
+ $("movie").innerHTML=sides.map(k=>'<div><b>'+labels[k]+'</b>　<span class="'+(c[k].success?'ok':'bad')+'">'+(c[k].success?'成功':'超时')+'</span>　'+c[k].steps+' 步 · '+c[k].queries+' 次查询<div class="video"><video muted playsinline preload="auto" id="v'+k+'"></video></div></div>').join("");
+ videos=sides.map(k=>{const v=$("v"+k);v.src="data:video/mp4;base64,"+c[k].mp4;return v});
+ $("scrub").max=Math.max(c.guided.steps,c.heuristic.steps);
+ const lines=[0,20,40].map(v=>'<text x="6" y="'+(xy(0,v)[1]+4)+'">'+v+'</text><path d="M38 '+xy(0,v)[1]+'h900" stroke="#c8d8d4"/>').join("");
+ const paths=sides.map((k,i)=>'<polyline fill="none" stroke-width="2.7" stroke="'+(i?'#007c70':'#c47440')+'" points="'+c[k].gap.map((v,j)=>xy(j,v).join(",")).join(" ")+'"/>').join("");
+ const marks=c.guided.events.filter(e=>e[0]!=="wait").map(([key,t])=>'<path stroke="#678792" stroke-dasharray="3 4" d="M'+xy(t,0)[0]+' 20v111"/>').join("");
+ $("plot").innerHTML='<svg viewBox="0 0 960 160" style="font-size:14px;fill:#567078" role="img" aria-label="夹爪半开度随仿真步数变化">'+lines+marks+paths+[0,70,140,210,280].map(n=>'<text text-anchor="middle" x="'+xy(n,0)[0]+'" y="153">'+n+'</text>').join("")+'<line id="cursor" y1="14" y2="136" stroke="#132e38" stroke-width="2"/></svg>';
+ $("events").textContent=c.guided.events.filter(e=>e[0]!=="wait").map(([key,t])=>(key==="align"?"开始校正":"请求闭爪")+" "+t+" 步").join("　");
+ tick(0,false);
+}
+$("caseId").innerHTML=clips.map((c,i)=>'<option value="'+i+'">'+captions[c.split]+" · "+names[c.task]+" · "+(c.guided.success===c.heuristic.success?"结果相同":c.guided.success?"新增成功":"新增失败")+'</option>').join("");
+$("caseId").value="0";$("caseId").onchange=draw;$("scrub").oninput=()=>{stop();tick(+$("scrub").value,true)};
+$("play").onclick=async()=>{
+ if(videos.some(v=>!v.paused)){stop();return}
+ const i=Number($("scrub").value);const playFrom=i>=Number($("scrub").max)?0:i;
+ tick(playFrom,true);
+ try{
+  await Promise.all(videos.filter((v,j)=>playFrom<selected[sides[j]].steps).map(v=>v.play()));
+  $("play").textContent="暂停";
+  const animate=()=>{
+   const t=Math.max(...videos.map(v=>v.currentTime));
+   tick(t*20,false);
+   if(videos.every(v=>v.paused||v.ended)){stop();return}
+   clock=requestAnimationFrame(animate);
+  };animate();
+ }catch{stop();videos.forEach(v=>v.controls=true)}
+};
+draw();
+</script></body></html>

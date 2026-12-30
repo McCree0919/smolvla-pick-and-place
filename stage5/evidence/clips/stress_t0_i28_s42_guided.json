@@ -1,0 +1,45 @@
+{
+  "task": 0,
+  "init": 28,
+  "seed": 42,
+  "arm": "guided",
+  "stress": true,
+  "success": true,
+  "steps": 151,
+  "trace": "traces/t0_i28_s42_guided.npz",
+  "trace_sha256": "87a603ecb8d5249ba334a2a91bcf5668368458dc68acddcf40e8c518ad1a6c2e",
+  "verified": true,
+  "environment_seed": 1000,
+  "action_field": "action",
+  "initial_hash": "80df8b124bedc4ba260102fc297470c43e61615e8121f352c3bd8348a50d6e3b",
+  "query_steps": [
+    0,
+    20,
+    40,
+    82,
+    102,
+    122,
+    142
+  ],
+  "exact_matches": {
+    "initial_cameras": 2,
+    "states": 152,
+    "query_camera_pairs": 7,
+    "reward": 151,
+    "done": 151,
+    "success_flags": 151
+  },
+  "video": "stress_t0_i28_s42_guided.mp4",
+  "video_sha256": "6b375d73eeefe3a786c302cb75c3b31f0ed3361168da0b4ceb987788ac12f377",
+  "raw_rgb_sha256_before_encoding": "cc86810a25cc69340ee06d3990489b3527f5022beff54f0dc598657721694d5d",
+  "frames": 152,
+  "fps": 20,
+  "size": [
+    512,
+    256
+  ],
+  "left": "agentview",
+  "right": "robot0_eye_in_hand",
+  "run": "stress",
+  "setup_sha256": "1892f851489a8493ed8b897248d9d6ff68088f2e7977bbd6c46e09d6ee0ad39b"
+}

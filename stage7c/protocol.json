@@ -1,0 +1,97 @@
+{
+  "name": "Stage 7C | calibrated forward outcomes",
+  "sequence": 3,
+  "master_seed": 970723,
+  "design": {
+    "paired": {
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "seeds": [
+        42,
+        137
+      ],
+      "steps": 280,
+      "arms": [
+        "fixed",
+        "direct",
+        "script",
+        "prior",
+        "grasp",
+        "transport",
+        "shuffle",
+        "full"
+      ]
+    },
+    "confirmation": {
+      "bank": "runs/stage7c/bank",
+      "primary": [
+        "clean",
+        "delay"
+      ],
+      "secondary": [
+        "random",
+        "object",
+        "platform"
+      ],
+      "rows_inclusive": {
+        "clean": [
+          0,
+          95
+        ],
+        "delay": [
+          0,
+          95
+        ],
+        "random": [
+          96,
+          111
+        ],
+        "object": [
+          112,
+          127
+        ],
+        "platform": [
+          128,
+          143
+        ]
+      },
+      "per_task": 144
+    },
+    "inference": {
+      "alpha": 0.00625,
+      "primary_arm": "full",
+      "controls": [
+        "fixed",
+        "direct",
+        "script"
+      ],
+      "stability_controls": [
+        "fixed",
+        "script"
+      ],
+      "historical": [
+        945,
+        960
+      ],
+      "decision": "All primary start p <= alpha and task CI lower > 0. Strictly above historical. Stability controls require both seed and even/odd block gains > 0, both condition gains >= 0."
+    }
+  },
+  "prior_studies": "Stage 7 study 1 passed the original fixed and direct comparisons. The on-off study 2 passed the original fixed rule comparison but failed the script task interval. Keep both studies, do not pool data.",
+  "hypothesis": "A shared shrinkage factor for noisy action consequences regularizes the grasp decision. Retain scene-conditioned vertical relative position, as object height influences placement. Reuse the ensemble trained on development branches. Calibrate using developer rows 32-39 only. Retain its grid, including negative results. No confirmation outcomes in fitting, calibration or pilot.",
+  "model": "Use the full ensemble for vertical relative positions. For the other channels take 0.20 of the predicted values and 0.80 of the per-action empirical training means. Equal physical candidates at a zero correction use the centre prediction. Frozen original controller, action choices, scoring, sensors and budgets. Compare to the unregularized ensemble on matched development pilot only. The unchanged training means are a descriptive arm in formal testing.",
+  "sample": "Study 3 uses 144 fresh native layouts per task. Draw only by stage6c.draw criteria, redraw, reject entire bank on overlap or reset inconsistency, verify two resets before any policy. Physically new layouts, reuse the same transfer assets and tasks with no such assets in training. Ten tasks, 960 primary layouts times two seeds and both closure conditions. Three descriptive tests, each 160 separate layouts times two seeds.",
+  "controls": "The same eight method definitions, with calibrated forecasts for full, grasp, transport and shuffle. No observation, retry, time budget, camera, task, simulator or disturbance changes. Keep the standard 280-step limit, 50-step queries, 20 Hz, warmup 10, reset 1000, identical seed + task*1000000 + row*10000 + step rule. Identical noise indices can recur across studies. Apply the stage7 native delay and transfer transformations using the new master seed.",
+  "audit": "All 4800 paired cases and 38400 logical outcomes first. Reuse only if frozen replay invariants hold. Verify original weights, calibration and initial sensors. No interim scores, exclusions or early stopping.",
+  "inference": "Conjunction of all registered gates in design.inference with third allocation 0.05 / 2^3. Exact one-sided label exchange per physical start with 4 paired outcomes together. Task bootstrap percentile 95 percent interval with exact enumeration. Also report task sign sensitivity. Overall study success requires all comparisons, stability, historical threshold and verified audit. No pooled studies or panels. No claim of superiority to the descriptive training mean arm.",
+  "limits": "Local RTX 5080 + host CPU. Simulation only. Supplementary tasks previously evaluated in study 1, held out from training, fresh layouts, no new categories claimed."
+}

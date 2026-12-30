@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmolVLA · 世界模型能否选对抓取动作？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#182f38;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:26px 34px 60px}
+header,.row,.nav,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}header{font:600 13px/1.6 ui-monospace,monospace;color:#2c6466;letter-spacing:.7px;border-bottom:1px solid #b6c9c6;padding-bottom:15px}h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,4.6vw,54px);line-height:1.24;letter-spacing:-.04em;margin:26px 0 12px}h2{font-size:24px;margin:30px 0 13px}h3{font-size:18px}p{margin:8px 0}strong,.ok{color:#006e61}.bad{color:#ae4a22}.lead{font-size:17px;max-width:920px;color:#415c62}.tab,button,select{font:inherit;border:0;padding:8px 14px;cursor:pointer;border-radius:9px;color:#345862;background:#e4ebe8}button:hover{background:#d3e8e2}select{background:white;border:1px solid #c4d6d4;max-width:100%}button.on,button.go{background:#126762;color:white}.nav{justify-content:flex-start;gap:5px;margin:16px 0}button:focus-visible{outline:3px solid #f0a96c}.hero{border-radius:16px;overflow:hidden;background:#102e39;color:white;display:grid;grid-template-columns:repeat(3,1fr)}.hero>div{padding:20px 24px}.hero b{display:block;font-size:clamp(25px,3.3vw,37px);line-height:1.42;color:#82ecce;font-variant-numeric:tabular-nums}.hero small{color:#bed5d6}.card{padding:20px;background:#fff;border-radius:16px;border:1px solid #d9e2de;margin:12px 0}.foot,small{font-size:13px;color:#526d72}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;min-width:100%;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:10px 12px;border-bottom:1px solid #e3ece8}td:first-child,th:first-child{text-align:left}thead{color:#466369;font-weight:600;background:#f4f8f7}tr.focus{background:#e3f7f0;font-weight:bold;color:#066553}tr:hover{background:#eef5f1}details{margin:16px 0 5px}summary{cursor:pointer;color:#11665f;font-weight:bold}details .scroll{max-height:420px;margin-top:12px}thead th{position:sticky;top:0;background:#eef4f2}.tag{color:#11665f;font-size:13px;letter-spacing:.4px;font-weight:700}.status{padding:14px 19px;background:#e1eeea;border-left:4px solid #26796a;margin:18px 0}.video{background:#0b2932;border-radius:10px;overflow:hidden}video{display:block;width:100%;aspect-ratio:2}.legend{justify-content:flex-start;font-size:13px}.dot{display:inline-block;width:13px;height:4px;margin-right:4px;vertical-align:middle}svg{width:100%;height:auto;display:block}.mono{font:12px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}#scrub{width:100%;accent-color:#126762}.pill{padding:2px 8px;background:#d9ede8;color:#19544c;border-radius:7px;white-space:nowrap}.counter{font-size:13px;font-variant-numeric:tabular-nums}footer{margin-top:22px;border-top:1px solid #bfcfc9;padding-top:12px}
+@media(max-width:760px){main{padding:15px}.hero,.cols{grid-template-columns:1fr}.hero>div{padding:12px 18px}.card{padding:12px}.row{gap:6px}h2{font-size:21px}.nav button{padding:6px 9px;font-size:14px}}
+</style></head>
+<body><main>
+<header><span>SMOLVLA　/　LIBERO-OBJECT</span><span>06　·　RTX 5080　/　MuJoCo</span></header>
+<h1>世界模型能选对抓取动作吗？</h1>
+<p class="lead">同一台仿真机械臂、同一套 SmolVLA、六种抓取方式。局部世界模型先预测物体被提起后的状态，再选一条路径执行。目标是稳定超过原比例校正，并在独立评测中超过历史成功率 97.5%。</p>
+<div id="verdict" class="status"></div>
+<div class="row"><div class="nav"><button id="bfinal">正常抓取</button><button id="bstress">延迟闭合</button><button id="bequal">等权汇总</button></div><button id="csv">导出全部回合 CSV</button></div>
+<div class="hero" id="hero"></div>
+<div class="card"><h3 id="setting"></h3><p id="net"></p><div class="scroll" id="score"></div>
+<p class="foot">胜 / 负是相对原比例校正多完成和少完成的回合数。调用计数含相同输入的缓存命中，无法推算端到端加速。</p></div>
+<h2>哪一部分起作用？</h2>
+<div class="card"><div id="mechanism" class="scroll"></div><p id="attrib"></p>
+<details><summary>四组的区别</summary>
+<p><b>原比例校正</b>　沿用上一阶段的抓取位置估计、三步比例控制和夹爪反馈。</p>
+<p><b>固定动作</b>　每次都先留 42 毫米高度，再下降闭合。在试提前再次确认手指已经收窄。</p>
+<p><b>无观测先验</b>　对每个候选动作，使用该动作在训练集中的平均结果，按相同标准计算效用。它不能根据当前场景改变选择，但执行中仍有反馈。</p>
+<p><b>世界模型</b>　根据目标物体、图像估计位置和最近四步机械臂状态，对每条动作预测接触、位移和提起后是否仍接触物体。同时考虑正常与延迟两种可能，控制器不知道哪种故障会发生。</p>
+</details></div>
+<div class="row"><h2>按任务拆开看</h2><select id="seed"><option value="all">两个训练种子</option><option value="42">种子 42</option><option value="137">种子 137</option></select></div>
+<div class="card"><div class="scroll" id="objects"></div><p class="foot">表中是成功数 / 回合数。种子筛选仅影响此表。两个种子同时改变训练权重与推理噪声。</p>
+<details><summary>展开当前条件下的完整配对</summary><div class="scroll" id="grid"></div><p class="foot">✓ 成功，× 超时。括号内为策略查询次数。↺ 表示退回重试。</p></details></div>
+<h2>对照回放与夹爪轨迹</h2>
+<div class="card"><div class="row"><select id="caseId"></select><button class="go" id="play">同步播放</button></div><p class="foot" id="caption"></p>
+<div class="cols" id="movie"></div>
+<div class="row"><b>夹爪半开度　·　毫米</b><span class="counter" id="time"></span></div>
+<div id="plot"></div>
+<input aria-label="仿真时间步" id="scrub" type="range" value="0" min="0" max="280">
+<div class="legend"><span><i class="dot" style="background:#c47440"></i>原比例校正</span><span><i class="dot" style="background:#007c70"></i>世界模型</span><span id="events"></span></div>
+<p class="foot">两路画面分别为外部和腕部相机。按仿真时钟 20 Hz 回放，提前结束时定格。时间线可拖动。半开度是两指位置差的一半，不能单独判断是否抓对物体。各条件优先展示新增成功的例子，若有新增失败也展示首例。案例为事后选取，独立于上方的条件切换。</p></div>
+<h2>是否满足预定的稳定性要求？</h2>
+<div class="card"><div id="gates"></div><div id="strata" class="scroll"></div>
+<p class="foot">A 组起点为 10、15、25、31、43，B 组为 11、16、29、39、46。分组判据分别看每个种子、每个起点组的净胜，不要求每个交叉单元都显著。区间按完整任务簇重采样，保留每个任务内所有配对。等权汇总不代表真实故障频率。只有 10 个任务，区间含零时证据不足。</p></div>
+<h2>模型和证据</h2>
+<div class="card"><p id="fit"></p><div class="scroll" id="local"></div>
+<p class="foot">开发验证使用 60 个历史前缀，每个前缀有六个候选和两种闭合条件。留存标签要求物体抬高超过 30 毫米并仍接触指垫。该标签只用于模型学习，最终成功必须把指定物体送进篮子。</p>
+<div id="counts" class="scroll"></div><p id="audit"></p>
+<details><summary>研究边界与复核记录</summary><p>动作结果模型使用局部仿真状态作为训练标签。部署时只获取合法观测。上层策略在 100 条示范上微调，两套权重各更新 3,000 步，本轮保持不变。已知十个物体、固定相机和人工选定的图像区域限制了泛化。测评起点未用于此前策略评测，可能与示范布局重合。没有真实机械臂数据。</p><div id="hash" class="mono"></div></details></div>
+<footer class="foot">本地可复核实验　·　通过配置、视觉输入、请求动作、实际执行动作和终止信号校验。仅视频案例做了额外逐帧仿真复放。</footer>
+</main><script>
+const D=__RESULTS__, clips=__CLIPS__;
+const labels={servo:"原比例校正",fixed:"固定动作",prior:"无观测先验",wam:"世界模型"}, methods=Object.keys(labels), names=["字母汤罐","奶油奶酪","沙拉酱","烧烤酱","番茄酱","番茄意面酱","黄油","牛奶","巧克力布丁","橙汁"];
+const captions={final:"正常抓取",stress:"延迟闭合",equal:"等权汇总"},$=k=>document.getElementById(k),pct=x=>(100*x).toFixed(2)+"%",signed=x=>(x>0?"+":"")+x.toFixed(2),ci=c=>"["+c.ci95_pp.map(signed).join(", ")+"]";
+const table=(head,rows)=>"<table><thead><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>'<tr class="'+(row[0]===labels.wam?'focus':'')+'">'+row.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+let mode="final";
+function tasks(){
+ const seed=$("seed").value,rows=D.rollouts.filter(r=>(mode==="equal"||r.condition===mode)&&(seed==="all"||r.seed==seed));
+ $("objects").innerHTML=table(["指定物体",...methods.map(k=>labels[k]),"模型净胜"],names.map((name,i)=>{
+ const group=methods.map(k=>rows.filter(r=>r.task===i&&r.arm===k)),hits=group.map(g=>g.filter(r=>r.success).length);
+ return [name,...hits.map((n,j)=>n+" / "+group[j].length),hits[3]-hits[0]];
+ }));
+}
+function change(k){
+ mode=k;const g=D.groups[k],a=g.arms.wam,b=g.arms.servo,c=g.comparisons.wam_minus_servo;
+ for(const n in captions)$("b"+n).className=n===k?"on":"";
+ $("hero").innerHTML=[["世界模型成功率",pct(a.success_rate),a.successes+" / "+a.n+" 回合"],["原比例校正成功率",pct(b.success_rate),b.successes+" / "+b.n+" 回合"],["成功率差 · 百分点",signed(c.delta_pp),"95% 区间 "+ci(c)]].map(r=>"<div>"+r[0]+"<b>"+r[1]+"</b><small>"+r[2]+"</small></div>").join("");
+ $("setting").textContent={final:"正常条件下，夹爪直接执行请求",stress:"第一次要求闭合时，强制保持张开 14 步",equal:"两种条件各占一半，不估计真实故障频率"}[k];
+ $("net").textContent="相同起点的 "+c.n_pairs+" 对中，世界模型独赢 "+c.win+" 场，独输 "+c.loss+" 场，双方都成功 "+c.both_success+" 场，双方都失败 "+c.both_failure+" 场。";
+ $("score").innerHTML=table(["控制器","成功","成功率","胜 / 负","总调用","每场调用","每场步数"],methods.map(n=>{
+ const z=g.arms[n],v=g.comparisons[n+"_minus_servo"];return [labels[n],z.successes+" / "+z.n,pct(z.success_rate),v?v.win+" / "+v.loss:"—",z.total_queries,z.mean_queries.toFixed(2),z.mean_steps.toFixed(1)]}));
+ $("mechanism").innerHTML=table(["世界模型对比","胜","负","差值（百分点）","95% 区间","每场调用差"],methods.slice(0,3).map(n=>{const v=g.comparisons["wam_minus_"+n];return [labels[n],v.win,v.loss,signed(v.delta_pp),ci(v),v.delta_mean_queries.toFixed(2)]}));
+ const v=g.comparisons.wam_minus_prior,w=g.comparisons.wam_minus_fixed;
+ $("attrib").textContent="世界模型对无观测先验的成功率差为 "+signed(v.delta_pp)+" 个百分点，对固定动作为 "+signed(w.delta_pp)+" 个百分点。"+(Math.min(v.ci95_pp[0],w.ci95_pp[0])>0?"两个对比的区间下界都高于零。":"还没有同时证明世界模型优于这两种更简单的选择方法。");
+ const entries={};
+ for(const t of D.rollouts)if(k==="equal"||t.condition===k){const id=[captions[t.condition],names[t.task],t.init,t.seed].join(" / ");(entries[id]??={})[t.arm]=t}
+ $("grid").innerHTML=table(["条件 / 任务 / 起点 / 种子",...methods.map(n=>labels[n])],Object.entries(entries).map(([name,x])=>[name,...methods.map(n=>'<span class="'+(x[n].success?'ok':'bad')+'">'+(x[n].success?"✓":"×")+" ("+x[n].queries+") "+(x[n].retries?"↺":"")+"</span>")]));
+ tasks();
+}
+for(const k in captions)$("b"+k).onclick=()=>change(k);
+$("seed").onchange=tasks;
+const stable=D.stability;
+$("verdict").textContent=(stable.passed?"达到":"未达到")+"预定的全部稳定性要求。世界模型相对原比例校正，正常条件净胜 "+stable.condition_net.final+" 场，延迟条件净胜 "+stable.condition_net.stress+" 场。";
+$("gates").innerHTML=Object.entries({above_historical_97_5:"等权成功率高于 97.5%",strict_gain_each_seed:"两个模型种子均净胜",strict_gain_each_block:"两个起点组均净胜",nonnegative_each_condition:"正常和延迟条件下均未退步",positive_equal_ci95_lower:"配对差值的 95% 区间下界大于零"}).map(([k,s])=>'<p><span class="'+(stable.checks[k]?"ok":"bad")+'">'+(stable.checks[k]?"✓ 通过":"× 未过")+"</span>　"+s+"</p>").join("");
+const delta=(g,s)=>g.by_seed[s].comparisons.wam_minus_servo;
+const net=(g,s)=>delta(g,s).win-delta(g,s).loss;
+$("strata").innerHTML=table(["分组","种子 42 净胜","种子 137 净胜"],[...["final","stress"].map(n=>[captions[n],...[42,137].map(s=>net(D.groups[n],s))]),...["A","B"].map(n=>[n+" 组 · 等权",...[42,137].map(s=>net(D.groups.equal.by_block[n],s))])]);
+const val=D.fit.validation;
+$("fit").textContent="8 个小型网络共 "+D.fit.refit.parameters.toLocaleString()+" 个参数。正式模型在 "+D.fit.prefixes+" 个起点的 "+D.fit.branches.toLocaleString()+" 组动作结果上拟合。下表是重新拟合前的独立开发验证，误差越低越好。";
+$("local").innerHTML=table(["开发验证","闭合位置误差 (mm)","交回时物体误差 (mm)","抬升后物体误差 (mm)","留存均方误差"],[["model","完整预测"],["shuffled_options","错配动作"],["no_context","无观测先验"],["action_average","混合各动作预测"]].map(([id,name])=>[name,...["close_mm","handoff_mm","lifted_mm","retention_mse"].map(k=>val[id][k].toFixed(k==="retention_mse"?4:2))]));
+const optNames=["原比例控制","原路径加试提检查","预留 42 mm","预留 77 mm","预留 54 mm · 目标升 9 mm","预留 20 mm · 目标降 7 mm"];
+$("counts").innerHTML=table(["各动作的选择次数",...methods.map(k=>labels[k])],optNames.map((s,i)=>[s,...methods.map(k=>D.audit.options[k][i]||0)]));
+$("audit").textContent="在 "+D.audit.cases+" 个配对单元中，四组共 "+D.audit.logical_trials.toLocaleString()+" 条计分记录。实际执行了 "+D.audit.distinct_simulations+" 次独立仿真，其余 "+D.audit.reused+" 条经逐步核对，动作和反馈时点完全一致，共用同一条轨迹。";
+$("hash").innerHTML=["Protocol　"+D.protocol,...Object.keys(D.sources).map(k=>k+"　"+D.sources[k].sha256)].join("<br>");
+$("csv").onclick=()=>{
+ const keys=Object.keys(D.rollouts[0]);const data=[keys.join(","),...D.rollouts.map(r=>keys.map(k=>r[k]).join(","))].join("\r\n");
+ const a=document.createElement("a");a.download="SmolVLA_1600.csv";a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+change("equal");
+let clock=0,videos=[],selected=null;
+const sides=["servo","wam"];
+const xy=(i,v)=>[38+900*i/280,131-2.35*v];
+function tick(t,jump){
+ const i=Math.max(0,Math.min(Math.round(t),Number($("scrub").max)));
+ $("scrub").value=i;
+ $("time").textContent="第 "+i+" 步　/　"+(i/20).toFixed(2)+" 秒";
+ const x=xy(i,0)[0];$("cursor").setAttribute("x1",x);$("cursor").setAttribute("x2",x);
+ if(jump)for(const v of videos)v.currentTime=Math.min(i/20,Number.isFinite(v.duration)?v.duration:i/20);
+}
+function stop(){
+ cancelAnimationFrame(clock);
+ videos.forEach(v=>v.pause());$("play").textContent="同步播放";
+}
+function draw(){
+ stop();const c=selected=clips[Number($("caseId").value)];
+ $("caption").textContent=captions[c.split]+"　/　"+names[c.task]+"　/　初态 "+c.init+"　/　种子 "+c.seed+"　/　模型选择 · "+optNames[c.wam.option];
+ $("movie").innerHTML=sides.map(k=>'<div><b>'+labels[k]+'</b>　<span class="'+(c[k].success?'ok':'bad')+'">'+(c[k].success?'成功':'超时')+'</span>　'+c[k].steps+' 步 · '+c[k].queries+' 次查询<div class="video"><video muted playsinline preload="auto" id="v'+k+'"></video></div></div>').join("");
+ videos=sides.map(k=>{const v=$("v"+k);v.src="data:video/mp4;base64,"+c[k].mp4;return v});
+ $("scrub").max=Math.max(c.wam.steps,c.servo.steps);
+ const lines=[0,20,40].map(v=>'<text x="6" y="'+(xy(0,v)[1]+4)+'">'+v+'</text><path d="M38 '+xy(0,v)[1]+'h900" stroke="#c8d8d4"/>').join("");
+ const paths=sides.map((k,i)=>'<polyline fill="none" stroke-width="2.7" stroke="'+(i?'#007c70':'#c47440')+'" points="'+c[k].gap.map((v,j)=>xy(j,v).join(",")).join(" ")+'"/>').join("");
+ const marks=c.wam.events.filter(e=>e[0]!=="wait").map(([key,t])=>'<path stroke="#678792" stroke-dasharray="3 4" d="M'+xy(t,0)[0]+' 20v111"/>').join("");
+ $("plot").innerHTML='<svg viewBox="0 0 960 160" style="font-size:14px;fill:#567078" role="img" aria-label="夹爪半开度随仿真步数变化">'+lines+marks+paths+[0,70,140,210,280].map(n=>'<text text-anchor="middle" x="'+xy(n,0)[0]+'" y="153">'+n+'</text>').join("")+'<line id="cursor" y1="14" y2="136" stroke="#132e38" stroke-width="2"/></svg>';
+ $("events").textContent=c.wam.events.filter(e=>e[0]!=="wait").map(([key,t])=>({align:"开始校正",close:"请求闭爪",settle:"等待夹稳"}[key])+" "+t+" 步").join("　");
+ tick(0,false);
+}
+$("caseId").innerHTML=clips.map((c,i)=>'<option value="'+i+'">'+captions[c.split]+" · "+names[c.task]+" · "+(c.wam.success===c.servo.success?"结果相同":c.wam.success?"新增成功":"新增失败")+'</option>').join("");
+$("caseId").value="0";$("caseId").onchange=draw;$("scrub").oninput=()=>{stop();tick(+$("scrub").value,true)};
+$("play").onclick=async()=>{
+ if(videos.some(v=>!v.paused)){stop();return}
+ const i=Number($("scrub").value);const playFrom=i>=Number($("scrub").max)?0:i;
+ tick(playFrom,true);
+ try{
+  await Promise.all(videos.filter((v,j)=>playFrom<selected[sides[j]].steps).map(v=>v.play()));
+  $("play").textContent="暂停";
+  const animate=()=>{
+   const t=Math.max(...videos.map(v=>v.currentTime));
+   tick(t*20,false);
+   if(videos.every(v=>v.paused||v.ended)){stop();return}
+   clock=requestAnimationFrame(animate);
+  };animate();
+ }catch{stop();videos.forEach(v=>v.controls=true)}
+};
+draw();
+</script></body></html>

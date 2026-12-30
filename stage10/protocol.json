@@ -1,0 +1,30 @@
+{
+  "id": "stage10-bread-101001",
+  "run_ids": [
+    "s10a-center-101001",
+    "s10b-transit-101001",
+    "s10c-regression-101001"
+  ],
+  "policy_checkpoints": [
+    42,
+    137
+  ],
+  "master_seed": 101001,
+  "layouts_per_task": 32,
+  "delay_first_close_steps": 14,
+  "physical_tasks": [
+    1,
+    8
+  ],
+  "paired_arm_ids": [
+    "place",
+    "center",
+    "slow",
+    "both"
+  ],
+  "design": "Freeze after diagnosis of prior Stage 9 data. Use prior placement arm (no extra release pause). Only initial RGB, existing grasp estimate and feedback enter the changes. Same checkpoints, native predicate, 280-step budget and 50-step maximum query interval.",
+  "A": "Transfer tasks 1 and 8, rows 0..31. Baseline vs center only. Refine the depth X after ranking, other goal coordinates unchanged. Select compact near-square silhouettes from the first fixed image; correct a 12 to 32 mm difference.",
+  "B": "Same keys. Only limit XY transit commands to 0.60 from 0.74 in eligible cases. Primary contrast both vs center. Also run speed alone vs baseline on identical initial conditions. Do not change block budget or vertical commands.",
+  "C": "Disjoint object rows 32..63 all ten slots, native clean and first-close 14-step delay rows 64..79 all ten tasks. All four arms. Do not pool conditions. Summarize gains, losses, steps and triggered cases. Prefer the simpler change if tied.",
+  "reuse": "The place trajectory always runs from reset. Center and slow may reuse place, both may reuse center only when requests, controls, query boundaries and feedback are identical. Any mismatch requires fresh simulation. Audit after the full grid, including prefixes, query plans and identical resets. Layout-based descriptive statistics, no claim of practical stability or significance."
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "split": "final",
+    "task": 0,
+    "init": 27,
+    "seed": 42
+  },
+  {
+    "split": "stress",
+    "task": 0,
+    "init": 28,
+    "seed": 42
+  },
+  {
+    "split": "final",
+    "task": 5,
+    "init": 19,
+    "seed": 137
+  }
+]

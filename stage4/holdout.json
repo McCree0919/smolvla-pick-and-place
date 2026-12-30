@@ -1,0 +1,48 @@
+{
+  "study": "Prospective follow-up prompted by recovery interruption in the first study. Exploratory. Separate results; do not pool with the original.",
+  "tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "seeds": [
+    42,
+    137
+  ],
+  "arms": [
+    "fixed10",
+    "full",
+    "guarded",
+    "adaptive",
+    "heuristic"
+  ],
+  "reference": "full",
+  "primary": "guarded",
+  "variants": {
+    "final": {
+      "starts": [
+        37,
+        38
+      ],
+      "stress": false
+    },
+    "stress": {
+      "starts": [
+        40,
+        47
+      ],
+      "stress": true
+    }
+  },
+  "intervention": "Everything in full except veto a retreat when proposed feedback and dynamics suggest a local regrasp: open on at least five of the first ten actions, predicted half-gap at step 10 >= 17mm, predicted z at step 20 drops >= 50mm. Continue policy for 10 steps and reassess. No extra budget.",
+  "primary_measure": "Paired change in task success vs full for fresh normal starts. Secondary: change in retreats, policy queries and outcomes under the same 14-step actuator delay. Check whether the predicted self-correction helps or hurts.",
+  "other": "Same models, 280 steps, preprocessing, self-checks, absolute-time noise and controller ordering as stage4/protocol.json. Starts not used for any tuning. Exclude any old layouts from exact identity claim.",
+  "additional_controls": "Before the first follow-up rollout, add the two promising efficiency arms from the main nominal study. Replicate their query savings and describe the paired success tradeoff vs fixed10. No change to the main outcome, regrasp veto, original three arms, layouts or weights."
+}

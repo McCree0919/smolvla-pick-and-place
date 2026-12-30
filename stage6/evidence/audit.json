@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "candidate_sha256": "5cfdd222a05c7c70a4a609a247c1e428da03b8b46a4deafe2c53ce9bae480e19",
+  "rollouts_sha256": {
+    "final": "c63d8619e5a2c7362c1dde2c742d4dc7df4cfa3a2e91545e6f688e56e8418626",
+    "stress": "5d68063e163eb3fc462e4a5ed66d1c0e57a911aff77cff1130d70d73ed80d183"
+  },
+  "distinct_simulations": 764,
+  "unique_steps": 115571,
+  "reused": 836,
+  "logical_trials": 1600,
+  "options": {
+    "servo": {
+      "0": 400
+    },
+    "fixed": {
+      "2": 400
+    },
+    "prior": {
+      "1": 400
+    },
+    "wam": {
+      "0": 12,
+      "1": 368,
+      "2": 12,
+      "3": 6,
+      "4": 2
+    }
+  },
+  "matched_prefixes": 1200,
+  "forecasts": 400,
+  "cases": 400
+}

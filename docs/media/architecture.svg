@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="656" viewBox="0 0 1240 656" role="img" aria-labelledby="title desc">
+  <title id="title">Closed-loop pick and place with SmolVLA</title>
+  <desc id="desc">A fine-tuned SmolVLA policy proposes action sequences. A separate learned dynamics model predicts object motion for nine grasp candidates using the initial fixed-camera view, a task-specific reference and robot state history. Scripted control ranks grasps, adjusts approach and placement, and issues 7D actions to a simulated Franka Panda at 20 Hz. Camera observations and robot state close the loop. Paired evaluations and replay audits run offline.</desc>
+  <rect width="1240" height="656" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#102e46">
+    <text x="30" y="52" font-size="32" font-weight="700">Closed-loop pick and place</text>
+    <text x="1209" y="49" text-anchor="end" font-size="16" font-weight="700" letter-spacing="1.2" fill="#526b7e">LIBERO-OBJECT  /  MUJOCO</text>
+    <path d="M30 78H1210" stroke="#d4dfe6" stroke-width="2"/>
+
+    <!-- Online dataflow. The policy and object predictor are separate. -->
+    <g fill="none" stroke-width="2.8" stroke-linejoin="round">
+      <path d="M270 186h41M270 348h41M638 186h42M638 348h42M956 265h41" stroke="#35516b"/>
+      <path d="M1082 424v33q0 12-12 12H162q-12 0-12-12v-24" stroke="#176589"/>
+      <path d="M1160 424v84" stroke="#6e8191" stroke-dasharray="6 7"/>
+    </g>
+    <g fill="#35516b">
+      <path d="M319 186l-12-7v14zM319 348l-12-7v14zM688 186l-12-7v14zM688 348l-12-7v14zM1005 265l-12-7v14z"/>
+      <path fill="#176589" d="M150 425l-7 12h14z"/>
+      <path fill="#6e8191" d="M1160 519l-7-12h14z"/>
+    </g>
+    <rect x="410" y="451" width="421" height="36" fill="#fff"/>
+    <text x="620" y="475" text-anchor="middle" font-size="19" font-weight="700" fill="#176589">Updated camera views and robot state</text>
+    <text x="1144" y="494" text-anchor="end" font-size="16" fill="#526b7e">Saved traces</text>
+
+    <!-- Observation sources -->
+    <rect x="30" y="106" width="240" height="318" rx="16" fill="#f1f6fa" stroke="#bfceda" stroke-width="1.6"/>
+    <text x="51" y="144" font-size="15" font-weight="700" letter-spacing="1.7" fill="#45617b">INPUTS</text>
+    <g stroke="#1e5075" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M53 171h28v19H66l-8 6v-6h-5zM60 178h14M60 184h9"/>
+      <path d="M53 242h7l3-5h8l3 5h7v19H53z"/>
+      <circle cx="67" cy="251" r="5.7"/>
+      <path d="M53 321h28M53 332h28M53 343h28"/>
+      <g fill="#f1f6fa">
+        <circle cx="60" cy="321" r="3.5"/><circle cx="74" cy="332" r="3.5"/><circle cx="65" cy="343" r="3.5"/>
+      </g>
+    </g>
+    <g font-weight="700" font-size="20">
+      <text x="96" y="189">Instruction</text>
+      <text x="96" y="251">Two RGB views</text>
+      <text x="96" y="333">Robot state</text>
+    </g>
+    <g font-size="18" fill="#395571">
+      <text x="96" y="277">Fixed and wrist</text>
+      <text x="96" y="359">Hand pose and</text>
+      <text x="96" y="383">gripper opening</text>
+    </g>
+    <path d="M51 214h198M51 300h198" stroke="#cedbe5" stroke-width="1.5"/>
+
+    <!-- Learned branches -->
+    <rect x="320" y="106" width="318" height="144" rx="16" fill="#e8f7f4" stroke="#86c6ba" stroke-width="1.6"/>
+    <rect x="320" y="268" width="318" height="156" rx="16" fill="#e8f7f4" stroke="#86c6ba" stroke-width="1.6"/>
+    <g fill="#00675a" font-weight="700" font-size="15" letter-spacing="1.4">
+      <text x="342" y="139">FINE-TUNED POLICY</text>
+      <text x="342" y="301">LEARNED DYNAMICS</text>
+    </g>
+    <g font-size="25" font-weight="700" fill="#083f40">
+      <text x="342" y="173">SmolVLA · 450M</text>
+      <text x="342" y="330">Grasp forecasts</text>
+    </g>
+    <g font-size="18.5" fill="#204c4e">
+      <text x="342" y="203">Proposes a 50-step plan</text>
+      <text x="342" y="227">from both views, text and state.</text>
+      <text x="342" y="358">Uses image features and state</text>
+      <text x="342" y="382">to predict object motion for</text>
+      <text x="342" y="406">9 candidate grasp poses.</text>
+    </g>
+    <g stroke="#097965" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M560 157l8-5 8 9 9-18 9 11 8-2 9 5"/>
+      <g fill="#097965" stroke="none">
+        <circle cx="559" cy="157" r="3.4"/><circle cx="611" cy="157" r="3.4"/>
+        <circle cx="580" cy="301" r="2.8"/><circle cx="594" cy="301" r="2.8"/><circle cx="608" cy="301" r="2.8"/>
+        <circle cx="580" cy="315" r="2.8"/><circle cx="594" cy="315" r="2.8"/><circle cx="608" cy="315" r="2.8"/>
+        <circle cx="580" cy="329" r="2.8"/><circle cx="594" cy="329" r="2.8"/><circle cx="608" cy="329" r="2.8"/>
+      </g>
+      <circle cx="594" cy="315" r="7" stroke-width="2"/>
+    </g>
+
+    <!-- Scripted control -->
+    <rect x="690" y="106" width="266" height="318" rx="16" fill="#fff6e4" stroke="#e5b35b" stroke-width="1.6"/>
+    <text x="712" y="144" font-size="15" font-weight="700" letter-spacing="1.4" fill="#8c5004">SCRIPTED CONTROL</text>
+    <g font-weight="700" fill="#573704" font-size="21">
+      <text x="712" y="184">Approach</text>
+      <text x="712" y="262">Grasp</text>
+      <text x="712" y="341">Carry and place</text>
+    </g>
+    <g fill="#644819" font-size="18">
+      <text x="712" y="211">Follow or adjust the plan.</text>
+      <text x="712" y="289">Rank poses and refine X/Z.</text>
+      <text x="712" y="368">Check grip and adjust</text>
+      <text x="712" y="392">placement height.</text>
+    </g>
+    <path d="M712 232h222M712 310h222" stroke="#f0d7ac" stroke-width="1.5"/>
+
+    <!-- Simulated arm -->
+    <rect x="1006" y="106" width="204" height="318" rx="16" fill="#f1f6fa" stroke="#bfceda" stroke-width="1.6"/>
+    <text x="1108" y="144" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="1.4" fill="#45617b">SIMULATION</text>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1033 314h150" stroke="#8da6ba" stroke-width="3"/>
+      <path d="M1057 295v-39l51-63 51 26v18" fill="none" stroke="#173d59" stroke-width="26"/>
+      <path d="M1057 295v-39l51-63 51 26v18" fill="none" stroke="#d0e1ed" stroke-width="18"/>
+      <path d="M1038 312v-8l7-11h24l7 11v8z" fill="#1e496a" stroke="#173d59" stroke-width="3"/>
+      <g stroke="#173d59" stroke-width="4" fill="#fff">
+        <circle cx="1057" cy="256" r="15"/><circle cx="1108" cy="193" r="16"/><circle cx="1159" cy="219" r="12"/>
+      </g>
+      <g fill="#346080">
+        <circle cx="1057" cy="256" r="6"/><circle cx="1108" cy="193" r="7"/><circle cx="1159" cy="219" r="4.8"/>
+      </g>
+      <rect x="1136" y="237" width="46" height="13" rx="4" fill="#1f4866"/>
+      <path d="M1142 251v18h4M1176 251v18h-4" stroke="#173d59" fill="none" stroke-width="5"/>
+      <rect x="1148" y="259" width="22" height="24" rx="3" fill="#e59931" stroke="#9c5d15" stroke-width="2"/>
+      <path d="M1130 297l5 15h48l5-15" fill="#d1e7ea" stroke="#29606d" stroke-width="3"/>
+    </g>
+    <text x="1108" y="350" text-anchor="middle" font-size="22" font-weight="700">Franka Panda</text>
+    <text x="1108" y="382" text-anchor="middle" font-size="18" fill="#395571">7D actions at 20 Hz</text>
+
+    <!-- Only the saved traces enter the audit path. -->
+    <rect x="30" y="520" width="1180" height="108" rx="16" fill="#102e46"/>
+    <text x="56" y="565" font-size="22" font-weight="700" fill="#fff">Offline evaluation</text>
+    <text x="56" y="593" font-size="17.5" fill="#c4d6e2">Separate from control</text>
+    <path d="M283 542v64M585 542v64M886 542v64" stroke="#3b586e" stroke-width="1.5"/>
+    <g fill="#a5e6d9" font-size="19" font-weight="700">
+      <text x="310" y="565">Paired trials</text>
+      <text x="612" y="565">Replay checks</text>
+      <text x="913" y="565">Per-object results</text>
+    </g>
+    <g fill="#f1f7fa" font-size="17.5">
+      <text x="310" y="593">Same layouts and seeds</text>
+      <text x="612" y="593">Verify commands and timing</text>
+      <text x="913" y="593">Success rates, wins and losses</text>
+    </g>
+  </g>
+</svg>

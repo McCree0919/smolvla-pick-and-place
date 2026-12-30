@@ -1,0 +1,66 @@
+{
+  "tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "starts": [
+    34,
+    36,
+    48
+  ],
+  "seeds": [
+    42,
+    137
+  ],
+  "arms": [
+    "fixed10",
+    "fixed30",
+    "heuristic",
+    "adaptive",
+    "recovery",
+    "full"
+  ],
+  "stress": false,
+  "files": {
+    "stage4/common.py": "5fe3493d0e0e7a415332a1019f96b2874c8f72289f5c4acf2960039d8f2cb799",
+    "stage4/experiment.py": "1793385094f3344d5eed75ad2019c72ba13a05894bb4a6b3379cb6438ba67fa6",
+    "stage4/rollout.py": "61dbc02aac75b61967732cce03c9d65bed3aecdde8652862c352919982fdc851",
+    "stage4/predict.py": "5090b102dea1c98f3703bdfb9434a964e6532d351da93446c5a0cefe4ec1b923",
+    "stage4/control.py": "fe329fd1f9b57b255094b1c616ee24501bb83199125272ad0c3e8c98a824facf",
+    "stage4/world.py": "dc5904dcc6c689fa24def8a4066dcea76bd1c60d3689538cc1a4adc6ee34d0a8",
+    "stage4/observations.py": "4fac0b28f70f5eb958e65c4915b162817b5e1c646a092a2128c085ca64ae0bdf",
+    "stage4/fit.py": "9b2a1970e44d4aee33cec869de4360be7729009045a6c90353d4770c2c7f2b7e",
+    "sim/worker.py": "c5ac0178a9c6b191bfb9c83115ae5c4f89712b99d88415683fcb8b9e90594290",
+    "sim/client.py": "7a219bb50ce970b1112a9139892a0a49caa88f8f14cc2557ee386899da66d5a2",
+    "sim/multi_client.py": "911576e80e2dcb9c6afe87edd7d420780a7bcd2d7ebe750dde42b00293739528",
+    "sim/multi_worker.py": "95952ef7c8cd67b92025e37d98b5a7e823d70094cd4d2f26b470a8fde3fbe49f",
+    "data/stats.json": "d4e03a22ef5d89a910e32c233a509465ad0d265381a06745917d69fd8924a635",
+    "inference.py": "8a4d3b8159cc0f04d143709580a50575c95def4319084c47f37591529d16c99a",
+    "policy.py": "38260a41c908921755804117b2dfc0354c7fe1dc6f2cd5090cf139337c5e87ba",
+    "stage4/protocol.json": "34d56a367581865403f4ee9ef978cbdee43213b0781e097df1c2882c3811c67b"
+  },
+  "policies": {
+    "42": {
+      "path": "runs/stage4/multi/s42/step-3000/model.safetensors",
+      "sha256": "a9d8b0a8f8d667f285eed81201f5183eb2cb72356e7a5baaa9bd2e93b29e7b77"
+    },
+    "137": {
+      "path": "runs/stage4/multi/s137/step-3000/model.safetensors",
+      "sha256": "fcc4e71d4103fa112413389e727884bacc77bc83002b06e756345f8ea529d619"
+    }
+  },
+  "world": {
+    "path": "runs/stage4/world_v2/weights.pt",
+    "sha256": "2f5e5f30c1d7ec8363a09cfe08a096bde69885b15f437307277466d2b3d61bfa"
+  },
+  "device": "NVIDIA GeForce RTX 5080",
+  "formal": true
+}

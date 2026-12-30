@@ -1,0 +1,53 @@
+{
+  "task": 3,
+  "init": 38,
+  "seed": 137,
+  "arm": "guarded",
+  "stress": false,
+  "success": true,
+  "steps": 161,
+  "trace": "traces/t3_i38_s137_guarded.npz",
+  "trace_sha256": "c1181a3a6cc50039a5ee343fcfda0da9cccbeb40664fc2c1ffaef55aec4f2c2a",
+  "verified": true,
+  "environment_seed": 1000,
+  "action_field": "action",
+  "initial_hash": "80efa7fc9c43d19f81e2c8fefd7c82005d8b1c7f4e72fe91d796b278cf062a11",
+  "query_steps": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    120,
+    140,
+    150,
+    160
+  ],
+  "exact_matches": {
+    "initial_cameras": 2,
+    "states": 162,
+    "query_camera_pairs": 15,
+    "reward": 161,
+    "done": 161,
+    "success_flags": 161
+  },
+  "video": "final_t3_i38_s137_guarded.mp4",
+  "video_sha256": "a7d13bb325f06d1e2d80cc1f34ec59d250d11375dee2f693ca69092ccc9d03e4",
+  "raw_rgb_sha256_before_encoding": "7a850d6b24308c990b90ce65313fd540b98c1d7d3b4e42d3fbc5ff2f6a582700",
+  "frames": 162,
+  "fps": 20,
+  "size": [
+    512,
+    256
+  ],
+  "left": "agentview",
+  "right": "robot0_eye_in_hand",
+  "run": "final",
+  "setup_sha256": "eee97da582a481782403caa5487c45eef2e2f64fee70ba09187004afd01993e7"
+}

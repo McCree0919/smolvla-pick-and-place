@@ -1,0 +1,115 @@
+{
+  "name": "independent",
+  "tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "starts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "seeds": [
+    42,
+    137
+  ],
+  "blocks": {
+    "A": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22
+    ],
+    "B": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ]
+  },
+  "splits": [
+    "final",
+    "stress"
+  ],
+  "arms": [
+    "servo",
+    "fixed",
+    "prior",
+    "grasp",
+    "wam"
+  ],
+  "primary": "wam",
+  "reference": "servo",
+  "ablation": "fixed",
+  "reference_code": "4283232 stage5.control.Control('servo') unchanged; identical target weights and SmolVLA checkpoints, seed=checkpoint+task*1000000+init*10000+t. Same 280 steps and 50-step block cap. One forced-open window of 14 steps from first close only in stress.",
+  "design": "Conditional replication only if the frozen placement study misses its primary stability criteria. Preserve and report each earlier study. Do not pool. Ten fixed object tasks, each with 24 independently drawn initial states. All 960 paired cases per arm, with the same 280-step horizon and 14-step first-close disturbance. Local row numbers are reused to assign equal noise streams to the methods, and do not denote the original bank. No checkpoint selection or changes from these cases. No inspection of the ongoing Stage 6B scores during candidate development.",
+  "acceptance": [
+    "Strictly above 97.5% across both conditions weighted equally",
+    "Strictly positive net gain over paired servo for each checkpoint seed pooled across starts and conditions",
+    "Strictly positive net gain over paired servo for each block pooled across seeds and conditions",
+    "At least as many successes as servo in each condition",
+    "Paired task cluster percentile bootstrap 95% lower bound above zero vs servo. Report fixed and prior separately. Attribute learning advantage only where supported by paired evidence.",
+    "Assess each comparison separately. No advantage attributed to an individual component unless the paired task-cluster 95% lower bound is positive. No generalization beyond these simulated tasks. The fixed arm repeats study A, unlike the combined fixed path of study B. This replication cannot retroactively change A or B."
+  ],
+  "limits": "Success is simulator terminal success. Report honest nulls and retain all trials. Exclude development data and any troubleshooting retries of execution failures before scoring. No early selection of a checkpoint on confirmation cases.",
+  "training": "For the new grasp dynamics, use only the 280 development prefixes of Stage 6A from Stages 4 and 5. Augment short lift labels with a standardized counterfactual carry and descent. No confirmation outcomes from A or B for this new fit. The already trained Stage 6B placement predictor is frozen, with its original training history including old A servo data. Check development generalization on the same grouped historical split as Stage 6A. No B test outcomes used for selection.",
+  "groups": {
+    "servo": "Unchanged original proportional controller",
+    "fixed": "Fixed guarded 42 mm approach, unchanged downstream policy. Same strong control as 6A.",
+    "prior": "Context-free action means, same planning objectives and option sets",
+    "grasp": "New grasp planner only, unchanged downstream policy",
+    "wam": "New grasp planner and the frozen 6B placement planner"
+  },
+  "generation": {
+    "bank": "runs/stage6c/independent",
+    "seed": 85012,
+    "per_task": 24,
+    "reset_seed": 1000,
+    "exclusion": "Reject only malformed, already solved, unplaceable or duplicate raw layouts by the rules in draw.py. Reject the entire bank on integrity failure. No ranking by policy performance. Repeat native sampling bit-for-bit, verify all observations after two ten-step warmups."
+  }
+}

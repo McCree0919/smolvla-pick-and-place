@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; base-uri 'none'; form-action 'none'">
+<title>世界模型如何改变机械臂抓取与搬运 · SmolVLA 第七阶段</title>
+<style>
+:root{--ink:#172f3f;--sea:#04695a;--amber:#a34621;--paper:#f5f7f3;--rule:#d5dfdd;--pale:#e2f4ee;--dim:#4e6571;--mint:#90e9cd}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1120px,92%);margin:auto}header{background:#102d3a;color:#f5fffa;padding:30px 0}
+.tag,.head,.actions,nav,.filters,.pages{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.head,.tag{justify-content:space-between}.tag{color:var(--mint);font-weight:650;font-size:14px;letter-spacing:.05em}
+h1{font-size:clamp(26px,3.4vw,42px);line-height:1.3;letter-spacing:-.025em;margin:24px 0 6px}
+h2{font-size:clamp(21px,2.2vw,27px);line-height:1.4;margin:0 0 10px}h3{margin:20px 0 6px;font-size:18px}
+section{padding:30px 0;border-bottom:1px solid var(--rule)}p{color:var(--dim);margin:7px 0;max-width:98ch}
+section:last-child{border:none}.lead{font-size:18px;color:#d3e6e7}header p,header .small{color:#c3dade}
+.hero{display:grid;grid-template-columns:1fr 1.45fr;gap:4%;margin-top:22px;align-items:center}
+.scorebox{border-top:1px solid #54717c;padding:14px 0}.scorebox strong{display:block;color:var(--mint);font-size:clamp(40px,5vw,64px);line-height:1.15}
+#status{color:var(--mint);font-weight:700}.scorebox p span{color:#fff;white-space:nowrap}
+.figure{background:#1b3b49;padding:15px 20px;border-radius:12px}.figure b{display:block;font-size:15px}
+#forest svg{display:block;width:100%;height:auto}.small,small,footer,summary{font-size:14px;color:var(--dim)}
+nav{gap:20px;border-bottom:1px solid var(--rule);padding:17px 0;font-size:15px}a,summary{color:var(--sea);text-underline-offset:3px}
+summary{cursor:pointer;font-weight:650}details{margin:14px 0}details:last-child{margin-bottom:0}
+button,select{font:inherit;font-size:15px;color:var(--ink);border:1px solid #a2b6b4;border-radius:6px;background:white;padding:8px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true],button.strong{background:#155157;color:white;border-color:#155157}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c77217;outline-offset:2px}
+.actions,.filters{margin:12px 0}.filters{gap:15px}label{font-size:14px}label select{margin-left:6px}
+.note{padding:10px 14px;color:var(--ink);background:var(--pale);border-left:3px solid var(--sea);max-width:none;margin:14px 0}
+.scroll{overflow-x:auto;background:white;border:1px solid var(--rule);border-radius:9px;margin:12px 0}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px;text-align:right}th,td{border-bottom:1px solid #e4ebe8;padding:10px 12px}
+th{color:#415c66;background:#ebf0ee;font-weight:600;font-size:14px}th:first-child,td:first-child{text-align:left}
+tr:last-child td{border:0}tbody tr:hover td{background:#f5f8f8}tr.highlight td{background:var(--pale);font-weight:650}
+td.text{white-space:normal;min-width:185px;text-align:left;font-size:14px;color:var(--dim)}.gain{color:var(--sea)}.bad{color:var(--amber)}
+.bar{display:inline-block;width:min(13vw,150px);min-width:75px;height:9px;background:#e1e8e5;vertical-align:middle;border-radius:3px;overflow:hidden}
+.bar i{display:block;background:#728e9b;height:100%}tr.highlight .bar i{background:var(--sea)}
+.pages{justify-content:end;font-size:14px}.pages span{min-width:130px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.check{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--rule);padding:10px 0;font-size:15px}
+.check b{white-space:nowrap}.check small{display:block}.sub{letter-spacing:.03em;font-size:14px;color:var(--sea);font-weight:650;margin-bottom:6px}
+video{display:block;width:100%;max-height:70vh;margin:16px auto 0;border-radius:10px;background:#0d2532}
+code{font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere}footer{padding:18px 0 35px;border-top:1px solid var(--rule)}
+@media(max-width:800px){.hero,.pair{grid-template-columns:1fr;gap:0}.figure{padding:12px}.lead{font-size:16px}body{font-size:15px}header{padding-top:22px}.tag{font-size:12px}nav{gap:12px}.filters{gap:8px}th,td{padding:8px 10px}}
+@media print{body,header,.figure{background:white;color:#172f3f}header p,header .small,#status,.tag,.lead,.scorebox strong,.scorebox p span{color:#172f3f}.scroll{overflow:visible}th,td{font-size:9px;padding:4px}video,nav,button,.filters,#cases,#movie,#forest{display:none}h2,.scroll,.pair{break-inside:avoid}.hero{display:block}}
+</style></head>
+<body>
+<header id="top"><div class="wrap">
+<div class="tag"><span>SmolVLA　/　第七阶段　·　三轮研究</span><span>LIBERO 仿真　/　本地单卡 RTX 5080</span></div>
+<h1>世界模型如何改变机械臂抓取与搬运？</h1>
+<p class="lead"><span id="status"></span>　<span id="verdict"></span></p>
+<div class="hero"><div class="scorebox">
+<div>第三轮主实验 · 完整系统成功率</div><strong id="rate"></strong>
+<p id="headline"></p><p id="priorNote"></p></div>
+<div class="figure"><b>第三轮 · 完整系统相对各组的成功率差值</b>
+<div id="forest"></div><div class="small">单位为百分点。横线为按任务重抽的 95% 区间，竖线表示零差值。</div></div></div>
+<p class="small">新增 960 个主实验起点。每个起点使用两套微调权重，分别测试正常闭合与延迟闭合，共 3,840 个配对案例。只比较同批起点上的方法。</p>
+</div></header>
+<main>
+<noscript>请在启用脚本的浏览器中打开此离线报告。</noscript>
+<nav aria-label="章节"><a href="#history">三轮结论</a><a href="#movie">回放</a><a href="#study">对照与消融</a><a href="#cases">案例导出</a><a href="#calibration">校准取舍</a><a href="#methods">方法与审计</a></nav>
+<section id="history">
+<h2>同一问题，三次独立验证</h2>
+<p>第一轮检验能否胜过 42 毫米固定规则和直接视觉校正。第一轮结束后，第二轮保留原模型，将居中搬运脚本改为必过对照。第三轮只用开发数据校准预测，再要求同时胜过上述三组。</p>
+<div class="scroll"><table aria-label="各轮主实验成功率"><thead><tr><th>主实验</th><th>每组案例</th><th>完整系统</th><th>固定规则</th><th>直接视觉校正</th><th>居中搬运脚本</th><th>训练集均值先验</th><th>单侧阈值</th><th>结论</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+<p id="historyNote" class="note"></p>
+<p class="small">每轮更换物理起点，沿用相同的两套权重和噪声编号规则。各轮分母独立，不合并计算。表中的横线表示该轮没有评测该组。三轮均完整报告训练集均值先验，其成绩不参与主判据。</p>
+</section>
+<section id="movie"><h2>第三轮 · 同一起点的机械臂回放</h2>
+<p>选取已计分的仿真案例展示动作差异。下方可切换轮次逐例核对。视频始终展示第三轮。</p>
+<video controls playsinline preload="metadata" aria-label="第三轮配对仿真演示" src="data:video/mp4;base64,__VIDEO__">请用支持视频的浏览器查看回放。</video></section>
+<section id="study"><div class="head"><h2>逐轮查看证据</h2><div class="actions" aria-label="选择实验轮次">
+<button id="s0">第一轮</button><button id="s1">第二轮</button><button id="s2">第三轮</button></div></div>
+<div class="sub" id="studyLabel"></div>
+<p id="studyNote" aria-live="polite"></p>
+<div class="scroll"><table aria-label="主要比较与任务敏感性"><thead><tr><th>完整系统对比</th><th>净胜</th><th>差值</th><th>95% 区间</th><th>起点 p 值</th><th>任务 p 值</th><th>用途</th></tr></thead><tbody id="sensitivity"></tbody></table></div>
+<p id="sensitivityNote" class="small"></p>
+<details><summary id="gateLabel">预登记判据</summary><div class="pair" id="gates"></div>
+<p class="small">起点分组按编号奇偶划分，权重种子为 42 和 137。历史门槛为第六阶段固定规则的 945 / 960。全部判据须在同一轮同时通过。</p></details>
+<h3>分工况与迁移测试</h3><div class="scroll"><table aria-label="各工况成功次数"><thead id="panelHead"></thead><tbody id="panelRows"></tbody></table></div>
+<p class="small" id="scope"></p>
+<div class="actions" id="panels" aria-label="选择实验面板"></div>
+<p id="panelNote" class="note"></p>
+<div class="scroll"><table aria-label="各组得分"><thead><tr><th>方法</th><th>成功率</th><th>成功 / 总数</th><th>失败次数</th><th>相对失败数</th><th>动作选择</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="small">条形长度以当前面板中失败最多的一组为基准。下表第一组减第二组，胜负只计算结果不同的配对。差值和区间单位均为百分点。</p>
+<div class="scroll"><table aria-label="各组配对比较"><thead><tr><th>配对比较</th><th>胜 / 负 / 平</th><th>净胜</th><th>差值</th><th>95% 区间</th><th>起点 p 值</th><th>任务 p 值</th><th>用途</th></tr></thead><tbody id="comparisons"></tbody></table></div>
+<h3 id="groupTitle"></h3>
+<div class="filters"><label>完整系统对比<select id="against"></select></label><label>权重种子<select id="seed"><option value="all">两套权重</option><option>42</option><option>137</option></select></label></div>
+<p id="split"></p>
+<div class="scroll"><table aria-label="逐项比较"><thead><tr><th id="groupLabel">任务</th><th>完整系统</th><th id="baseLabel">对照组</th><th>胜 / 负 / 平</th><th>净胜</th><th>差值（百分点）</th></tr></thead><tbody id="groups"></tbody></table></div>
+<p class="small" id="groupNote"></p></section>
+<section id="cases"><div class="head"><h2 id="caseTitle">逐例核对</h2><div class="actions"><button id="download">导出所选轮次</button><button id="downloadAll" class="strong">导出三轮 CSV</button></div></div>
+<p>每行含一个案例的全部方法。下方筛选只改变屏幕上的明细。导出按方法展开，三轮文件共 81,920 条逻辑计分记录，保留轮次、工况与方法标识。场景和起点编号从零开始。</p>
+<div class="filters"><label>目标物体<select id="object"></select></label><label>配对结果<select id="outcome"><option value="all">全部</option><option value="win">仅完整系统成功</option><option value="loss">仅对照成功</option><option value="miss">完整系统失败</option><option value="diff">两组不同</option></select></label></div>
+<div class="scroll"><table aria-label="逐例记录"><thead id="caseHead"></thead><tbody id="caseRows"></tbody></table></div>
+<div class="pages"><span id="page" aria-live="polite"></span><button id="prev">上一页</button><button id="next">下一页</button></div>
+<p class="small">导出字段依次为轮次、工况、源任务、起点、权重种子、方法和成功标记（1 表示成功）。</p></section>
+<section id="calibration"><div class="sub">第三轮　/　仅开发集</div><h2>校准改变了什么，又牺牲了什么？</h2>
+<p id="mix"></p><p id="cost" class="note"></p>
+<div class="scroll"><table aria-label="校准取舍"><thead><tr><th>预测方式</th><th>两阶段支撑</th><th>横移支撑</th><th>选中动作误差</th><th>全部持物误差</th><th>支撑均方误差</th></tr></thead><tbody id="trade"></tbody></table></div>
+<p class="small">两阶段支撑指横移与下放均观察到支撑信号。位置误差单位为毫米，只在横移仍有支撑时计算。不同选点方案保留下来的分支可能不同，不能直接当作任务成功率。</p>
+<details><summary>查看全部校准权重与选择规则</summary>
+<p>在正权重中依次比较两阶段支撑次数、横移支撑次数、选中动作位置误差，再优先选择较小权重。即使权重为零，垂向偏移仍由模型预测。全均值法则对所有通道取训练均值。混合模型还会合并位置相同的候选预测，因此权重为一的结果也可能与原始模型不同。</p>
+<div class="scroll"><table aria-label="校准权重候选"><thead><tr><th>模型权重</th><th>两阶段支撑</th><th>横移支撑</th><th>选中动作误差</th><th>全部持物误差</th><th>支撑均方误差</th></tr></thead><tbody id="grid"></tbody></table></div></details>
+<h3>同起点开发试跑</h3><p id="pilotNote"></p>
+<div class="scroll"><table aria-label="开发试跑"><thead><tr><th>工况</th><th>案例</th><th>固定</th><th>直接视觉</th><th>脚本</th><th>仅预测抓取</th><th>原模型</th><th>均值先验</th><th>校准后</th><th>对原模型胜 / 负</th></tr></thead><tbody id="pilot"></tbody></table></div>
+<p class="small">仅开发试跑在同一起点直接比较原模型与校准模型。正式实验每轮使用新起点，不把轮次之间的成功率变化归给校准。</p></section>
+<section id="methods"><h2>实验方法与边界</h2>
+<p>SmolVLA 根据双相机、机械臂状态和任务文本生成动作。世界模型比较九个抓取候选，预测闭合、抬升、横移和下放时物体相对手部的位置、接触、开度与高度。候选重合时实际位置可少于九个。根据搬运中的预测偏移修正落点。推理时不读取仿真物体真值、延迟参数或接触标签。</p>
+<p>各组共用 20 赫兹控制、十步预热和 280 步上限。固定组采用 42 毫米接近和抬升保护。与居中搬运脚本相比，完整系统同时引入抓取选点和搬运偏移预测，无法单独归因到其中一个模块。训练集均值先验沿用视觉定位和闭环反馈，按每个动作在训练集上的平均后果做决策。</p>
+<p>每轮主检验将同一物理起点的两套权重与两种工况一起交换方法标签。单侧 p 值按至少达到观测净胜数的概率计算。零假设要求各起点的配对标签独立可交换。按整个任务交换只检查结论对分组尺度的敏感性。95% 区间按十个任务整组重抽并枚举分位点。任务数量有限，区间覆盖率仍是近似值。</p>
+<p>各轮单侧检验水平依次为 0.025、0.0125、0.00625，沿用逐轮减半的预登记规则。补充面板和消融仅作解释。仿真首次满足目标即成功，不要求松爪后长时间静置。没有实机部署或开放类别识别结论。</p>
+<h3>轨迹复核</h3>
+<div class="scroll"><table aria-label="审计台账"><thead><tr><th>轮次</th><th>配对案例</th><th>计分记录</th><th>实际仿真</th><th>复用记录</th><th>控制步数</th><th>不同查询</th></tr></thead><tbody id="audit"></tbody></table></div>
+<p class="small">只有逐步动作、策略查询和反馈边界一致时才复用轨迹。每组均按完整案例计分。表中案例数包含该轮所有面板，主实验另有独立分母。</p>
+<details><summary>核对各轮冻结清单摘要</summary><div id="locks"></div></details>
+</section>
+<footer>SmolVLA　/　第七阶段三轮离线报告　·　<a href="#top">返回第三轮结论</a></footer>
+</main>
+<script>
+"use strict";
+const D=__DATA__,S=D.studies;
+const titles=["第一轮","第二轮","第三轮"], refs=["fixed","direct","script","prior"];
+const names={fixed:"固定规则",direct:"直接视觉校正",script:"居中搬运脚本",prior:"训练集均值先验",grasp:"仅预测抓取",transport:"仅预测搬运",shuffle:"动作错配",full:"完整系统"};
+const methods={fixed:"沿用原抓取和投放",direct:"只用图像位移修正抓取点",script:"直接视觉校正后居中搬运",prior:"按每个动作的训练均值选点和校正搬运",grasp:"模型选点后沿用原投放",transport:"原固定抓取，只预测搬运偏移",shuffle:"将预测与候选动作错开三个位置",full:"模型选点并校正搬运偏移"};
+const labels={primary:"主实验",clean:"正常闭合",delay:"延迟闭合",random:"随机扰动",object:"未见物体",platform:"平台放置"};
+const notes={primary:"正常和延迟闭合等权合并。仅预登记的主比较影响判定。",clean:"按正常时序执行闭合。与延迟组共用物理起点。",
+delay:"首次闭合时额外保持张开 14 步，即 0.7 秒。",random:"目标在半径 32 毫米的圆盘内按面积均匀平移，首次闭合延迟在 0 至 18 步间均匀抽取。",
+object:"五种训练时未见的物理网格各用于两个源场景。保留原场景的粗略位置提示，预训练覆盖未知。",
+platform:"保留十种熟悉物体，将篮筐更换为平台。需接触平台，物体原点不低于平台原点，且水平距离小于 30 毫米。"};
+const native=["字母汤罐头","奶油奶酪","沙拉酱","烧烤酱","番茄酱","番茄调味汁","黄油","牛奶","巧克力布丁","橙汁"];
+const mesh={can:"汽水罐",bread:"面包",bottle:"玻璃瓶",lemon:"柠檬",cereal:"麦片盒"};
+const el=id=>document.getElementById(id),txt=(id,x)=>{el(id).textContent=x},set=(id,x)=>{el(id).innerHTML=x};
+const fmt=n=>n.toLocaleString("zh-CN"),pct=v=>v.toFixed(2)+"%",signed=(v,k=0)=>(v>0?"+":"")+v.toFixed(k),pp=v=>signed(v,2);
+const prob=v=>v==null?"—":v<.0001?v.toExponential(3):Number(v.toPrecision(6)).toString();
+const interval=c=>c.ci95_pp?"["+c.ci95_pp.map(pp).join(", ")+"]":"—";
+const tone=n=>n===0?"":n>0?"gain":"bad",color=(n,label)=>'<b class="'+tone(n)+'">'+label+'</b>';
+const tr=(cells,hi=false)=>'<tr'+(hi?' class="highlight"':'')+'>'+cells.map(c=>"<td>"+c+"</td>").join("")+"</tr>";
+const th=cells=>"<tr>"+cells.map(t=>"<th>"+t+"</th>").join("")+"</tr>";
+const opt=(v,n)=>'<option value="'+v+'">'+n+'</option>', pair=c=>[c.wins,c.losses,c.n-c.wins-c.losses].map(fmt).join(" / ");
+const cmp=(r,k)=>r.primary.comparisons["full_minus_"+k];
+const change=n=>n===0?"成功次数相同":(n>0?"多成功 ":"少成功 ")+fmt(Math.abs(n))+" 次";
+const flag=b=>color(b?1:-1,b?"通过":"未通过");
+const compareRow=(c,title,compact=false)=>tr([title,...(compact?[]:[pair(c)]),color(c.net,signed(c.net)),color(c.net,pp(c.pp)),interval(c),prob(c.p_greater),prob(c.p_task),c.confirmatory?"主判据":"描述"],c.confirmatory);
+
+function intro(){
+  const r=S[2].result,a=r.primary.arms,c=cmp(r,"fixed"),u=cmp(r,"prior"),v=cmp(r,"script");
+  txt("status","第三轮"+(r.passed?"通过全部预登记判据。":"未通过全部预登记判据。"));
+  if(!r.passed)el("status").style.color="#ffb591";
+  txt("verdict",r.passed?"在原任务和两套指定权重下，完整系统稳定领先固定规则、直接视觉校正与居中搬运脚本。":"现有证据未能同时确认对三个指定对照的稳定优势，分项结果保留在下方。");
+  txt("rate",pct(a.full.pct));
+  set("headline","成功 <span>"+fmt(c.success)+" / "+fmt(c.n)+"</span> 次。比固定规则"+change(c.net)+"，比居中搬运脚本"+change(v.net)+"。");
+  txt("priorNote","训练集均值先验成功 "+fmt(u.base_success)+" 次。完整系统与它相比，"+change(u.net)+"。这项对照不作优越性结论。");
+  const bound=Math.max(.1,...refs.flatMap(k=>[...cmp(r,k).ci95_pp,cmp(r,k).pp].map(Math.abs)));
+  const X=x=>292+133*x/bound;
+  const lines=refs.map((k,i)=>{
+    const m=cmp(r,k),y=22+i*37,tint=k==="prior"?"#ffcc91":"#90e9cd";
+    return '<text x="0" y="'+(y+5)+'" fill="white">'+names[k]+'</text><line x1="'+X(m.ci95_pp[0])+'" x2="'+X(m.ci95_pp[1])+'" y1="'+y+'" y2="'+y+'" stroke="'+tint+'" stroke-linecap="round" stroke-width="5"/><circle cx="'+X(m.pp)+'" cy="'+y+'" r="5.2" fill="'+tint+'" stroke="#102d3a" stroke-width="1.7"/><text text-anchor="end" x="504" y="'+(y+5)+'" fill="'+tint+'">'+pp(m.pp)+'</text>';
+  });
+  set("forest",'<svg role="img" aria-label="第三轮四项配对成功率差值和任务区间，详见对照表" viewBox="0 0 510 170" font-size="16"><line x1="292" x2="292" y1="5" y2="145" stroke="#a7c1ca" stroke-dasharray="4 3"/>'+lines.join("")+'<g text-anchor="middle" font-size="13" fill="#c3dade"><text x="159" y="165">'+pp(-bound)+'</text><text x="292" y="165">0</text><text x="425" y="165">'+pp(bound)+'</text></g></svg>');
+  set("historyRows",S.map(({result:q},i)=>tr([titles[i],fmt(q.primary.n),...["full",...refs].map(k=>q.primary.arms[k]?pct(q.primary.arms[k].pct):"—"),q.alpha,flag(q.passed)],i===2)).join(""));
+  const x=cmp(S[0].result,"script"),y=cmp(S[1].result,"script");
+  txt("historyNote","第一轮相对脚本的 95% 区间为 "+interval(x)+" 个百分点，比较仅作描述。第二轮将脚本列为主对照。完整系统相对脚本"+change(y.net)+"，区间为 "+interval(y)+" 个百分点。"+(y.ci95_pp[0]<=0?"区间下限未超过零，第二轮未达标。":"该区间通过预设下限要求。")+"第三轮改变了预测校准方式，不能用它替换前两轮记录。");
+  set("audit",S.map(({audit:q},i)=>tr([titles[i],...[q.cases,q.scored,q.physical,q.reuse,q.steps,q.unique_queries].map(fmt)])).join(""));
+  set("locks",S.map((study,i)=>"<p>"+titles[i]+"<br><code>"+study.lock+"</code></p>").join(""));
+}
+function calibration(){
+  const d=D.development,rows=d.pilot,sel=d.selected,raw=d.raw;
+  const errors=x=>[x.both+" / "+x.n,x.carry+" / "+x.n,x.selected_mm.toFixed(2),x.all_held_mm.toFixed(2),x.carry_brier.toFixed(4)];
+  txt("mix","复用前两轮在 320 个开发前缀上训练的八个网络。保留模型预测的垂向相对位置，其他通道采用 "+(100*d.weight).toFixed(0)+"% 逐场景预测与 "+(100*(1-d.weight)).toFixed(0)+"% 各动作训练均值。用另外 80 个开发前缀选择权重，以下数值来自同一批校准数据。");
+  txt("cost","原始模型到所选校准模型，两阶段均有支撑的次数从 "+raw.both+" 变为 "+sel.both+"。全部持物分支的位置误差从 "+raw.all_held_mm.toFixed(2)+" 变为 "+sel.all_held_mm.toFixed(2)+" 毫米，支撑均方误差从 "+raw.carry_brier.toFixed(4)+" 变为 "+sel.carry_brier.toFixed(4)+"。两种误差都越低越好。");
+  set("trade",[[raw,"原始模型"],[sel,"所选校准"],[d.empirical,"全均值法"]].map(([x,label])=>tr([label,...errors(x)],x===sel)).join(""));
+  set("grid",d.grid.map(x=>tr([(x.weight*100).toFixed(0)+"%",...errors(x)],x.weight===d.weight)).join(""));
+  const t=rows.total;
+  txt("pilotNote","权重种子 42 的 "+t.n+" 个开发案例中，原模型成功 "+t.successes.raw+" 次，校准后成功 "+t.successes.full+" 次，校准模型"+change(t.successes.full-t.successes.raw)+"。这些案例未纳入正式判定。");
+  set("pilot",["clean","delay","random","total"].map(k=>{
+    const row=rows[k];
+    return tr([k==="total"?"开发合计":labels[k],row.n,...["fixed","direct","script","grasp","raw","prior","full"].map(a=>row.successes[a]),row.vs_raw.wins+" / "+row.vs_raw.losses],k==="total");
+  }).join(""));
+}
+let study=2,panel="primary",page=0;
+const current=()=>S[study].result, available=()=>Object.keys(labels).filter(k=>k==="primary"||current().panels[k]);
+function checks(r){
+  const namesFor={complete_grid:["全部方法与案例已核验",fmt(r.n_scored)+" 条记录"],above_historical:["严格高于历史固定规则",pct(r.primary.arms.full.pct)+" 对 98.4375%"]};
+  for(const k of refs.filter(x=>cmp(r,x)?.confirmatory)){
+    const c=cmp(r,k),head="对"+names[k]+"，",prefix=k+"_";
+    namesFor[prefix+"p"]=[head+"单侧 p 值 ≤ "+r.alpha,prob(c.p_greater)];
+    namesFor[prefix+"interval"]=[head+"区间下限为正",interval(c)+" 个百分点"];
+    const stability=study===0?"":prefix;
+    if(study===0&&k!=="fixed")continue;
+    for(const [key,label,field] of [["both_seeds","两套权重均净胜","seed_net"],["both_blocks","偶数、奇数起点均净胜","block_net"],["both_conditions","正常、延迟工况均未退步","condition_net"]])
+      namesFor[stability+key]=[head+label,c[field].map(n=>signed(n)).join(" / ")+" 次"];
+  }
+  const failed=Object.keys(r.gates).filter(k=>!r.gates[k]);
+  txt("gateLabel",failed.length?"未通过 "+failed.length+" 项。查看全部判据":"全部 "+Object.keys(r.gates).length+" 项判据通过，展开查看");
+  set("gates",Object.entries(r.gates).sort((a,b)=>Number(a[1])-Number(b[1])).map(([key,ok])=>{
+    const [label,detail]=namesFor[key];
+    return '<div class="check"><div>'+label+'<small>'+detail+'</small></div>'+flag(ok)+'</div>';
+  }).join(""));
+  return failed.map(k=>namesFor[k][0]).join("。");
+}
+function enter(index){
+  study=index;panel="primary";
+  const r=current(),controls=refs.filter(k=>cmp(r,k)?.confirmatory);
+  S.forEach((_,i)=>el("s"+i).setAttribute("aria-pressed",String(study===i)));
+  txt("studyLabel",titles[study]+"　/　"+(study===2?"校准后预测":"原始预测")+"　·　"+(r.passed?"达到主判据":"未达到主判据")+"　·　单侧阈值 "+r.alpha);
+  const failed=checks(r);
+  txt("studyNote","本轮主对照为"+controls.map(k=>names[k]).join("、")+"。"+(failed?"以下要求未满足。"+failed+"。":"各项要求均通过。")+"差值与区间单位为百分点。");
+  set("sensitivity",refs.filter(k=>cmp(r,k)).map(k=>compareRow(cmp(r,k),names[k],true)).join(""));
+  const high=controls.filter(k=>cmp(r,k).p_task>r.alpha);
+  const net=cmp(r,"fixed").task_net,count=n=>net.filter(x=>Math.sign(x)===n).length;
+  txt("sensitivityNote","完整系统相对固定规则，在 "+count(1)+" 项任务净胜、"+count(0)+" 项持平、"+count(-1)+" 项净负。"+(high.length?"按整项任务交换标签后，对"+high.map(k=>names[k]).join("、")+"的单侧 p 值高于本轮阈值。":"按整项任务交换标签时，各主比较的单侧 p 值均未超过本轮阈值。")+"该敏感性分析不改变按物理起点检验的预登记结论。");
+  const keys=refs.filter(k=>r.arms.includes(k));
+  set("panelHead",th(["面板","每组案例","完整系统",...keys.map(k=>names[k]),"对先验净胜"]));
+  set("panelRows",available().slice(1).map(p=>{
+    const group=r.panels[p],net=group.comparisons.full_minus_prior.net;
+    return tr([labels[p],fmt(group.n),...["full",...keys].map(k=>fmt(group.arms[k].success)),color(net,signed(net))]);
+  }).join(""));
+  txt("scope",study===1?"第二轮仅复核正常和延迟闭合，未执行补充泛化测试。":"三项补充测试各有 320 个配对案例，单独描述，不影响主判据。"+(study===2?"沿用第一轮的物体网格和任务，重新采样起点。物体相对训练集留出，前两轮结束时已知这些测试类别。":"五种留出物体未用于本项目的模型训练。"));
+  set("panels",available().map(k=>'<button id="b'+k+'">'+labels[k]+"</button>").join(""));
+  for(const k of available())el("b"+k).onclick=()=>{panel=k;draw()};
+  set("against",r.arms.filter(k=>k!=="full").map(k=>opt(k,names[k])).join(""));
+  el("against").value="fixed";el("seed").value=el("outcome").value="all";
+  set("caseHead",th(["工况","场景与目标","起点","种子",...r.arms.map(k=>names[k])]));
+  txt("download","导出"+titles[study]+" CSV");
+  draw();
+}
+function draw(){
+  const r=current(),g=panel==="primary"?r.primary:r.panels[panel];
+  for(const k of available())el("b"+k).setAttribute("aria-pressed",String(panel===k));
+  txt("panelNote",titles[study]+"　·　"+labels[panel]+"　·　每组 "+fmt(g.n)+" 例。"+notes[panel]);
+  const biggest=Math.max(1,...r.arms.map(k=>g.arms[k].failures));
+  set("scores",["full",...r.arms.filter(k=>k!=="full")].map(k=>{
+    const v=g.arms[k];
+    return tr([names[k],pct(v.pct),fmt(v.success)+" / "+fmt(v.n),fmt(v.failures),'<span class="bar"><i style="width:'+100*v.failures/biggest+'%"></i></span>',methods[k]],k==="full");
+  }).join(""));
+  set("comparisons",Object.entries(g.comparisons).map(([k,c])=>compareRow(c,k.split("_minus_").map(x=>names[x]).join(" − "))).join(""));
+  set("object",opt("all","全部")+grouped().map(n=>opt(n,n)).join(""));
+  el("object").value="all";el("outcome").value="all";
+  txt("caseTitle",titles[study]+" · "+labels[panel]+"明细");
+  breakdown();
+}
+const grouped=()=>panel==="object"?Object.values(mesh):native;
+const goal=r=>r[0]==="object"?mesh[D.meshes[r[1]]]:native[r[1]];
+const hit=(r,arm)=>(r[4]>>current().arms.indexOf(arm))&1;
+const selected=()=>S[study].cases.filter(r=>(panel==="primary"?current().conditions.includes(r[0]):r[0]===panel)&&(el("seed").value==="all"||Number(el("seed").value)===r[3]));
+function stats(rows,base){
+  let wins=0,losses=0,full=0,control=0;
+  for(const r of rows){const f=hit(r,"full"),b=hit(r,base);full+=f;control+=b;wins+=+(f>b);losses+=+(f<b)}
+  return {full,control,wins,losses,n:rows.length,net:wins-losses};
+}
+function breakdown(){
+  const rows=selected(),base=el("against").value,info=stats(rows,base);
+  const special=panel==="object";
+  txt("groupTitle",labels[panel]+"　/　"+(special?"五种留出物体":"十个源任务"));
+  txt("groupLabel",special?"物体 · 源场景号":"源场景号 · 物体");
+  txt("baseLabel",names[base]);
+  txt("split",fmt(info.n)+" 个配对案例　·　完整系统对"+names[base]+"　·　净胜 "+signed(info.net)+" 次　·　差值 "+pp(100*info.net/info.n)+" 个百分点");
+  set("groups",grouped().map((name,t)=>{
+    const sample=rows.filter(r=>goal(r)===name),c=stats(sample,base);
+    const title=special?name+" · "+[...new Set(sample.map(r=>r[1]))].join("、"):t+" · "+name;
+    return tr([title,c.full+" / "+c.n,c.control+" / "+c.n,pair(c),color(c.net,signed(c.net)),pp(100*c.net/c.n)]);
+  }).join(""));
+  txt("groupNote",special?"同一物体的两个源场景合并统计。只按五种资产解读，未计算显著性或置信区间。":"切换权重只更新逐项比较与案例明细。分项结果不参与重新选择模型。");
+  page=0; cases();
+}
+function cases(){
+  const base=el("against").value,obj=el("object").value,mode=el("outcome").value;
+  const records=selected().filter(r=>{
+    const f=hit(r,"full"),b=hit(r,base);
+    return (obj==="all"||goal(r)===obj)&&({all:true,win:f>b,loss:f<b,miss:!f,diff:f!==b}[mode]);
+  });
+  const size=12,last=Math.max(0,Math.ceil(records.length/size)-1);
+  page=Math.max(0,Math.min(last,page));
+  set("caseRows",records.slice(page*size,(page+1)*size).map(r=>tr([labels[r[0]],r[1]+" · "+goal(r),r[2],r[3],...current().arms.map(k=>hit(r,k)?'<span class="gain">成功</span>':'<span class="bad">失败</span>')])).join("")||'<tr><td colspan="'+(4+current().arms.length)+'">没有符合条件的案例</td></tr>');
+  txt("page",fmt(records.length)+" 例"+(records.length?"　·　第 "+(page+1)+" / "+(last+1)+" 页":""));
+  el("prev").disabled=!page;el("next").disabled=page===last;
+}
+function download(all){
+  const csv=["study,panel,task,init,seed,arm,success"];
+  for(const index of (all?[0,1,2]:[study])){
+    const archive=S[index];
+    for(const r of archive.cases)archive.result.arms.forEach((arm,i)=>{
+      csv.push([index+1,...r.slice(0,4),arm,(r[4]>>i)&1].join(","));
+    });
+  }
+  const url=URL.createObjectURL(new Blob([csv.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="SmolVLA_Stage7_"+(all?"all":study+1)+".csv";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+S.forEach((_,i)=>el("s"+i).onclick=()=>enter(i));
+for(const k of ["against","seed"])el(k).onchange=breakdown;
+for(const k of ["object","outcome"])el(k).onchange=()=>{page=0;cases()};
+el("prev").onclick=()=>{page--;cases()};el("next").onclick=()=>{page++;cases()};
+el("download").onclick=()=>download(false);el("downloadAll").onclick=()=>download(true);
+intro();calibration();enter(2);
+</script></body></html>

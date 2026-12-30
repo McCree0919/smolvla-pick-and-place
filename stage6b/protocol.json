@@ -1,0 +1,96 @@
+{
+  "name": "followup",
+  "tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "starts": [
+    7,
+    9,
+    12,
+    13,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    30,
+    33,
+    41,
+    42,
+    44,
+    45
+  ],
+  "seeds": [
+    42,
+    137
+  ],
+  "blocks": {
+    "A": [
+      7,
+      12,
+      17,
+      20,
+      22,
+      24,
+      30,
+      41,
+      44
+    ],
+    "B": [
+      9,
+      13,
+      18,
+      21,
+      23,
+      26,
+      33,
+      42,
+      45
+    ]
+  },
+  "splits": [
+    "final",
+    "stress"
+  ],
+  "arms": [
+    "servo",
+    "fixed",
+    "prior",
+    "grasp",
+    "wam"
+  ],
+  "primary": "wam",
+  "reference": "servo",
+  "ablation": "fixed",
+  "reference_code": "4283232 stage5.control.Control('servo') unchanged; identical target weights and SmolVLA checkpoints, seed=checkpoint+task*1000000+init*10000+t. Same 280 steps and 50-step block cap. One forced-open window of 14 steps from first close only in stress.",
+  "design": "Follow-up after observing original Stage 6 basket edge failures, separately reported regardless of result. 18 starts previously evaluated for butter in the early single-task project. No multitask policy, grasp or transport development data from those starts. 720 cases per arm. Include all tasks and descriptive sensitivity excluding butter. These layouts are new to this multitask comparison, not claimed novel to the training demonstrations. Keep previous study visible. No pooling across studies. All arms use common random numbers at common sampling steps, both effector cameras and measured state only. Observed trajectory reuse only after verifying the entire action sequence, query times, block boundaries and deterministic intervention log.",
+  "acceptance": [
+    "Strictly above 97.5% across both conditions weighted equally",
+    "Strictly positive net gain over paired servo for each checkpoint seed pooled across starts and conditions",
+    "Strictly positive net gain over paired servo for each block pooled across seeds and conditions",
+    "At least as many successes as servo in each condition",
+    "Paired task cluster percentile bootstrap 95% lower bound above zero vs servo. Report fixed and prior separately. Attribute learning advantage only where supported by paired evidence.",
+    "Report separately from the first study; claim added value over each ablation only if its paired lower limit is positive. No performance claim for novel objects, physical robots, or stable release beyond the original benchmark success flag."
+  ],
+  "limits": "Success is simulator terminal success. Report honest nulls and retain all trials. Exclude development data and any troubleshooting retries of execution failures before scoring. No early selection of a checkpoint on confirmation cases.",
+  "training": "Use Stage 5 servo and Stage 6A servo data only for learning placement. Include all available Stage 5 servo cases. Oversample previous failure modes with completed Stage 6A servo failures and start 10 from each task, seed and condition, with selection only within that older study. Use task, predicted grasp, recent proprioception, and proposed action plan as legal features. Train a short event-based forward model for basket approach. Original Stage 6A grasp model frozen. No 6B outcomes before locking candidate.",
+  "groups": {
+    "servo": "Frozen original Stage 5 proportional controller",
+    "fixed": "Constant guarded approach, constant placement motion",
+    "prior": "Population-average predictions, same candidate cost function",
+    "grasp": "Frozen Stage 6A grasp selector, no placement changes",
+    "wam": "Same grasp selector with conditional action-to-object dynamics near basket"
+  }
+}

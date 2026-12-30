@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "name": "Stage 7B | independent attribution intervention with frozen policies",
+  "sequence": 2,
+  "prior_run": "Stage 7 study 1 was fully scored and audited before this registration. Its two confirmatory comparisons passed. Its full minus script comparison was descriptive, with task interval reaching zero. The learned training-average prior had five more successes than full. No study 1 outcomes are counted here. No controller, weights, processing or benchmarks are being optimized on these observations.",
+  "candidate_sha256": "0907ef330eacb8bd8ce4258ec9be7d1afde4fd31a5858499722ae659f3f6a9d1",
+  "intervention": "Full versus script retains the same image estimator, action budget, 42mm guard, and centered feedback carry. Enable the trained action-conditioned chooser and forecasted placement offset together. This identifies their joint contribution versus no learned grasp or offset correction. It does not isolate individual components and does not establish an advantage over empirical training averages.",
+  "arms": ["fixed","script","prior","full"],
+  "reference": "Also replicate full versus Stage 6C fixed on the same starts. The prior is a descriptive comparison using training-set means per action, with candidate coordinates derived from the shared image estimate. Report its results regardless of rank.",
+  "draw": {"master_seed": 970722, "per_task": 96, "tasks": [0,1,2,3,4,5,6,7,8,9], "bank": "runs/stage7b/bank"},
+  "checks": "Original stage6c.draw rules only. Redraw identically, reject the entire bank on historical layout overlap or reset inconsistency before using any policy. Each panel reset twice, observations identical across conditions. One matched set of four methods at all 3840 cases. No outcome-based exclusions, interim inspection or changes.",
+  "paired": {"seeds": [42,137], "panels": ["clean","delay"], "first_grip_delay": [0,14], "steps": 280, "max_block": 50, "reset_seed": 1000, "warmup": 10, "hz": 20, "noise": "seed + task*1000000 + physical_row*10000 + absolute_control_step, as frozen. Shares noise indices with study 1, conditional on the two checkpoints and fixed noise schedule. Fresh layouts, no pooling."},
+  "audit": "Reuse stage7.execute.compute, stage7.audit.check_case and all frozen action, observation, query, clock, reward and trace checks. Every paired case must pass. Print counts only until all are audited.",
+  "alpha": 0.0125,
+  "inference": "Second allocation in the 0.05 / 2^j family. Conjunction required. Against BOTH script and fixed, primary clean + delay at equal weight, exact one-sided sign exchange at the 960 physical starts, swapping both conditions and both seeds jointly, p <= 0.0125 and exact 95% task bootstrap lower endpoint > 0, positive gains for each seed and each even/odd start block, nonnegative gains separately for clean and delay. Full must also strictly exceed 945/960 overall. Report task swap sensitivity. No pooling or rescue from other comparisons. Preserve all results. Stage 7 study 1 remains unchanged.",
+  "scope": "Only local RTX 5080 and host CPU. Simulation of the same ten native tasks. Study 1 already covers direct vision, other ablations and transfer. No new claim of task or hardware generalization."
+}

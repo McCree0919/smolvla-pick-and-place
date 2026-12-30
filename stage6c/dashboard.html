@@ -1,0 +1,208 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmolVLA · 第六阶段 C · 抓起之后还能拿稳吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#182f38;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:26px 34px 60px}
+header,.row,.nav,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}header{font:600 13px/1.6 ui-monospace,monospace;color:#2c6466;letter-spacing:.7px;border-bottom:1px solid #b6c9c6;padding-bottom:15px}h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,4.6vw,54px);line-height:1.24;letter-spacing:-.04em;margin:26px 0 12px}h2{font-size:24px;margin:30px 0 13px}h3{font-size:18px}p{margin:8px 0}strong,.ok{color:#006e61}.bad{color:#ae4a22}.lead{font-size:17px;max-width:920px;color:#415c62}.tab,button,select{font:inherit;border:0;padding:8px 14px;cursor:pointer;border-radius:9px;color:#345862;background:#e4ebe8}button:hover{background:#d3e8e2}select{background:white;border:1px solid #c4d6d4;max-width:100%}button.on,button.go{background:#126762;color:white}.nav{justify-content:flex-start;gap:5px;margin:16px 0}button:focus-visible{outline:3px solid #f0a96c}.hero{border-radius:16px;overflow:hidden;background:#102e39;color:white;display:grid;grid-template-columns:repeat(3,1fr)}.hero>div{padding:20px 24px}.hero b{display:block;font-size:clamp(25px,3.3vw,37px);line-height:1.42;color:#82ecce;font-variant-numeric:tabular-nums}.hero small{color:#bed5d6}.card{padding:20px;background:#fff;border-radius:16px;border:1px solid #d9e2de;margin:12px 0}.foot,small{font-size:13px;color:#526d72}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;min-width:100%;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:10px 12px;border-bottom:1px solid #e3ece8}td:first-child,th:first-child{text-align:left}thead{color:#466369;font-weight:600;background:#f4f8f7}tr.focus{background:#e3f7f0;font-weight:bold;color:#066553}tr:hover{background:#eef5f1}details{margin:16px 0 5px}summary{cursor:pointer;color:#11665f;font-weight:bold}details .scroll{max-height:420px;margin-top:12px}thead th{position:sticky;top:0;background:#eef4f2}.tag{color:#11665f;font-size:13px;letter-spacing:.4px;font-weight:700}.status{padding:14px 19px;background:#e1eeea;border-left:4px solid #26796a;margin:18px 0}.video{background:#0b2932;border-radius:10px;overflow:hidden}video{display:block;width:100%;aspect-ratio:2}.legend{justify-content:flex-start;font-size:13px}.dot{display:inline-block;width:13px;height:4px;margin-right:4px;vertical-align:middle}svg{width:100%;height:auto;display:block}.mono{font:12px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}#scrub{width:100%;accent-color:#126762}.pill{padding:2px 8px;background:#d9ede8;color:#19544c;border-radius:7px;white-space:nowrap}.counter{font-size:13px;font-variant-numeric:tabular-nums}footer{margin-top:22px;border-top:1px solid #bfcfc9;padding-top:12px}
+@media(max-width:760px){main{padding:15px}.hero,.cols{grid-template-columns:1fr}.hero>div{padding:12px 18px}.card{padding:12px}.row{gap:6px}h2{font-size:21px}.nav button{padding:6px 9px;font-size:14px}}
+
+#forest svg{min-width:680px}#forest{overflow-x:auto;margin:8px 0}h2{line-height:1.4}
+#verdict.bad{background:#fff0e5;border-left-color:#b75a2b;color:#723918}
+#movie>div{min-width:0}.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tab:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #f0a96c}
+#history tr:last-child{background:#e3f7f0}.minor{font-size:13px;color:#4b6a6d;margin-top:12px}
+#grid td:first-child,#grid th:first-child{position:sticky;left:0;background:#f6f9f8}#grid th:first-child{z-index:1}
+@media(max-width:760px){#grid td:first-child,#grid th:first-child{position:static}.card{overflow:hidden}select{font-size:14px}h2{margin-top:21px}}
+</style></head>
+<body><main>
+<header><span>SMOLVLA　/　LIBERO-OBJECT</span><span>06C　·　RTX 5080　/　MuJoCo</span></header>
+<h1>抓起之后还能拿稳吗？</h1>
+<p class="lead">同一个物体，刚抬起时很稳，移向篮子时却可能脱手。这一轮让世界模型在抓取前预测六种动作各自的搬运结果，再由上一轮冻结的投放模型决定如何放下。</p>
+<p class="minor">10 种物体　·　240 个新采样起点　·　两个 SmolVLA 微调种子　·　两种闭合条件　·　五组控制器</p>
+<div id="verdict" class="status"></div>
+<div class="row"><div class="nav" aria-label="筛选工况"><button id="bfinal">正常抓取</button><button id="bstress">延迟闭合</button><button id="bequal">等权汇总</button></div><button id="csv">导出全部 4,800 条记录</button></div>
+<div class="hero" id="hero" aria-live="polite"></div>
+<div class="card"><h3 id="setting"></h3><p id="net"></p><div class="scroll" id="score"></div>
+<p class="foot">同一物体、起点、权重种子和工况配成一组。胜和负分别指仅该方法成功、仅原比例校正成功。总调用包含缓存命中，不能据此推算整机加速。</p></div>
+<h2>究竟是哪一步起作用？</h2>
+<div class="card"><h3>完整模型相对四种对照的成功率差</h3>
+<p class="foot">单位为百分点。圆点代表差值，横线表示按任务成组重采样的 95% 区间。右侧有利于完整模型。仅当区间下界大于零时，才把这项比较记为有正向证据。</p>
+<div id="forest"></div>
+<div id="mechanism" class="scroll"></div><p id="attrib"></p>
+<details><summary>全部十组配对及消融结果</summary>
+<p class="foot"><b>为什么固定抓取和无观测先验可能同分？</b>　冻结后的无观测先验选中了第 2 号抓取动作，且沿用原策略投放。这恰好与固定抓取一致。两列保留各自的决策依据，不能把它们当作两份独立证据。</p>
+<p class="foot">第一种方法减去第二种。单独看抓取预测时，比较“仅抓取模型”和“固定抓取”。完整模型与固定抓取的差异还包含投放决策。</p>
+<div id="contrasts" class="scroll"></div></details>
+<details><summary>五组的区别</summary>
+<p><b>原比例校正</b>　沿用第五阶段的抓取位置估计、每三步一次的位置校正和夹爪反馈。</p>
+<p><b>固定抓取</b>　沿用第一轮的固定方案。接近物体时预留 42 毫米高度，抬升前检查夹爪开度。投放由原策略控制。</p>
+<p><b>无观测先验</b>　根据各候选动作在训练集中的平均结果选择动作，不使用当前观测来预测结果。执行动作时仍有反馈。</p>
+<p><b>仅抓取模型</b>　根据当前状态预测六种抓取动作在搬运与下降过程中的结果，考虑正常和延迟两种情况。随后交给原策略投放。</p>
+<p><b>完整模型</b>　使用相同的抓取模型，在接近篮筐时再用第二轮冻结的投放模型，比较沿用原策略和四种调整动作。控制器看不到物体真实位置或故障标签。</p></details></div>
+<div class="row"><h2>哪些物体最难？</h2><select aria-label="选择微调种子" id="seed"><option value="all">两个训练种子</option><option value="42">种子 42</option><option value="137">种子 137</option></select></div>
+<div class="card"><div id="objects" class="scroll"></div>
+<p class="foot">数字为成功数 / 回合数。净胜按完整模型相对原比例校正计算。种子筛选仅影响本节，并会同时改变微调权重和推理噪声。</p>
+<details><summary>查看每一组起点的结果</summary>
+<div class="line"><select aria-label="选择任务" id="objectFilter"></select>
+<select aria-label="选择对照结果" id="outcome"><option value="all">全部结果</option><option value="win">完整模型独赢原比例校正</option><option value="loss">完整模型独输原比例校正</option><option value="different">五组有分歧</option></select>
+<span class="counter" id="matches"></span></div>
+<div class="scroll" id="grid"></div><p class="foot">✓ 成功，× 超时。括号内为策略查询次数。↺ 表示退回重试。起点是该物体新采样库内的行号。</p></details></div>
+<h2>对照回放与夹爪轨迹</h2>
+<div class="card"><div class="row"><select aria-label="选择回放案例" id="caseId"></select><button class="go" id="play">同步播放</button></div><p class="foot" id="caption"></p>
+<div class="cols" id="movie"></div>
+<div class="row"><b>夹爪半开度　·　毫米</b><span class="counter" id="time"></span></div>
+<div id="plot"></div>
+<input aria-label="仿真时间步" id="scrub" type="range" value="0" min="0" max="280">
+<div class="legend"><span><i class="dot" style="background:#c47440"></i>原比例校正</span><span><i class="dot" style="background:#007c70"></i>完整模型</span><span id="events"></span></div>
+<p class="foot">每段画面左侧是外部相机，右侧是腕部相机。按 20 Hz 回放，可拖动时间线，提前结束时定格。半开度是两指位置差的一半。案例在计分后选取，展示相对原比例校正新增的成功、双方成功但仅抓取组超时的案例，以及完整模型新增的失败。每个案例均计入总体结果。视频不随上方筛选变化。</p></div>
+<h2>是否达到预定的稳定性要求？</h2>
+<div class="card"><div id="gates"></div><div id="strata" class="scroll"></div>
+<p class="foot">第五阶段的 234 / 240 即 97.5%，仅作为绝对成功率门槛。相对提升必须与本轮同起点的原比例校正配对计算。每项任务重新抽取 24 个起点，按从零开始的行号分为偶数 A 组、奇数 B 组，各 12 个。种子和起点组分别汇总。95% 区间按十个完整任务有放回重采样，保留每个任务内的全部配对关系。</p></div>
+<h2>三轮试验分别得到了什么？</h2>
+<div class="card"><div id="history" class="scroll"></div>
+<p class="foot">三轮各自等权汇总，起点和分母不同，不合并成绩。第三轮的固定抓取沿用第一轮方案。第二轮固定组另有投放校正。第三轮抓取模型仅使用第四、第五阶段的历史片段训练，投放模型保留第二轮训练经历，其中包含部分第一轮原比例校正样本。</p></div>
+<h2>模型是否学会预测搬运结果？</h2>
+<div class="card"><p id="fit"></p><div id="local" class="scroll"></div>
+<p class="foot">两项误差均越小越好。位置误差在搬运到篮筐上方时计算。保持接触得分的监督条件为物体此时仍接触夹爪，且相对初始位置升高超过 30 毫米。该得分尚未校准为最终任务成功概率。验证按历史起点分组留出，同一起点的多种动作和两种工况彼此相关。开发阶段，60 个留出前缀中有 59 个选择了固定方法使用的 42 毫米路径。预测更准能否带来成功率提升，需看上面的闭环消融。</p>
+<details><summary>本轮各候选动作被选了多少次？</summary><div id="counts" class="scroll"></div><div id="motion" class="scroll"></div></details>
+<p id="audit"></p>
+<details><summary>研究范围与核验摘要</summary><p>起点由本地 LIBERO 采样器重新生成，排除与原库重复的布局，逐项核对预热后的观测。该起点库不属于官方留出集。实验使用固定相机、已知物体和按任务选择的图像区域。LIBERO 在目标物体原点进入篮筐判定区域时即可记为成功，无需松爪后静置。尚未验证新物体泛化或实机表现。</p><div id="hash" class="mono"></div></details></div>
+<footer class="foot">本机实验　·　每回合上限 280 步。成功依据仿真终止标志。所有计分记录均纳入统计，只有视频案例另做逐帧复放。</footer>
+</main><script>
+const D=__RESULTS__, clips=__CLIPS__;
+const labels={servo:"原比例校正",fixed:"固定抓取",prior:"无观测先验",grasp:"仅抓取模型",wam:"完整模型"}, methods=Object.keys(labels), names=["字母汤罐","奶油奶酪","沙拉酱","烧烤酱","番茄酱","番茄意面酱","黄油","牛奶","巧克力布丁","橙汁"];
+const captions={final:"正常抓取",stress:"延迟闭合",equal:"等权汇总"},$=k=>document.getElementById(k),pct=x=>(100*x).toFixed(2)+"%",signed=x=>(x>0?"+":"")+x.toFixed(2),ci=c=>"["+c.ci95_pp.map(signed).join(", ")+"]";
+const table=(head,rows)=>"<table><thead><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>'<tr class="'+(row[0]===labels.wam?'focus':'')+'">'+row.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+let mode="final";
+const pairs=new Map();
+for(const r of D.rollouts){
+ const key=[r.condition,r.task,r.init,r.seed].join("/");
+ if(!pairs.has(key))pairs.set(key,{});
+ pairs.get(key)[r.arm]=r;
+}
+$("objectFilter").innerHTML='<option value="all">全部任务</option>'+names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join("");
+$("objectFilter").value="all";
+function tasks(){
+ const seed=$("seed").value,obj=$("objectFilter").value,outcome=$("outcome").value;
+ const group=Array.from(pairs.values()).filter(({wam:r})=>(mode==="equal"||r.condition===mode)&&(seed==="all"||r.seed==seed));
+ $("objects").innerHTML=table(["指定物体",...methods.map(k=>labels[k]),"完整模型净胜"],names.map((name,i)=>{
+  const g=group.filter(x=>x.wam.task===i),hits=methods.map(k=>g.filter(x=>x[k].success).length);
+  return [name,...hits.map(n=>n+" / "+g.length),hits[4]-hits[0]];
+ }));
+ const entries=group.filter(x=>{
+  if(obj!=="all"&&x.wam.task!=obj)return false;
+  if(outcome==="win")return x.wam.success&&!x.servo.success;
+  if(outcome==="loss")return !x.wam.success&&x.servo.success;
+  if(outcome==="different")return methods.some(k=>x[k].success!==x.servo.success);
+  return true;
+ });
+ $("matches").textContent=entries.length+" / "+group.length+" 组";
+ $("grid").innerHTML=table(["条件 / 任务 / 库内行号 / 种子",...methods.map(n=>labels[n])],entries.map(x=>{
+  const r=x.wam;
+  return [[captions[r.condition],names[r.task],r.init,r.seed].join(" / "),...methods.map(n=>'<span class="'+(x[n].success?'ok':'bad')+'">'+(x[n].success?"✓":"×")+" ("+x[n].queries+") "+(x[n].retries?"↺":"")+"</span>")];
+ }));
+}
+function forest(g){
+ const points=methods.slice(0,4).map(k=>g.comparisons["wam_minus_"+k]);
+ const radius=Math.max(0.5,Math.ceil(Math.max(...points.flatMap(c=>[...c.ci95_pp,c.delta_pp]).map(Math.abs))*2)/2);
+ const x=v=>410+(v/radius)*250;
+ const guides=[-1,-.5,0,.5,1].map(r=>{
+  const v=radius*r;
+  return '<path stroke="'+(v?'#dce7e2':'#719090')+'" d="M'+x(v)+' 6V155"/><text x="'+x(v)+'" y="175" text-anchor="middle">'+signed(v)+'</text>';
+ });
+ const lines=points.map((c,i)=>{
+  const y=25+i*37,[low,high]=c.ci95_pp,col=low>0?'#057266':high<0?'#a94827':'#546e81';
+  return '<text x="4" y="'+(y+5)+'">'+labels[c.reference]+'</text><g stroke="'+col+'"><path stroke-width="3" d="M'+x(low)+' '+y+'H'+x(high)+'"/><path d="M'+x(low)+' '+(y-6)+'v12M'+x(high)+' '+(y-6)+'v12"/><circle cx="'+x(c.delta_pp)+'" cy="'+y+'" r="6" fill="'+col+'"/></g><text x="738" text-anchor="end" y="'+(y+5)+'">'+signed(c.delta_pp)+'</text>';
+ });
+ $("forest").innerHTML='<svg viewBox="0 0 750 183" style="font-size:13px;fill:#334f5b" role="img" aria-label="完整模型相对四组对照的成功率差和区间，精确数值见下表">'+guides.join("")+lines.join("")+'</svg>';
+}
+function change(k){
+ mode=k;const g=D.groups[k],a=g.arms.wam,b=g.arms.servo,c=g.comparisons.wam_minus_servo;
+ for(const n in captions){$("b"+n).className=n===k?"on":"";$("b"+n).setAttribute("aria-pressed",String(n===k))}
+ $("hero").innerHTML=[["完整模型成功率",pct(a.success_rate),a.successes+" / "+a.n+" 回合"],["原比例校正成功率",pct(b.success_rate),b.successes+" / "+b.n+" 回合"],["成功率差 · 百分点",signed(c.delta_pp),"95% 区间 "+ci(c)]].map(r=>"<div>"+r[0]+"<b>"+r[1]+"</b><small>"+r[2]+"</small></div>").join("");
+ $("setting").textContent={final:"正常条件下，夹爪直接执行请求",stress:"第一次要求闭合时，强制保持张开 14 步",equal:"两种条件各占一半，不估计真实故障频率"}[k];
+ $("net").textContent="相同起点的 "+c.n_pairs+" 对中，完整模型独赢 "+c.win+" 场，独输 "+c.loss+" 场，双方都成功 "+c.both_success+" 场，双方都失败 "+c.both_failure+" 场。";
+ $("score").innerHTML=table(["控制器","成功","成功率","胜 / 负","总调用","每场调用","每场步数"],methods.map(n=>{
+ const z=g.arms[n],v=g.comparisons[n+"_minus_servo"];return [labels[n],z.successes+" / "+z.n,pct(z.success_rate),v?v.win+" / "+v.loss:"—",z.total_queries,z.mean_queries.toFixed(2),z.mean_steps.toFixed(1)]}));
+ $("mechanism").innerHTML=table(["世界模型对比","胜","负","差值（百分点）","95% 区间","每场调用差"],methods.slice(0,4).map(n=>{const v=g.comparisons["wam_minus_"+n];return [labels[n],v.win,v.loss,signed(v.delta_pp),ci(v),v.delta_mean_queries.toFixed(2)]}));
+
+ forest(g);
+ $("contrasts").innerHTML=table(["第一种方法","第二种方法","胜","负","平","差值（百分点）","95% 区间"],Object.values(g.comparisons).map(v=>[labels[v.candidate],labels[v.reference],v.win,v.loss,v.tie,signed(v.delta_pp),ci(v)]));
+ const describe=(title,c)=>title+" "+signed(c.delta_pp)+" 个百分点，95% 区间 "+ci(c)+"，"+(c.ci95_pp[0]>0?"有正向证据。":c.ci95_pp[1]<0?"观察到负向差异。":"尚无法确认正向贡献。");
+ $("attrib").textContent=describe("仅抓取模型相对固定抓取",g.comparisons.grasp_minus_fixed)+describe("完整模型相对仅抓取模型",g.comparisons.wam_minus_grasp);
+ tasks();
+}
+for(const k in captions)$("b"+k).onclick=()=>change(k);
+for(const id of ["seed","objectFilter","outcome"])$(id).onchange=tasks;
+const stable=D.stability;
+$("verdict").className="status"+(stable.passed?"":" bad");
+$("verdict").textContent="第三轮"+(stable.passed?"达到":"未达到")+"全部稳定性要求。两种条件等权时，完整模型成功率为 "+pct(D.groups.equal.arms.wam.success_rate)+"。相对本轮原比例校正，正常抓取净胜 "+stable.condition_net.final+" 场，延迟闭合净胜 "+stable.condition_net.stress+" 场。";
+$("gates").innerHTML=Object.entries({above_historical_97_5:"等权成功率高于 97.5%",strict_gain_each_seed:"两个模型种子均净胜",strict_gain_each_block:"两个起点组均净胜",nonnegative_each_condition:"正常和延迟条件下均未退步",positive_equal_ci95_lower:"配对差值的 95% 区间下界大于零"}).map(([k,s])=>'<p><span class="'+(stable.checks[k]?"ok":"bad")+'">'+(stable.checks[k]?"✓ 通过":"× 未过")+"</span>　"+s+"</p>").join("");
+const delta=(g,s)=>g.by_seed[s].comparisons.wam_minus_servo;
+const net=(g,s)=>delta(g,s).win-delta(g,s).loss;
+$("strata").innerHTML=table(["分组","种子 42 净胜","种子 137 净胜"],[...["final","stress"].map(n=>[captions[n],...[42,137].map(s=>net(D.groups[n],s))]),...["A","B"].map(n=>[n+" 组 · 等权",...[42,137].map(s=>net(D.groups.equal.by_block[n],s))])]);
+
+const val=D.fit.validation,cur=D.groups.equal;
+const current={arms:cur.arms,comparison:cur.comparisons.wam_minus_servo,passed:stable.passed};
+$("history").innerHTML=table(["独立计分","原比例校正","完整方法","差值（百分点）","95% 区间","稳定性"],[...D.history,current].map((r,i)=>[["6A　抓取预测","6B　增加投放预测","6C　延长抓取预测时域"][i],...["servo","wam"].map(n=>r.arms[n].successes+" / "+r.arms[n].n),signed(r.comparison.delta_pp),ci(r.comparison),r.passed?"通过":"未通过"]));
+$("fit").textContent="重新拟合的抓取模型共 "+D.fit.parameters.toLocaleString()+" 个参数。开发验证集包含 "+val.prefixes+" 条抓取前轨迹，覆盖 "+val.outcomes.toLocaleString()+" 种起点、动作与工况组合。";
+$("local").innerHTML=table(["开发验证","搬运位置平均误差（毫米）","保持接触得分均方误差"],[["model","完整预测"],["no_context","移除观测信息"],["shuffled_options","打乱动作对应关系"],["action_average","平均各动作预测"]].map(([id,name])=>[name,val[id].transport_mm.toFixed(2),val[id].retention_mse.toFixed(4)]));
+const motionNames=["沿用策略","居中","抬高居中","向左微调","向右微调"];
+const optNames=["原比例控制","原路径加试提检查","预留 42 mm","预留 77 mm","预留 54 mm · 目标升 9 mm","预留 20 mm · 目标降 7 mm"];
+function counts(name,list,key){
+ return table([name,...methods.map(k=>labels[k])],list.map((s,i)=>[s,...methods.map(k=>D.rollouts.filter(r=>r.arm===k&&r[key]===(i===5&&key==="transport_option"?"":i)).length)]));
+}
+$("motion").innerHTML=counts("投放阶段",[...motionNames,"无投放决策"],"transport_option");
+$("counts").innerHTML=counts("抓取阶段",optNames,"option");
+$("audit").textContent="240 个起点各用两个种子和两种工况，共 "+pairs.size+" 组配对。五种方法合计 "+D.rollouts.length.toLocaleString()+" 条计分记录，其中 "+(D.rollouts.length-D.reused).toLocaleString()+" 条实际执行仿真，另有 "+D.reused.toLocaleString()+" 条在动作和反馈时点均相同的情况下共用轨迹。";
+$("hash").innerHTML=["实验方案　"+D.protocol,"起点库　"+D.bank_sha256,"模型配置　"+D.candidate,...Object.keys(D.sources).map(k=>captions[k]+"　"+D.sources[k].sha256)].join("<br>");
+$("csv").onclick=()=>{
+ const keys=Object.keys(D.rollouts[0]);const data=[keys.join(","),...D.rollouts.map(r=>keys.map(k=>r[k]).join(","))].join("\r\n");
+ const a=document.createElement("a");a.download="SmolVLA_4800.csv";a.href=URL.createObjectURL(new Blob([data],{type:"text/csv"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+change("equal");
+let clock=0,videos=[],selected=null;
+const sides=["servo","wam"];
+const xy=(i,v)=>[38+900*i/280,131-2.35*v];
+function tick(t,jump){
+ const i=Math.max(0,Math.min(Math.round(t),Number($("scrub").max)));
+ $("scrub").value=i;
+ $("time").textContent="第 "+i+" 步　/　"+(i/20).toFixed(2)+" 秒";
+ const x=xy(i,0)[0];$("cursor").setAttribute("x1",x);$("cursor").setAttribute("x2",x);
+ if(jump)for(const v of videos)v.currentTime=Math.min(i/20,Number.isFinite(v.duration)?v.duration:i/20);
+}
+function stop(){
+ cancelAnimationFrame(clock);
+ videos.forEach(v=>v.pause());$("play").textContent="同步播放";
+}
+function draw(){
+ stop();const c=selected=clips[Number($("caseId").value)];
+ $("caption").textContent=captions[c.split]+"　/　"+names[c.task]+"　/　新库行号 "+c.init+"　/　种子 "+c.seed+"　/　模型选择 · "+optNames[c.wam.option]+"　/　"+(c.wam.motion===null?"未进入投放选择":motionNames[c.wam.motion])+"。同起点的固定抓取"+(c.outcomes.fixed?"成功":"超时")+"，仅抓取模型"+(c.outcomes.grasp?"成功":"超时")+"。";
+ $("movie").innerHTML=sides.map(k=>'<div><b>'+labels[k]+'</b>　<span class="'+(c[k].success?'ok':'bad')+'">'+(c[k].success?'成功':'超时')+'</span>　'+c[k].steps+' 步 · '+c[k].queries+' 次查询<div class="video"><video muted playsinline preload="auto" id="v'+k+'"></video></div></div>').join("");
+ videos=sides.map(k=>{const v=$("v"+k);v.src="data:video/mp4;base64,"+c[k].mp4;return v});
+ $("scrub").max=Math.max(c.wam.steps,c.servo.steps);
+ const lines=[0,20,40].map(v=>'<text x="6" y="'+(xy(0,v)[1]+4)+'">'+v+'</text><path d="M38 '+xy(0,v)[1]+'h900" stroke="#c8d8d4"/>').join("");
+ const paths=sides.map((k,i)=>'<polyline fill="none" stroke-width="2.7" stroke="'+(i?'#007c70':'#c47440')+'" points="'+c[k].gap.map((v,j)=>xy(j,v).join(",")).join(" ")+'"/>').join("");
+ const marks=c.wam.events.filter(e=>e[0]!=="wait").map(([key,t])=>'<path stroke="#678792" stroke-dasharray="3 4" d="M'+xy(t,0)[0]+' 20v111"/>').join("");
+ $("plot").innerHTML='<svg viewBox="0 0 960 160" style="font-size:14px;fill:#567078" role="img" aria-label="夹爪半开度随仿真步数变化">'+lines+marks+paths+[0,70,140,210,280].map(n=>'<text text-anchor="middle" x="'+xy(n,0)[0]+'" y="153">'+n+'</text>').join("")+'<line id="cursor" y1="14" y2="136" stroke="#132e38" stroke-width="2"/></svg>';
+ $("events").textContent=c.wam.events.filter(e=>e[0]!=="wait").map(([key,t])=>({align:"开始校正",close:"请求闭爪",settle:"等待夹稳",place:"投放校正"}[key]||"控制事件")+" "+t+" 步").join("　");
+ tick(0,false);
+}
+$("caseId").innerHTML=clips.map((c,i)=>'<option value="'+i+'">'+captions[c.split]+" · "+names[c.task]+" · "+(c.wam.success===c.servo.success?"结果相同":c.wam.success?"新增成功":"新增失败")+'</option>').join("");
+$("caseId").value="0";$("caseId").onchange=draw;$("scrub").oninput=()=>{stop();tick(+$("scrub").value,true)};
+$("play").onclick=async()=>{
+ if(videos.some(v=>!v.paused)){stop();return}
+ const i=Number($("scrub").value);const playFrom=i>=Number($("scrub").max)?0:i;
+ tick(playFrom,true);
+ try{
+  await Promise.all(videos.filter((v,j)=>playFrom<selected[sides[j]].steps).map(v=>v.play()));
+  $("play").textContent="暂停";
+  const animate=()=>{
+   const t=Math.max(...videos.map(v=>v.currentTime));
+   tick(t*20,false);
+   if(videos.every(v=>v.paused||v.ended)){stop();return}
+   clock=requestAnimationFrame(animate);
+  };animate();
+ }catch{stop();videos.forEach(v=>v.controls=true)}
+};
+draw();
+</script></body></html>

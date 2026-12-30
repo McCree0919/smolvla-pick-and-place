@@ -1,0 +1,243 @@
+"""Tests on synthetic matched outcomes only. No simulation assets required."""
+from contextlib import redirect_stdout
+import csv
+import hashlib
+import io
+import itertools
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from stage6b import statistics_b as s
+
+
+def design():
+    return dict(tasks=list(s.TASKS), starts=list(s.STARTS), seeds=list(s.SEEDS), arms=list(s.ARMS),
+                blocks={key: list(ids) for key, ids in s.BLOCKS.items()}, splits=list(s.CONDITIONS),
+                primary="wam", reference="servo", ablation="fixed")
+
+
+def fixture():
+    rows = {}
+    for condition in s.CONDITIONS:
+        group = []
+        for task, init, seed, arm in itertools.product(s.TASKS, s.STARTS, s.SEEDS, s.ARMS):
+            success = {"wam": True, "servo": task >= 5, "fixed": task < 5, "prior": task >= 5,
+                       "grasp": task >= 4}[arm]
+            group.append(dict(
+                task=task, init=init, seed=seed, arm=arm, stress=(condition == "stress"),
+                success=success, retries=0, queries=9 if arm == "wam" else 10, steps=100 if success else 280,
+                initial_hash=hashlib.sha256(f"{task}:{init}".encode()).hexdigest(),
+            ))
+        if condition == "stress":
+            group.reverse()
+        rows[condition] = group
+    return rows
+
+
+class Statistics6BTest(unittest.TestCase):
+    def setUp(self):
+        work = TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.folder = Path(work.name)
+        self.proto = self.folder / "protocol.json"
+        self.proto.write_text(json.dumps(design()), encoding="utf-8")
+        self.rows = fixture()
+
+    def write(self):
+        for condition, rows in self.rows.items():
+            dest = self.folder / condition
+            dest.mkdir(exist_ok=True)
+            text = "".join(json.dumps(r) + "\n" for r in rows)
+            (dest / "rollouts.jsonl").write_text(text, encoding="utf-8")
+
+    def report(self):
+        self.write()
+        return s.analyze(self.folder)
+
+    def test_complete_grid_and_cli(self):
+        self.write()
+        with redirect_stdout(io.StringIO()):
+            s.main([str(self.folder), "--protocol", str(self.proto)])
+        report = json.loads((self.folder / "results.json").read_text(encoding="utf-8"))
+        self.assertEqual(report, s.analyze(self.folder, design()))
+        self.assertTrue(report["stability"]["passed"])
+        self.assertTrue(report["attribution"]["all_positive"])
+        group = report["groups"]["equal"]
+        self.assertEqual(len(group["comparisons"]), 10)
+        pair = group["comparisons"][s.PRIMARY]
+        self.assertEqual((pair["n_pairs"], pair["win"], pair["loss"], pair["tie"]), (720, 360, 0, 360))
+        self.assertEqual(pair["task_net"], [72] * 5 + [0] * 5)
+        self.assertEqual(pair["delta_total_queries"], -720)
+        self.assertEqual(pair["delta_total_steps"], -64800)
+        self.assertEqual(pair["delta_pp"], 50)
+        flipped = group["comparisons"]["fixed_minus_servo"]
+        self.assertEqual((flipped["win"], flipped["loss"], flipped["tie"]), (360, 360, 0))
+        self.assertEqual(group["arms"]["wam"]["ci95_pct"], [100, 100])
+        for name, split in report["groups"].items():
+            n = 720 if name == "equal" else 360
+            self.assertEqual(split["by_seed"]["42"]["arms"]["wam"]["n"], n // 2)
+            self.assertEqual(split["by_block"]["A"]["by_seed"]["137"]["arms"]["prior"]["n"], n // 4)
+        summary = self.folder / "summary.csv"
+        self.assertEqual(summary.read_bytes(), s.csv_bytes(report))
+        with summary.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 3 * 3 * 3 * 10 + 3 * 10)
+        self.assertEqual(sum(1 for r in rows if r["n_pairs"] == "720"), 10)
+        self.assertEqual(sum(1 for r in rows if r["condition"] == "equal_without_butter"), 10)
+
+    def test_historical_cut_is_strict(self):
+        # 702 / 720 is exactly 97.5%. Vary only one candidate outcome.
+        for r in self.rows["final"]:
+            if r["arm"] == "wam" and r["task"] == 0 and r["seed"] == 42:
+                r["success"] = False
+                r["steps"] = 280
+                last = r
+        gate = self.report()["stability"]
+        self.assertFalse(gate["passed"])
+        self.assertFalse(gate["checks"]["above_historical_97_5"])
+        self.assertEqual(gate["absolute_rate_pct"], 97.5)
+        last.update(success=True, steps=100)
+        self.assertTrue(self.report()["stability"]["passed"])
+
+    def test_primary_success_does_not_imply_attribution(self):
+        for rows in self.rows.values():
+            for r in rows:
+                if r["arm"] == "fixed":
+                    r.update(success=True, steps=100, queries=9, reuse="wam")
+        result = self.report()
+        overall = result["groups"]["equal"]
+        self.assertTrue(result["stability"]["passed"])
+        self.assertEqual(overall["arms"]["fixed"]["reused"], 720)
+        self.assertEqual(overall["comparisons"]["wam_minus_fixed"]["tie"], 720)
+        self.assertFalse(result["attribution"]["all_positive"])
+        self.assertTrue(result["attribution"]["positive_ci95_lower"]["wam_minus_prior"])
+
+    def test_reuse_chain_must_resolve_to_matching_run(self):
+        case = {r["arm"]: r for r in self.rows["final"]
+                if (r["task"], r["seed"], r["init"]) == (0, 42, 7)}
+        case["fixed"].update(queries=9, reuse="wam")
+        self.assertEqual(self.report()["groups"]["equal"]["arms"]["fixed"]["reused"], 1)
+        case["wam"].update(reuse="fixed")
+        with self.assertRaisesRegex(ValueError, "cyclic"):
+            self.report()
+        case["wam"].update(reuse=None)
+        for name, value in (("success", False), ("queries", 8), ("steps", 99), ("retries", 1),
+                            ("reuse", "fixed"), ("reuse", "missing"), ("reuse", False)):
+            orig = case["fixed"][name]
+            case["fixed"][name] = value
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "reuse"):
+                self.report()
+            case["fixed"][name] = orig
+
+    def test_transport_specific_ablation_and_reuse(self):
+        for rows in self.rows.values():
+            for r in rows:
+                if r["arm"] == "grasp":
+                    r.update(success=True, steps=100, queries=9)
+                if r["arm"] == "wam":
+                    r["reuse"] = "grasp"
+        result = self.report()
+        self.assertTrue(result["stability"]["passed"])
+        self.assertEqual(result["groups"]["equal"]["comparisons"]["wam_minus_grasp"]["tie"], 720)
+        self.assertFalse(result["attribution"]["all_positive"])
+        self.assertFalse(result["attribution"]["positive_ci95_lower"]["wam_minus_grasp"])
+
+    def test_without_butter_does_not_affect_paired_gates(self):
+        for rows in self.rows.values():
+            for r in rows:
+                if r["task"] == 6 and r["arm"] == "wam":
+                    r.update(success=False, steps=280)
+        result = self.report()
+        self.assertFalse(result["stability"]["passed"])
+        self.assertEqual(result["groups"]["equal"]["arms"]["wam"]["successes"], 648)
+        self.assertEqual(result["design"]["sensitivity_tasks"], [0, 1, 2, 3, 4, 5, 7, 8, 9])
+        for label, group in result["without_butter"].items():
+            arm = group["arms"]["wam"]
+            self.assertEqual(arm["n"], 648 if label == "equal" else 324)
+            self.assertEqual(arm["success_rate"], 1.0)
+            self.assertEqual(len(group["comparisons"]["wam_minus_servo"]["task_net"]), 9)
+            self.assertEqual(group["comparisons"]["wam_minus_servo"]["loss"], 0)
+
+    def test_seed_and_block_marginal_gates(self):
+        for target in ("seed", "block"):
+            self.rows = fixture()
+            for rows in self.rows.values():
+                for r in rows:
+                    match = r["seed"] == 42 if target == "seed" else r["init"] in s.BLOCKS["A"]
+                    if r["arm"] == "servo" and match:
+                        r.update(success=True, steps=100)
+            gate = self.report()["stability"]
+            self.assertFalse(gate["passed"])
+            self.assertFalse(gate["checks"][f"strict_gain_each_{target}"])
+            self.assertEqual(sum(gate["checks"].values()), len(gate["checks"]) - 1)
+
+    def test_condition_can_tie_at_ceiling_but_not_regress(self):
+        for r in self.rows["final"]:
+            r.update(success=True, steps=100)
+        self.assertTrue(self.report()["stability"]["passed"])
+        first = next(r for r in self.rows["final"] if r["arm"] == "wam")
+        first.update(success=False, steps=280)
+        gate = self.report()["stability"]
+        self.assertFalse(gate["checks"]["nonnegative_each_condition"])
+        self.assertFalse(gate["passed"])
+
+    def test_concentrated_improvement_and_exact_percentiles(self):
+        for rows in self.rows.values():
+            for r in rows:
+                if r["arm"] == "servo" and r["task"] != 0:
+                    r.update(success=True, steps=100)
+        gate = self.report()["stability"]
+        self.assertEqual(gate["equal_ci95_lower_pp"], 0)
+        self.assertFalse(gate["passed"])
+        self.assertEqual(sum(gate["checks"].values()), len(gate["checks"]) - 1)
+        net = [2, -1, 1, 0]
+        empirical = sorted(100 * sum(draw) / 12 for draw in itertools.product(net, repeat=4))
+        self.assertEqual(s.task_interval(net, 12), [empirical[6], empirical[249]])
+
+    def test_no_shortcuts_in_protocol(self):
+        bad = [dict(primary="fixed"), dict(ablation="servo"), dict(reference="prior"),
+               dict(blocks=dict(A=s.BLOCKS["A"], B=s.BLOCKS["A"])), dict(tasks=[False, *s.TASKS[1:]]),
+               dict(starts=list(s.STARTS[:-1])), dict(arms=["servo", "servo", "prior", "wam"]),
+               dict(seeds=[42]), dict(splits=["final"])]
+        for change in bad:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                s.read_logs(self.folder, dict(design(), **change))
+
+    def test_missing_duplicate_or_invalid(self):
+        first = self.rows["final"][0]
+        for name, value in (("task", False), ("init", 34), ("seed", 43), ("success", 1),
+                            ("queries", 0), ("steps", 281), ("retries", -1), ("arm", "unknown"),
+                            ("initial_hash", "invalid"), ("stress", True)):
+            orig = first[name]
+            first[name] = value
+            with self.subTest(field=name), self.assertRaises(ValueError):
+                self.report()
+            first[name] = orig
+        last = self.rows["stress"].pop()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            self.report()
+        self.rows["stress"].extend([last, last])
+        with self.assertRaisesRegex(ValueError, "duplicate rollout"):
+            self.report()
+
+    def test_cross_condition_scene_mismatch(self):
+        for row in self.rows["stress"]:
+            if row["task"] == 0 and row["init"] == 7:
+                row["initial_hash"] = "a" * 64
+        with self.assertRaisesRegex(ValueError, "initial_hash mismatch"):
+            self.report()
+
+    def test_repeated_field_and_nonfinite_json(self):
+        self.write()
+        path = self.folder / "final" / "rollouts.jsonl"
+        raw = path.read_bytes()
+        for extra in (b'"success":true,', b'"invalid":NaN,'):
+            path.write_bytes(raw[:1] + extra + raw[1:])
+            with self.assertRaises(ValueError):
+                s.read_logs(self.folder)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,30 @@
+{
+  "name": "Stage 8 paired transfer diagnosis, revised geometry policies on new layouts",
+  "origin": "1cee642e578bc5facf67fdea8adce2032e61bd36",
+  "master": 980801,
+  "physical_tasks": [
+    3,
+    6,
+    9,
+    7
+  ],
+  "layouts_per_task": 16,
+  "policy_checkpoints": [
+    42,
+    137
+  ],
+  "paired_arm_ids": [
+    "base",
+    "height",
+    "path"
+  ],
+  "run_ids": [
+    "s8a-height-980801",
+    "s8b-approach-980801"
+  ],
+  "protocol": "All four source tasks use the Stage 7 object transformations on fresh layouts. Fixed 280 control steps, 20 Hz, 50 steps per policy query, seed 1000 for resets, no injected disturbances. Paired methods see the same starts, matched noise key and same two trained checkpoints. Equal observations and queries may reuse an audited trajectory only after the full executed action sequence and feedback boundaries match.",
+  "a": "Frozen Stage 7C full against full plus visual low silhouette height guard only. Keep selected index, XY and estimated carry offset at the decision.",
+  "b": "After A audit and report, compare the same height arm with its tall-target overhead approach enabled. An early XY alignment above the object replaces the second 20 steps. At 40 use the same frozen grasp and carry rules with the actual observation history. No other change.",
+  "measurement": "First original basket predicate under the original timeout. Compute successes and discordant wins/losses separately for t3, t6, t9 and t7. Group by mesh, problem scenes 3 and 9, and all four. Full-arm fork independently replayed against the published control loop. No exclusions or tuning on these layouts. No inspection of B outcomes before the B grid audit. No new model training.",
+  "limits": "Diagnostic follow-up to observed failures. Same two assets, new layouts. No claim of untouched categories or general gains. Within-task physical-layout bootstrap and exact one-sided sign exchange are descriptive. Conditional predictions may vary with the changed states. Earlier contacts, releases and path interactions are part of total effect."
+}

@@ -1,0 +1,84 @@
+{
+  "repo_id": "lerobot/libero",
+  "revision": "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4",
+  "task": "pick up the butter and place it in the basket",
+  "task_index": 27,
+  "fps": 10.0,
+  "camera_order": [
+    "observation.images.image",
+    "observation.images.image2"
+  ],
+  "episode_lengths": {
+    "873": 158,
+    "914": 154,
+    "927": 157,
+    "938": 178,
+    "961": 149,
+    "1012": 152,
+    "1124": 155,
+    "1183": 143,
+    "1185": 162,
+    "1212": 153
+  },
+  "frames": 1561,
+  "sha256": "cb4717e5f3ca501691d662319aae55351efc03554cf9d66a00534699ca0b78fe",
+  "stats_sha256": "d4e03a22ef5d89a910e32c233a509465ad0d265381a06745917d69fd8924a635",
+  "arrays": {
+    "camera1": {
+      "shape": [
+        1561,
+        256,
+        256,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    "camera2": {
+      "shape": [
+        1561,
+        256,
+        256,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    "state": {
+      "shape": [
+        1561,
+        8
+      ],
+      "dtype": "float32"
+    },
+    "action": {
+      "shape": [
+        1561,
+        7
+      ],
+      "dtype": "float32"
+    },
+    "episode_index": {
+      "shape": [
+        1561
+      ],
+      "dtype": "int64"
+    },
+    "frame_index": {
+      "shape": [
+        1561
+      ],
+      "dtype": "int64"
+    },
+    "timestamp": {
+      "shape": [
+        1561
+      ],
+      "dtype": "float32"
+    },
+    "task_index": {
+      "shape": [
+        1561
+      ],
+      "dtype": "int64"
+    }
+  }
+}

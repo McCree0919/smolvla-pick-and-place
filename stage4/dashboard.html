@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmolVLA · 十任务机械臂实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.68 system-ui,"Microsoft YaHei",sans-serif;background:#f4f5f1;color:#132e33}main{max-width:1120px;margin:auto;padding:28px}header,.row,.tabs,.key{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #c5d1cc;padding-bottom:14px;margin-bottom:26px;color:#42656a;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1.4px}header b{color:#005c51}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,45px);line-height:1.25;letter-spacing:-.04em;margin:6px 0 10px}h2{font-size:23px;letter-spacing:-.02em;margin:32px 0 12px}h3{font-size:18px;margin-bottom:6px}p{margin:7px 0}small,.note{font-size:13px;color:#557074}.lead{max-width:865px;color:#456067;font-size:16px}.tabs{gap:6px;justify-content:flex-start;background:#e4eae5;padding:5px;border-radius:12px;width:fit-content;margin:22px 0 14px}button,select{font:inherit;cursor:pointer;background:transparent;border:0;border-radius:9px;color:#34595c;padding:7px 14px}button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #002a2718;color:#006857;font-weight:700}button:hover{background:#fafbf8}
+.panel,.metric{padding:20px;background:white;border:1px solid #dbe2dc;border-radius:15px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.hero{display:grid;grid-template-columns:repeat(3,1fr);background:#0a3339;color:white;border-radius:16px;margin:14px 0 12px}.hero div{padding:20px 24px;min-width:0}.hero b{font-size:clamp(24px,3vw,36px);display:block;line-height:1.5;font-variant-numeric:tabular-nums}.hero small{display:block;color:#accbc6}.hero div:first-child b{color:#73edc7}.hero div.neg b{color:#ffba98}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;text-align:right}th,td{padding:10px 12px;border-bottom:1px solid #e6ebe7}th{font-size:13px;color:#546e73;background:#fafbf9;position:sticky;top:0}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:none}tr.em{font-weight:700;background:#e7f8f0;color:#006756}tr:hover td{background:#f1f6f4}.bad{color:#9b4123}.good{color:#006856}.bar{height:5px;border-radius:3px;background:#e7eeea;position:relative;overflow:hidden}.bar i{display:block;background:#238674;height:100%}.row h2{margin-bottom:10px}.panel p{max-width:900px}.smallbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:16px 0 8px}.smallbar i:nth-child(1){background:#239a79}.smallbar i:nth-child(2){background:#d3754e}.smallbar i:nth-child(3){background:#8ab7c0}.smallbar i:nth-child(4){background:#ccd6d9}
+.key{font-size:13px;justify-content:flex-start;color:#426068}code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}.muted{color:#5c7475}button.play{background:#12675c;color:white}.video{overflow:hidden;background:#0a2329;border-radius:10px}video{width:100%;display:block;aspect-ratio:2}summary{cursor:pointer;color:#176657;font-weight:600}details{margin-top:16px}details .scroll{max-height:450px;margin-top:12px}select{padding:6px;border:1px solid #bccdc7;background:white}.tag{font-size:12px;letter-spacing:.05em;font-weight:700;color:#16806c}.foot{font-size:13px;color:#4a6364;border-top:1px solid #b7ccc5;margin:28px 0 0;padding-top:12px}#clip{margin:14px 0}.metric strong{font-size:29px;display:block;color:#086659}#splitInfo{min-height:26px}#evidence{font-size:13px}
+@media(max-width:740px){main{padding:15px}.grid,.hero{grid-template-columns:1fr}.hero div{padding:12px 19px}.panel{padding:14px}h2{font-size:21px}.tabs{width:100%}button{font-size:14px;padding:6px 10px}.lead{font-size:15px}.row{gap:7px}}
+</style></head>
+<body><main>
+<header><b>SMOLVLA　 /　 LIBERO-OBJECT</b><span>RTX 5080　 •　 MuJoCo　 /　 20 Hz</span></header>
+<div class="tag">本地微调　·　动作条件世界模型　·　880 个仿真回合</div>
+<h1>什么时候可以少看一眼，什么时候应该重抓？</h1>
+<p class="lead">机械臂接收双相机画面与指令，把指定物体放入篮子。主实验比较六种控制器，第二批在不同起点复测五种控制器。两批正常条件下，<b id="topline"></b></p>
+<div class="row"><div class="tabs"><button id="normal" aria-pressed="true">正常任务　360 回合</button><button id="fault" aria-pressed="false">延迟抓取　120 回合</button></div><button id="csv" class="play">导出全部 880 场 CSV</button></div>
+<p id="splitInfo" class="note"></p><div id="hero" class="hero"></div>
+<div class="panel" id="matched"></div>
+<h2>六种控制方式</h2>
+<p class="note">固定方法每次执行 10 或 30 步。手写规则根据夹爪命令变化选择 10 或 20 步，用实测开度触发重试。预测方法分别测试调整间隔、抓空重试，以及同时使用两者的完整方法。</p>
+<div class="panel"><div id="overall" class="scroll"></div>
+<details><summary>主实验各方法与固定 10 步的逐场差异</summary><div class="scroll" id="comparisons"></div><p class="note">胜和负仅统计成败不同的配对。区间按完整任务重采样，数值为百分点。两组逐场结果完全一致时，零宽度区间不能说明两种方法在其他任务中等效。</p></details>
+<p id="efficiency"></p><p class="note">调用数为每回合 SmolVLA 平均查询次数。延迟为一次动作块推理和适用的世界模型前向计算，不含排队、仿真和渲染。控制步数计入超时与重试。调用减少本身不等于整套系统更快。</p></div>
+<div id="clip"></div>
+<h2>在另一批初态上复测</h2>
+<div class="panel"><h3 id="followTitle"></h3>
+<p>第一批的牛奶回放暴露了一个问题。遇到空抓时，策略自己也可能正在把手张开、重新向下接近。新增控制器先检查候选动作和世界模型的预测，若符合重抓条件就让策略继续 10 步，再判断是否退回。</p>
+<div id="follow" class="scroll"></div>
+<details><summary>复测各方法与固定 10 步的逐场差异</summary><div class="scroll" id="extraCompare"></div></details>
+<p id="guardStats"></p><div id="veto"></div><p class="note" id="followNotes"></p>
+<details><summary>查看复测配对记录</summary><div class="scroll" id="followTable"></div></details>
+<p class="note">这一批由第一批结果启发，方法与起点在复测前固定。正常初态 37、38，延迟初态 40、47，每种方法各 40 回合。更早的黄油单任务实验用过 37。两批独立列示，不合并计算。</p></div>
+<div class="row"><h2>主实验中哪些物体更难操作？</h2><select id="seed"><option value="all">两个训练种子</option><option value="42">种子 42</option><option value="137">种子 137</option></select></div>
+<div class="panel"><div id="tasks" class="scroll"></div><p class="note">每格为成功次数 / 回合数。切换种子只影响此表。</p>
+<details><summary>查看逐场配对记录</summary><div id="trials" class="scroll"></div><p class="note">✓ 为成功，× 为超时。括号内为策略调用次数。↺ 表示本场执行过退回重试。</p></details></div>
+<h2>如何作出控制决定</h2>
+<div class="grid"><div class="panel"><h3>接近时保持反馈，搬运时预测</h3>
+<p>SmolVLA 每次输出 50 步。完整方法在接近物体时每 10 步观察一次。抓取稳定后，动力学模型预测未来 5、10、20 和 30 步的夹爪间距、位置和画面特征。视预计开合、下降和位移变化，选择执行 10、20 或 30 步。</p><p class="note" id="hz"></p></div>
+<div class="panel"><h3>比较预计开度和实际开度</h3>
+<p>如果持续请求夹紧而手指几乎合拢，就结合前一段开度预测偏差与新动作的抓空风险决定是否恢复。触发后机械臂打开夹爪、抬高、退向起始位置，再交给策略。只允许一次，最多花 30 步，计入 280 步上限。</p>
+<p class="note">夹爪间距是代理信号。即使夹住错误物体，间距也可能正常。控制器无法读取目标物体的真实位置。</p></div></div>
+<h2>模型是否利用了动作？</h2>
+<div class="panel"><p>在留出的 20 条仿真回放上，比较动作条件预测、保持当前位置和错配动作三种做法。每个时间点的正确动作段来自该段真实执行命令。错配采用循环移位，把别的动作段配给当前观测。</p><div class="scroll" id="wm"></div>
+<p class="note">三个位置误差列给出末端位置欧氏距离的平均值，单位为毫米。视觉误差为两路 PCA 特征的均方根误差。每一预测跨度都使用相同有效起点，窗口有重叠。模型以低维状态和视觉特征为目标，不生成视频。</p></div>
+<h2>在策略执行时，预测还准吗？</h2>
+<div class="panel"><p>仅查看自适应间隔组。取模型在执行前给出的 10 步预测，与机械臂随后真实到达的状态比较。只纳入实际执行了完整候选前缀的窗口。</p><div id="closedLoop" class="scroll"></div>
+<p class="note" id="excluded"></p><p class="note">末端误差用三维欧氏距离，单位为毫米。抓空代理标签要求此前 7 步连续闭合且夹爪半开度小于 6 毫米。这里用 0.5 的概率阈值分析模型，实际控制器还结合了开度偏差等条件。窗口之间有关联，不能把它们当作独立回合。</p></div>
+<h2>训练与验证范围</h2><div class="grid">
+<div class="metric"><strong>100 条示范</strong>每任务 10 条，合计 14,738 帧。两次独立微调从同一公开基座开始，冻结视觉语言部分，每次训练 3,000 步。20 条额外示范留作验证。示范元数据为 10 Hz，仿真控制为 20 Hz，训练按离散步对齐。<p class="note" id="training"></p></div>
+<div class="metric"><strong>378,677 个参数</strong>动作条件前向模型在 100 条示范和 50 条训练回放上拟合，另留 20 条回放。仿真回放以训练示范的命令为基础，并非完全独立的动作来源。<p class="note">固定世界模型用于两种子。训练末端状态预测和抓空风险时，动作历史只用到目标状态出现前。</p></div>
+</div>
+<div class="foot"><p>若所有任务观测到相同差值，重采样区间会退化成单点，不能据此证明两种方法等效。预设主比较为正常组完整方法对固定 10 步。区间按 10 个任务整体进行 20,000 次配对重采样。同一个初态下的两个种子存在关联。区间横跨零时，不能据此认定成功率提升。其他比较均作探索性分析。</p>
+<p>正常组使用固定初态 34、36、48。压力组另用 49。两组不共享初态，不能用组间差值单独估计故障影响。原始归一化统计量来自公开数据集。结果仅限这 10 个仿真任务，未验证实机、未知物体或跨机器人迁移。</p>
+<details><summary>核对模型版本与证据</summary><div id="evidence"></div></details></div>
+</main>
+<script>
+const dataset=__DATA__;
+const clips=__MOVIES__;
+const labels={fixed10:"固定 10 步",fixed30:"固定 30 步",heuristic:"手写规则与重试",adaptive:"仅自适应间隔",recovery:"固定 10 步与预测重试",full:"完整方法",guarded:"允许策略自行重抓"};
+const objects=["字母汤罐","奶油奶酪","沙拉酱","烧烤酱","番茄酱","番茄意面酱","黄油","牛奶","巧克力布丁","橙汁"];
+const el=k=>document.getElementById(k), pct=v=>(100*v).toFixed(1)+"%",signed=v=>(v>0?"+":"")+v.toFixed(1);
+const make=(title,rows)=>'<table><thead><tr>'+title.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr class="'+(row[0]===labels.full?"em":"")+'">'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+let split="final";
+function contrast(s){
+ const arms=s.r.plan.arms.filter(k=>k!=="fixed10");
+ return make(["控制器","胜","负","成功率差","95% 区间","平均调用差","调用差 95% 区间"],arms.map(k=>{
+  const v=s.r.reference==="fixed10"?s.r.comparisons[k]:s.d.exploratory_contrasts[k+"_minus_fixed10"];
+  const q=s.cost[k];
+  return [labels[k],v.gain,v.loss,signed(v.delta_pp),"["+v.ci95_pp.map(signed).join(", ")+"]",q.mean_delta.toFixed(2),"["+q.ci.map(z=>z.toFixed(2)).join(", ")+"]"];
+ }));
+}
+function tasks(){
+ const r=dataset[split].r,seed=el("seed").value;
+ const a=r.plan.arms;
+ el("tasks").innerHTML=make(["目标物体",...a.map(k=>labels[k])],objects.map((obj,i)=>{
+ const group=seed==="all"?r.by_task[i]:r.by_task_seed[i][seed];
+ return [obj,...a.map(k=>group[k].successes+" / "+group[k].n+'<div class="bar"><i style="width:'+pct(group[k].success_rate)+'"></i></div>')]}));
+}
+function show(name){
+ split=name;
+ const s=dataset[split],r=s.r,x=r.arms.full,b=r.arms.fixed10,c=r.comparisons.full,q=100*(x.mean_queries/b.mean_queries-1);
+ el("normal").setAttribute("aria-pressed",name==="final");el("fault").setAttribute("aria-pressed",name==="stress");
+ el("splitInfo").textContent=name==="final"?"每项任务 3 个起点 × 2 个训练种子。每个控制器共 60 回合。":"每项任务 1 个起点 × 2 个训练种子。首次请求闭合时强制夹爪打开 14 步，之后恢复正常。";
+ el("hero").innerHTML='<div class="'+(c.delta_pp<0?'neg':'')+'">完整方法成功率<b>'+pct(x.success_rate)+'</b><small>'+x.successes+' / '+x.n+'　·　固定 10 步为 '+b.successes+' / '+b.n+'</small></div><div>成功率差，百分点<b>'+signed(c.delta_pp)+'</b><small>按任务重采样 95% 区间 ['+c.ci95_pp.map(signed).join(", ")+']</small></div><div>平均策略调用变化<b>'+signed(q)+'%</b><small>每回合 '+b.mean_queries.toFixed(1)+' → '+x.mean_queries.toFixed(1)+' 次</small></div>';
+ const e=s.cost.adaptive;
+ el("efficiency").textContent="只调整执行间隔时，策略调用从 "+b.total_queries+" 次变为 "+r.arms.adaptive.total_queries+" 次，平均每回合变化 "+signed(e.mean_delta)+" 次，按任务重采样的 95% 区间为 ["+e.ci.map(signed).join(", ")+"]。";
+ const d=s.d.counts.full,m=[c.gain,c.loss,c.both,c.neither];
+ el("matched").innerHTML='<h3>同一起点与种子下的 '+r.n_pairs+' 组对照</h3><div class="smallbar">'+m.map(n=>'<i style="width:'+pct(n/r.n_pairs)+'"></i>').join("")+'</div><div class="key"><span class="good">仅完整方法成功 '+c.gain+'</span><span class="bad">仅固定 10 步成功 '+c.loss+'</span><span>两者成功 '+c.both+'</span><span>两者失败 '+c.neither+'</span></div><p>完整方法触发 '+x.total_retries+' 次恢复，其中 '+(d.success_after_retry||0)+' 次最终完成放置。重试后完成与相对基线新增成功是两个不同指标。</p>';
+ const a=r.plan.arms;
+ el("overall").innerHTML=make(["控制器","成功","成功率","平均调用","平均步数","重试","P50 / P95 毫秒"],a.map(k=>{const v=r.arms[k];return [labels[k],v.successes+" / "+v.n,pct(v.success_rate),v.mean_queries.toFixed(2),v.mean_steps.toFixed(1),v.total_retries,v.p50_ms.toFixed(1)+" / "+v.p95_ms.toFixed(1)]}));
+ el("hz").textContent="完整方法中，"+[10,20,30].map(h=>h+" 步执行间隔选择了 "+(d.horizons[h]||0)+" 次").join("，")+"。";
+ el("trials").innerHTML=make(["物体 / 初态 / 种子",...a.map(k=>labels[k])],r.pairs.map(p=>[objects[p.task]+" / "+p.init+" / "+p.seed,...a.map(k=>{const v=p.arms[k];return '<span class="'+(v.success?"good":"bad")+'">'+(v.success?"✓":"×")+' ('+v.queries+') '+(v.retries?"↺":"")+'</span>'})]));
+ tasks();
+ const f=dataset.follow[name], arms=f.r.plan.arms, g=f.r.comparisons.guarded, v=f.d.counts.guarded;
+ el("comparisons").innerHTML=contrast(s);
+ el("extraCompare").innerHTML=contrast(f);
+ el("followTitle").textContent=(name==="final"?"正常抓取":"首次闭合被延迟")+"　·　200 回合";
+ el("follow").innerHTML=make(["控制器","成功","成功率","平均调用","总调用","退回次数","调用量相对固定 10 步"],arms.map(k=>{const z=f.r.arms[k];return [labels[k],z.successes+" / "+z.n,pct(z.success_rate),z.mean_queries.toFixed(2),z.total_queries,z.total_retries,signed(100*(z.total_queries/f.r.arms.fixed10.total_queries-1))+"%"]}));
+ el("guardStats").textContent="允许自行重抓后，相对完整方法多救回 "+g.gain+" 场，新增失败 "+g.loss+" 场。成功率变化 "+signed(g.delta_pp)+" 个百分点，按任务重采样的 95% 区间为 ["+g.ci95_pp.map(signed).join(", ")+"]。";
+ el("followNotes").textContent="共 "+(v.deferred_episodes||0)+" 个回合触发过暂缓退回，累计暂缓 "+(v.deferred||0)+" 次。所列退回次数只计实际执行的退回动作。";
+ el("followTable").innerHTML=make(["任务 / 初态 / 种子",...arms.map(k=>labels[k])],f.r.pairs.map(p=>[objects[p.task]+" / "+p.init+" / "+p.seed,...arms.map(k=>{const z=p.arms[k];return '<span class="'+(z.success?"good":"bad")+'">'+(z.success?"✓":"×")+' ('+z.queries+') '+(z.retries?"↺":"")+'</span>'})]));
+ const frames=[s.forecasts,f.forecasts];
+ el("closedLoop").innerHTML=make(["批次","窗口数","末端误差","位置不变","半开度误差","抓空精确率","抓空召回率"],frames.map((m,i)=>[i?"复测":"主实验",m.n,m.position_mm.toFixed(2),m.persistence_mm.toFixed(2),m.gap_mae_mm.toFixed(2),m.empty_tp+m.empty_fp?pct(m.empty_tp/(m.empty_tp+m.empty_fp)):"无",m.empty_tp+m.empty_fn?pct(m.empty_tp/(m.empty_tp+m.empty_fn)):"无"]));
+ el("excluded").textContent=frames.map((m,i)=>(i?"复测":"主实验")+"剔除 "+m.short_terminal_windows+" 个提前结束窗口、"+m.changed_by_fault+" 个实际指令被更改的窗口").join("。")+"。";
+ el("veto").innerHTML=name==="final"?'<div class="row"><select id="example"><option value="guard">烧烤酱 · 暂缓后成功</option><option value="counter">番茄酱 · 暂缓后失败</option></select><button class="play" id="playGuard">同步播放</button></div><p id="condition"></p><div class="grid" id="vetoVideos"></div><p class="note">根据实验结果选取的正反两例。切换物体可比较同一规则的不同后果。</p>' :"";
+ if(name==="final"){
+   const changePair=()=>{
+     const pair=clips[el("example").value];
+     el("condition").textContent=objects[pair.task]+" · 初态 38 · 种子 137。前 "+pair.at+" 步的动作、状态完全相同。第 "+pair.at+" 步的候选计划和预测也相同。计划前 10 步中有 "+pair.opened+" 步要求张开，模型预测 10 步后半开度为 "+pair.gap+" 毫米，20 步后下降 "+pair.drop+" 毫米。右侧因此暂缓退回。";
+     el("vetoVideos").innerHTML=["full","guarded"].map(k=>'<div><p><b>'+labels[k]+'</b>　'+(pair[k].ok?"成功":"超时")+'　'+pair[k].steps+' 步</p><div class="video"><video id="extra_'+k+'" controls muted playsinline preload="metadata"></video></div></div>').join("");
+     const players=["full","guarded"].map(k=>{const v=el("extra_"+k);v.src="data:video/mp4;base64,"+pair[k].data;return v});
+     el("playGuard").onclick=()=>players.forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
+   };
+   el("example").onchange=changePair;
+   el("example").value="guard";
+   changePair();
+ }
+ const clip=clips[name];
+ document.querySelectorAll("video").forEach(v=>v.pause());
+ el("clip").innerHTML=clip?'<h2>配对回放 · '+objects[clip.task]+'</h2><div class="panel"><div class="row"><span>初态 '+clip.init+'　/　种子 '+clip.seed+'</span><button id="play" class="play">同步播放</button></div><div class="grid">'+["fixed10","full"].map(k=>'<div><p><b>'+labels[k]+'</b>　'+(clip[k].ok?'成功':'超时')+'　'+clip[k].steps+' 步</p><div class="video"><video id="'+k+'" controls muted playsinline preload="metadata"></video></div></div>').join("")+'</div><p class="note">这两对案例根据结果选取，用于说明成功与失败。左半幅为固定相机，右半幅为腕部相机。按仿真时钟 20 Hz 同步回放。每个视频的状态与策略查询帧均已核对。</p><p>'+clip.note+'</p></div>':"";
+ if(clip){for(const k of ["fixed10","full"])el(k).src="data:video/mp4;base64,"+clip[k].data;el("play").onclick=()=>{for(const k of ["fixed10","full"]){el(k).currentTime=0;el(k).play().catch(()=>{})}}}
+}
+el("csv").onclick=()=>{
+ const rows=[["study","condition","task","init","seed","controller","success","steps","calls","retries","initial_sha256"]];
+ for (const [study,group] of [["main",dataset],["followup",dataset.follow]]) {
+   for(const name of ["final","stress"])for(const p of group[name].r.pairs)for(const [arm,z] of Object.entries(p.arms)){
+     rows.push([study,name,p.task,p.init,p.seed,arm,+z.success,z.steps,z.queries,z.retries,p.initial_hash]);
+   }
+ }
+ const url=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="SmolVLA_880.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+const results=[dataset.final,dataset.follow.final];
+const saved=results.map(t=>pct(1-t.r.arms.adaptive.total_queries/t.r.arms.fixed10.total_queries));
+const agree=results.every(t=>t.r.pairs.every(p=>p.arms.fixed10.success===p.arms.adaptive.success));
+el("topline").textContent="仅调整执行间隔时，策略调用分别减少 "+saved.join(" 和 ")+"。"+(agree?"与固定 10 步逐场成败一致。":"逐场成败存在差异。");
+el("normal").onclick=()=>show("final");el("fault").onclick=()=>show("stress");el("seed").onchange=tasks;
+el("wm").innerHTML=make(["预测跨度","世界模型","保持原位","错配动作","视觉误差","半开度误差"],[5,10,20,30].map(h=>{const m=dataset.wm[h];return [h+" 步",...["forecast","persistence","shuffled_actions"].map(k=>m[k].position_mm.toFixed(1)),m.forecast.latent_rmse.toFixed(3),m.forecast.gap_mae_mm.toFixed(2)+" mm"]}));
+el("training").textContent="单张 RTX 5080，策略训练峰值 "+dataset.vram+" GiB。此处统计 PyTorch 已分配显存，不包含桌面及渲染。";
+el("evidence").innerHTML=Object.entries(dataset.hashes).map(([k,v])=>'<p>'+k+'<br><code>'+v+'</code></p>').join("");
+show("final");
+</script></body></html>

@@ -1,0 +1,541 @@
+[
+  {
+    "label": "lemon_before",
+    "stage": 8,
+    "study": "s8a-height-980801",
+    "arm": "base",
+    "task": 3,
+    "init": 1,
+    "seed": 42,
+    "marker_sha256": "64394527e1cb1658c9746086e5e2acb97168c3c71bc460e639b7c1bae36c0db0",
+    "trace_sha256": "c29d58040e6849e9ad313498f8f52165f4287a884930861d31b64cf23b4397cb",
+    "initial_hash": "dc0be098522e6775c4c6803973380c4923f8921bdb1b40fef3ce43502c0628d9",
+    "steps": 280,
+    "success": false,
+    "events": [
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        64
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      79,
+      109,
+      129,
+      149,
+      159,
+      169,
+      179,
+      189,
+      199,
+      219,
+      229,
+      249,
+      259,
+      269,
+      279
+    ],
+    "verified_states": 281
+  },
+  {
+    "label": "lemon_after",
+    "stage": 8,
+    "study": "s8a-height-980801",
+    "arm": "height",
+    "task": 3,
+    "init": 1,
+    "seed": 42,
+    "marker_sha256": "a9b1ad35e7866a119a3ff401da3f45781c2e9313cb9bdb1025d0065b5c5d3d90",
+    "trace_sha256": "ef4f1423e8845815fe68ff2f2fe6d0281a3a7beb7f50e77ee49f4328c8827850",
+    "initial_hash": "dc0be098522e6775c4c6803973380c4923f8921bdb1b40fef3ce43502c0628d9",
+    "steps": 142,
+    "success": true,
+    "events": [
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        64
+      ],
+      [
+        "carry",
+        79
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      79,
+      129,
+      136
+    ],
+    "verified_states": 143
+  },
+  {
+    "label": "box_before",
+    "stage": 8,
+    "study": "s8a-height-980801",
+    "arm": "height",
+    "task": 9,
+    "init": 1,
+    "seed": 42,
+    "marker_sha256": "3ab908153f5f1a20e853b7d26aeccf774992f369fde8c3939268d0f86b416ab8",
+    "trace_sha256": "b97943b4c611164fd7522b9e711255ced257653cd187d00564b725083a5bb4ab",
+    "initial_hash": "b1bcaec1ed13da5dd49791057c05d6cfaaa5dabf87dcd715c48a0337ee5c592d",
+    "steps": 280,
+    "success": false,
+    "events": [
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        58
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      73,
+      103,
+      123,
+      143,
+      153,
+      163,
+      173,
+      183,
+      193,
+      203,
+      213,
+      223,
+      243,
+      263,
+      273
+    ],
+    "verified_states": 281
+  },
+  {
+    "label": "box_after",
+    "stage": 8,
+    "study": "s8b-approach-980801",
+    "arm": "path",
+    "task": 9,
+    "init": 1,
+    "seed": 42,
+    "marker_sha256": "8f2eb73d619f2c3dae05dda0bdcfd8379e38cb185a14896ec3a029914e4afb77",
+    "trace_sha256": "e31a24e6be9c919dd20371a87222cb72df44605f8145910da693b59a3b90ec7e",
+    "initial_hash": "b1bcaec1ed13da5dd49791057c05d6cfaaa5dabf87dcd715c48a0337ee5c592d",
+    "steps": 159,
+    "success": true,
+    "events": [
+      [
+        "overhead",
+        20
+      ],
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        67
+      ],
+      [
+        "carry",
+        82
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      82,
+      132
+    ],
+    "verified_states": 160
+  },
+  {
+    "label": "rim_before",
+    "stage": 9,
+    "study": "s9a-height-990901",
+    "arm": "path",
+    "task": 9,
+    "init": 4,
+    "seed": 137,
+    "marker_sha256": "555fefbe0c6bf441c13f1366eae5d6c017388b983b6c05335e6e5acae7d03c0f",
+    "trace_sha256": "454ae9055fd8175667ee414a7d51c9579d60b45316c6e4172731f86f6269deb9",
+    "initial_hash": "d03f4bae7e1963fef714789552cb6f28ae7d6437fa4e53fadff8def2dabfa762",
+    "steps": 280,
+    "success": false,
+    "events": [
+      [
+        "overhead",
+        20
+      ],
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        67
+      ],
+      [
+        "carry",
+        82
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      82,
+      132,
+      172,
+      182,
+      192,
+      202,
+      212,
+      222,
+      232,
+      242,
+      252,
+      262,
+      272
+    ],
+    "verified_states": 281
+  },
+  {
+    "label": "rim_after",
+    "stage": 9,
+    "study": "s9a-height-990901",
+    "arm": "place",
+    "task": 9,
+    "init": 4,
+    "seed": 137,
+    "marker_sha256": "e271cf4eb2ea3a4805c978fbbdd3cc391f259e2923b9b1f2967dad9ef2f562c3",
+    "trace_sha256": "417822d935251e5fa1f981859e2b4aa4c7124b15a31d939d59bb0bc49476a850",
+    "initial_hash": "d03f4bae7e1963fef714789552cb6f28ae7d6437fa4e53fadff8def2dabfa762",
+    "steps": 176,
+    "success": true,
+    "events": [
+      [
+        "overhead",
+        20
+      ],
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        67
+      ],
+      [
+        "carry",
+        82
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      82,
+      132
+    ],
+    "verified_states": 177
+  },
+  {
+    "label": "rim_limit",
+    "stage": 9,
+    "study": "s9a-height-990901",
+    "arm": "place",
+    "task": 7,
+    "init": 5,
+    "seed": 42,
+    "marker_sha256": "da204d08ec8429ebdce044ba7ae060d42c813c3e62f324ae8bf079cd6bce7e95",
+    "trace_sha256": "129a1d2b04fbe91f3109220c95e6934b8197bb519875ac8b20296675a99891bd",
+    "initial_hash": "c2ca484e7348dfc2d5d6617df6d18580a686f1bcda66d4925a44319ea0b6f3ef",
+    "steps": 280,
+    "success": false,
+    "events": [
+      [
+        "overhead",
+        20
+      ],
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        67
+      ],
+      [
+        "carry",
+        82
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      82,
+      132,
+      182,
+      187,
+      207,
+      227,
+      247,
+      267
+    ],
+    "verified_states": 281
+  },
+  {
+    "label": "bread_before",
+    "stage": 10,
+    "study": "s10c-regression-101001",
+    "arm": "place",
+    "task": 1,
+    "init": 37,
+    "seed": 137,
+    "marker_sha256": "0eef5c2c38cc4ccc07531a767b9ff5c319128272a2b257e6b0894359c945424d",
+    "trace_sha256": "4707ade6e9722fa92e667076c7226464e82c8fe991795e386f7ee790576809f7",
+    "initial_hash": "eb89f23b5ec7af3bdd38dff2e09d7e010ec934ba212dee7ccc49c708fd08c3bb",
+    "steps": 280,
+    "success": false,
+    "events": [
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        49
+      ],
+      [
+        "carry",
+        64
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      64,
+      112,
+      139,
+      159,
+      179,
+      189,
+      199,
+      209,
+      219,
+      229,
+      239,
+      259,
+      279
+    ],
+    "verified_states": 281
+  },
+  {
+    "label": "bread_after",
+    "stage": 10,
+    "study": "s10c-regression-101001",
+    "arm": "center",
+    "task": 1,
+    "init": 37,
+    "seed": 137,
+    "marker_sha256": "309a500bcf58930804f5442733e7b54fd1be26d6b8378b39c25b5a8113fa8a76",
+    "trace_sha256": "fce5e921c20345122d4b6d1567da6b96e65f91c0ab4617a3ac06cfc2eef9333d",
+    "initial_hash": "eb89f23b5ec7af3bdd38dff2e09d7e010ec934ba212dee7ccc49c708fd08c3bb",
+    "steps": 154,
+    "success": true,
+    "events": [
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        49
+      ],
+      [
+        "carry",
+        64
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      64,
+      114
+    ],
+    "verified_states": 155
+  },
+  {
+    "label": "can",
+    "stage": 10,
+    "study": "s10c-regression-101001",
+    "arm": "center",
+    "task": 0,
+    "init": 32,
+    "seed": 42,
+    "marker_sha256": "3d1ae6f58369955b9ae1fb139fb98ad8dfff9d0522c695a532fcc5864a0b9c38",
+    "trace_sha256": "209ae2d513cd99b71526cb4b1d9024dc9b4c1330a73466e219a56fd086c21a6d",
+    "initial_hash": "4ef89ea8443097ed9aab239562652bfdc47f2200d8db2fca62d1a68b3de00e2f",
+    "steps": 175,
+    "success": true,
+    "events": [
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        61
+      ],
+      [
+        "carry",
+        76
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      76,
+      126
+    ],
+    "verified_states": 176
+  },
+  {
+    "label": "bottle",
+    "stage": 10,
+    "study": "s10c-regression-101001",
+    "arm": "center",
+    "task": 2,
+    "init": 32,
+    "seed": 42,
+    "marker_sha256": "c976de706b6729dd6fd303aaa1254fa0bbc0320dac98e95291a02c073131b1a4",
+    "trace_sha256": "93f73832377b1256a385430066849e413229b514158f94ba640abc0f110b5a47",
+    "initial_hash": "8a45fa821c6866d0d2f2f5bee3a0306ded20415205f607752cea597271c322a8",
+    "steps": 142,
+    "success": true,
+    "events": [
+      [
+        "overhead",
+        20
+      ],
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        55
+      ],
+      [
+        "carry",
+        70
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      70,
+      120
+    ],
+    "verified_states": 143
+  },
+  {
+    "label": "lemon",
+    "stage": 10,
+    "study": "s10c-regression-101001",
+    "arm": "center",
+    "task": 3,
+    "init": 32,
+    "seed": 42,
+    "marker_sha256": "ce459e599197b2d45cbda46cf28b9c27b4fb98262cb9e7e4b6a79c8de98d2664",
+    "trace_sha256": "c7fbe56bdcba26d5b1e381110735fb807b57f45cdad7f82c98355ea092b4ea75",
+    "initial_hash": "38617b83a8fab359d02705978d53135233ed98ee67e06687f89bda948dd52da4",
+    "steps": 172,
+    "success": true,
+    "events": [
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        61
+      ],
+      [
+        "carry",
+        76
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      76,
+      126
+    ],
+    "verified_states": 173
+  },
+  {
+    "label": "cereal",
+    "stage": 10,
+    "study": "s10c-regression-101001",
+    "arm": "center",
+    "task": 9,
+    "init": 32,
+    "seed": 42,
+    "marker_sha256": "e38eab549aadd4ac321739fca6d2cd071eef53bfb9be2fac3d63d17a8b9ae2a0",
+    "trace_sha256": "494cb56bbeaf40b1b73f76218619d143bd207adb392e9260fad7f756b5acd037",
+    "initial_hash": "26f3b26cd31ac79ba2bc342d8458d6c1bf239c2b85b1a6afac32f54c953eba81",
+    "steps": 159,
+    "success": true,
+    "events": [
+      [
+        "overhead",
+        20
+      ],
+      [
+        "align",
+        40
+      ],
+      [
+        "close",
+        67
+      ],
+      [
+        "carry",
+        82
+      ]
+    ],
+    "queries": [
+      0,
+      20,
+      40,
+      82,
+      132
+    ],
+    "verified_states": 160
+  }
+]

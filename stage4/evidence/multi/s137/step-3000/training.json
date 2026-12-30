@@ -1,0 +1,98 @@
+{
+  "tasks": "0,1,2,3,4,5,6,7,8,9",
+  "seeds": "42,137",
+  "name": "multi",
+  "batch": 12,
+  "lr": 1.0000000000000004e-05,
+  "steps": 3000,
+  "warm": 160,
+  "save_every": 1500,
+  "eager": false,
+  "seed": 137,
+  "frames": 14738,
+  "files": {
+    "0": {
+      "source": "34ae95db26cb4f01c8e28c26a2672eb67e4d81df3e392abf8cf1801eb66e603f",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "dfe9fb54b0b17bf9efd04b100c3c7968a632b7c86122cb5fcc093d078f2c44f3",
+      "frames": 1558,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    "1": {
+      "source": "d5bfba0f9627a3e19750ca203926ac7ace74cba34bfec2eef966b7bb619bcce7",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "8b85191ef8fe7c9b8be53c1b33d62eacb0b1177eb3afc79f32f6bf16db3ce4df",
+      "frames": 1337,
+      "instruction": "pick up the cream cheese and place it in the basket"
+    },
+    "2": {
+      "source": "bff118d1f436636c8fd60be57fd5773be6b4e3ef61dfa2f2379c996161cdf29a",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "3c60a78b6ac2aff9208995093fad3eba828e679b36da3d3a52a1c8c19d9b10b0",
+      "frames": 1347,
+      "instruction": "pick up the salad dressing and place it in the basket"
+    },
+    "3": {
+      "source": "a9c6a46dd4f3c303c7afda49a79d07711167909c91b68bfa599401bc07e0b2e1",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "bcb4d46b78e29cd20a87714640b1661ce44196a1f754de2ba7880e51b7f5af9e",
+      "frames": 1423,
+      "instruction": "pick up the bbq sauce and place it in the basket"
+    },
+    "4": {
+      "source": "75a1e05757ea615580087d72d0c9688145d7bfd046dd74ab0959a8ce6a851922",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "bbac8480d16db8b31665690600c7d66c27dbed4b3ef9acb0096e3246ff15b64e",
+      "frames": 1560,
+      "instruction": "pick up the ketchup and place it in the basket"
+    },
+    "5": {
+      "source": "98939fc518b466d19e1874e09c4efd435d1e2c18211eef806acbc402c4b3c736",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "230f8814b71bc7f96121a9cffd4ed66e1a73e9b6eeed0076e69dd7fae46891d3",
+      "frames": 1390,
+      "instruction": "pick up the tomato sauce and place it in the basket"
+    },
+    "6": {
+      "source": "91dd7c837268eb384fd2d98a26d37f6210dcaa81e8cb725d8dc6aa45f7591a90",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "e736fe18619c188d245472b450dee1ffb0fa1c4f9dfeb4c7e4719d25dcb6dfb2",
+      "frames": 1561,
+      "instruction": "pick up the butter and place it in the basket"
+    },
+    "7": {
+      "source": "72db08ed69c177c8e48bbae7ee6f593839406c00899148a3b2bf61b15163f066",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "75a6b5ae9e69873463448061b80eb807f56b6b195a303647e2c7f231b0fb448c",
+      "frames": 1450,
+      "instruction": "pick up the milk and place it in the basket"
+    },
+    "8": {
+      "source": "9ec044a008344f50477d26fe6d5d9de75df0c8986ee05ca114746fad61b4932c",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "60f3c4f15e8388e50f964582dd0adc4e40959cc1d625e2e3fde5dd728f9b6f03",
+      "frames": 1580,
+      "instruction": "pick up the chocolate pudding and place it in the basket"
+    },
+    "9": {
+      "source": "ec75ad9595eb0fb297d6013f42f6a52ddc80aabc7312cfb1f24ea1547d485d7d",
+      "base": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "features": "e8bb2e3ff921bc16bb3957fa363c4712798b9ab8a39d1c89ae7a677d859f8162",
+      "frames": 1532,
+      "instruction": "pick up the orange juice and place it in the basket"
+    }
+  },
+  "trainable": 99880992,
+  "source": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+  "peak_lr": 0.0001,
+  "stats": "d4e03a22ef5d89a910e32c233a509465ad0d265381a06745917d69fd8924a635",
+  "trainer": "9b2a1970e44d4aee33cec869de4360be7729009045a6c90353d4770c2c7f2b7e",
+  "device": "NVIDIA GeForce RTX 5080",
+  "pytorch": "2.11.0+cu130",
+  "step": 3000,
+  "loss": 0.28266823291778564,
+  "grad_norm": 1.5719902515411377,
+  "seconds": 207.592364799988,
+  "gpu_mib": 6578.2,
+  "sha256": "fcc4e71d4103fa112413389e727884bacc77bc83002b06e756345f8ea529d619"
+}

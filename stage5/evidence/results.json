@@ -1,0 +1,5435 @@
+{
+  "design": {
+    "tasks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "starts": [
+      14,
+      19,
+      27,
+      28,
+      32,
+      35
+    ],
+    "seeds": [
+      42,
+      137
+    ],
+    "arms": [
+      "heuristic",
+      "hold",
+      "guided",
+      "servo"
+    ],
+    "blocks": {
+      "A": [
+        14,
+        27,
+        32
+      ],
+      "B": [
+        19,
+        28,
+        35
+      ]
+    },
+    "equal_weights": {
+      "final": 0.5,
+      "stress": 0.5
+    },
+    "primary": "guided_minus_heuristic",
+    "interval": "Paired task-cluster percentile bootstrap, exact inverse CDF at 2.5% and 97.5%",
+    "bootstrap_ordered_draws": 10000000000
+  },
+  "sources": {
+    "final": {
+      "sha256": "90b66408ca54650508e22ab1972fc7fec25d5822b5eaa666dfba045fea9b772e",
+      "rows": 480
+    },
+    "stress": {
+      "sha256": "7def12b24a80b9cddf3efb4392fb7b1e150e49e592ad373a964e8bb5375f9b8d",
+      "rows": 480
+    }
+  },
+  "groups": {
+    "final": {
+      "arms": {
+        "heuristic": {
+          "n": 120,
+          "successes": 103,
+          "success_rate": 0.8583333333333333,
+          "total_queries": 1411,
+          "mean_queries": 11.758333333333333,
+          "total_steps": 20092,
+          "mean_steps": 167.43333333333334
+        },
+        "hold": {
+          "n": 120,
+          "successes": 103,
+          "success_rate": 0.8583333333333333,
+          "total_queries": 1409,
+          "mean_queries": 11.741666666666667,
+          "total_steps": 20093,
+          "mean_steps": 167.44166666666666
+        },
+        "guided": {
+          "n": 120,
+          "successes": 117,
+          "success_rate": 0.975,
+          "total_queries": 1007,
+          "mean_queries": 8.391666666666667,
+          "total_steps": 17088,
+          "mean_steps": 142.4
+        },
+        "servo": {
+          "n": 120,
+          "successes": 119,
+          "success_rate": 0.9916666666666667,
+          "total_queries": 999,
+          "mean_queries": 8.325,
+          "total_steps": 17091,
+          "mean_steps": 142.425
+        }
+      },
+      "comparisons": {
+        "hold_minus_heuristic": {
+          "candidate": "hold",
+          "reference": "heuristic",
+          "n_pairs": 120,
+          "win": 0,
+          "loss": 0,
+          "tie": 120,
+          "both_success": 103,
+          "both_failure": 17,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "task_net": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "delta_total_queries": -2,
+          "delta_total_steps": 1,
+          "delta_mean_queries": -0.01666666666666572,
+          "delta_mean_steps": 0.008333333333325754
+        },
+        "guided_minus_heuristic": {
+          "candidate": "guided",
+          "reference": "heuristic",
+          "n_pairs": 120,
+          "win": 15,
+          "loss": 1,
+          "tie": 104,
+          "both_success": 102,
+          "both_failure": 2,
+          "delta_pp": 11.666666666666666,
+          "ci95_pp": [
+            5.833333333333333,
+            17.5
+          ],
+          "task_net": [
+            2,
+            0,
+            1,
+            1,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3
+          ],
+          "delta_total_queries": -404,
+          "delta_total_steps": -3004,
+          "delta_mean_queries": -3.3666666666666654,
+          "delta_mean_steps": -25.03333333333333
+        },
+        "servo_minus_heuristic": {
+          "candidate": "servo",
+          "reference": "heuristic",
+          "n_pairs": 120,
+          "win": 16,
+          "loss": 0,
+          "tie": 104,
+          "both_success": 103,
+          "both_failure": 1,
+          "delta_pp": 13.333333333333334,
+          "ci95_pp": [
+            6.666666666666667,
+            20.0
+          ],
+          "task_net": [
+            3,
+            0,
+            1,
+            1,
+            0,
+            3,
+            0,
+            3,
+            2,
+            3
+          ],
+          "delta_total_queries": -412,
+          "delta_total_steps": -3001,
+          "delta_mean_queries": -3.4333333333333336,
+          "delta_mean_steps": -25.008333333333326
+        },
+        "guided_minus_hold": {
+          "candidate": "guided",
+          "reference": "hold",
+          "n_pairs": 120,
+          "win": 15,
+          "loss": 1,
+          "tie": 104,
+          "both_success": 102,
+          "both_failure": 2,
+          "delta_pp": 11.666666666666666,
+          "ci95_pp": [
+            5.833333333333333,
+            17.5
+          ],
+          "task_net": [
+            2,
+            0,
+            1,
+            1,
+            0,
+            2,
+            0,
+            3,
+            2,
+            3
+          ],
+          "delta_total_queries": -402,
+          "delta_total_steps": -3005,
+          "delta_mean_queries": -3.3499999999999996,
+          "delta_mean_steps": -25.041666666666657
+        },
+        "guided_minus_servo": {
+          "candidate": "guided",
+          "reference": "servo",
+          "n_pairs": 120,
+          "win": 0,
+          "loss": 2,
+          "tie": 118,
+          "both_success": 117,
+          "both_failure": 1,
+          "delta_pp": -1.6666666666666667,
+          "ci95_pp": [
+            -4.166666666666667,
+            0.0
+          ],
+          "task_net": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "delta_total_queries": 8,
+          "delta_total_steps": -3,
+          "delta_mean_queries": 0.0666666666666682,
+          "delta_mean_steps": -0.025000000000005684
+        }
+      },
+      "by_seed": {
+        "42": {
+          "arms": {
+            "heuristic": {
+              "n": 60,
+              "successes": 51,
+              "success_rate": 0.85,
+              "total_queries": 708,
+              "mean_queries": 11.8,
+              "total_steps": 10072,
+              "mean_steps": 167.86666666666667
+            },
+            "hold": {
+              "n": 60,
+              "successes": 51,
+              "success_rate": 0.85,
+              "total_queries": 707,
+              "mean_queries": 11.783333333333333,
+              "total_steps": 10073,
+              "mean_steps": 167.88333333333333
+            },
+            "guided": {
+              "n": 60,
+              "successes": 58,
+              "success_rate": 0.9666666666666667,
+              "total_queries": 506,
+              "mean_queries": 8.433333333333334,
+              "total_steps": 8565,
+              "mean_steps": 142.75
+            },
+            "servo": {
+              "n": 60,
+              "successes": 59,
+              "success_rate": 0.9833333333333333,
+              "total_queries": 511,
+              "mean_queries": 8.516666666666667,
+              "total_steps": 8747,
+              "mean_steps": 145.78333333333333
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 0,
+              "loss": 0,
+              "tie": 60,
+              "both_success": 51,
+              "both_failure": 9,
+              "delta_pp": 0.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "task_net": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": -1,
+              "delta_total_steps": 1,
+              "delta_mean_queries": -0.016666666666667496,
+              "delta_mean_steps": 0.01666666666665151
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 7,
+              "loss": 0,
+              "tie": 53,
+              "both_success": 51,
+              "both_failure": 2,
+              "delta_pp": 11.666666666666666,
+              "ci95_pp": [
+                3.3333333333333335,
+                20.0
+              ],
+              "task_net": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                1,
+                1
+              ],
+              "delta_total_queries": -202,
+              "delta_total_steps": -1507,
+              "delta_mean_queries": -3.366666666666667,
+              "delta_mean_steps": -25.116666666666674
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 8,
+              "loss": 0,
+              "tie": 52,
+              "both_success": 51,
+              "both_failure": 1,
+              "delta_pp": 13.333333333333334,
+              "ci95_pp": [
+                5.0,
+                23.333333333333332
+              ],
+              "task_net": [
+                3,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                1,
+                1
+              ],
+              "delta_total_queries": -197,
+              "delta_total_steps": -1325,
+              "delta_mean_queries": -3.283333333333333,
+              "delta_mean_steps": -22.083333333333343
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 60,
+              "win": 7,
+              "loss": 0,
+              "tie": 53,
+              "both_success": 51,
+              "both_failure": 2,
+              "delta_pp": 11.666666666666666,
+              "ci95_pp": [
+                3.3333333333333335,
+                20.0
+              ],
+              "task_net": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                1,
+                1
+              ],
+              "delta_total_queries": -201,
+              "delta_total_steps": -1508,
+              "delta_mean_queries": -3.3499999999999996,
+              "delta_mean_steps": -25.133333333333326
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 60,
+              "win": 0,
+              "loss": 1,
+              "tie": 59,
+              "both_success": 58,
+              "both_failure": 1,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -5.0,
+                0.0
+              ],
+              "task_net": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": -5,
+              "delta_total_steps": -182,
+              "delta_mean_queries": -0.08333333333333393,
+              "delta_mean_steps": -3.0333333333333314
+            }
+          }
+        },
+        "137": {
+          "arms": {
+            "heuristic": {
+              "n": 60,
+              "successes": 52,
+              "success_rate": 0.8666666666666667,
+              "total_queries": 703,
+              "mean_queries": 11.716666666666667,
+              "total_steps": 10020,
+              "mean_steps": 167.0
+            },
+            "hold": {
+              "n": 60,
+              "successes": 52,
+              "success_rate": 0.8666666666666667,
+              "total_queries": 702,
+              "mean_queries": 11.7,
+              "total_steps": 10020,
+              "mean_steps": 167.0
+            },
+            "guided": {
+              "n": 60,
+              "successes": 59,
+              "success_rate": 0.9833333333333333,
+              "total_queries": 501,
+              "mean_queries": 8.35,
+              "total_steps": 8523,
+              "mean_steps": 142.05
+            },
+            "servo": {
+              "n": 60,
+              "successes": 60,
+              "success_rate": 1.0,
+              "total_queries": 488,
+              "mean_queries": 8.133333333333333,
+              "total_steps": 8344,
+              "mean_steps": 139.06666666666666
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 0,
+              "loss": 0,
+              "tie": 60,
+              "both_success": 52,
+              "both_failure": 8,
+              "delta_pp": 0.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "task_net": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": -1,
+              "delta_total_steps": 0,
+              "delta_mean_queries": -0.016666666666667496,
+              "delta_mean_steps": 0.0
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 8,
+              "loss": 1,
+              "tie": 51,
+              "both_success": 51,
+              "both_failure": 0,
+              "delta_pp": 11.666666666666666,
+              "ci95_pp": [
+                3.3333333333333335,
+                20.0
+              ],
+              "task_net": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                2,
+                1,
+                2
+              ],
+              "delta_total_queries": -202,
+              "delta_total_steps": -1497,
+              "delta_mean_queries": -3.366666666666667,
+              "delta_mean_steps": -24.94999999999999
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 8,
+              "loss": 0,
+              "tie": 52,
+              "both_success": 52,
+              "both_failure": 0,
+              "delta_pp": 13.333333333333334,
+              "ci95_pp": [
+                6.666666666666667,
+                21.666666666666668
+              ],
+              "task_net": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                1,
+                0,
+                2,
+                1,
+                2
+              ],
+              "delta_total_queries": -215,
+              "delta_total_steps": -1676,
+              "delta_mean_queries": -3.583333333333334,
+              "delta_mean_steps": -27.933333333333337
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 60,
+              "win": 8,
+              "loss": 1,
+              "tie": 51,
+              "both_success": 51,
+              "both_failure": 0,
+              "delta_pp": 11.666666666666666,
+              "ci95_pp": [
+                3.3333333333333335,
+                20.0
+              ],
+              "task_net": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                2,
+                1,
+                2
+              ],
+              "delta_total_queries": -201,
+              "delta_total_steps": -1497,
+              "delta_mean_queries": -3.3499999999999996,
+              "delta_mean_steps": -24.94999999999999
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 60,
+              "win": 0,
+              "loss": 1,
+              "tie": 59,
+              "both_success": 59,
+              "both_failure": 0,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -5.0,
+                0.0
+              ],
+              "task_net": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": 13,
+              "delta_total_steps": 179,
+              "delta_mean_queries": 0.21666666666666679,
+              "delta_mean_steps": 2.9833333333333485
+            }
+          }
+        }
+      },
+      "by_block": {
+        "A": {
+          "arms": {
+            "heuristic": {
+              "n": 60,
+              "successes": 50,
+              "success_rate": 0.8333333333333334,
+              "total_queries": 695,
+              "mean_queries": 11.583333333333334,
+              "total_steps": 9989,
+              "mean_steps": 166.48333333333332
+            },
+            "hold": {
+              "n": 60,
+              "successes": 50,
+              "success_rate": 0.8333333333333334,
+              "total_queries": 693,
+              "mean_queries": 11.55,
+              "total_steps": 9990,
+              "mean_steps": 166.5
+            },
+            "guided": {
+              "n": 60,
+              "successes": 59,
+              "success_rate": 0.9833333333333333,
+              "total_queries": 484,
+              "mean_queries": 8.066666666666666,
+              "total_steps": 8296,
+              "mean_steps": 138.26666666666668
+            },
+            "servo": {
+              "n": 60,
+              "successes": 60,
+              "success_rate": 1.0,
+              "total_queries": 491,
+              "mean_queries": 8.183333333333334,
+              "total_steps": 8416,
+              "mean_steps": 140.26666666666668
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 0,
+              "loss": 0,
+              "tie": 60,
+              "both_success": 50,
+              "both_failure": 10,
+              "delta_pp": 0.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "task_net": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": -2,
+              "delta_total_steps": 1,
+              "delta_mean_queries": -0.033333333333333215,
+              "delta_mean_steps": 0.01666666666667993
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 9,
+              "loss": 0,
+              "tie": 51,
+              "both_success": 50,
+              "both_failure": 1,
+              "delta_pp": 15.0,
+              "ci95_pp": [
+                6.666666666666667,
+                23.333333333333332
+              ],
+              "task_net": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0,
+                2,
+                1,
+                2
+              ],
+              "delta_total_queries": -211,
+              "delta_total_steps": -1693,
+              "delta_mean_queries": -3.5166666666666675,
+              "delta_mean_steps": -28.21666666666664
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 10,
+              "loss": 0,
+              "tie": 50,
+              "both_success": 50,
+              "both_failure": 0,
+              "delta_pp": 16.666666666666668,
+              "ci95_pp": [
+                8.333333333333334,
+                25.0
+              ],
+              "task_net": [
+                2,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0,
+                2,
+                1,
+                2
+              ],
+              "delta_total_queries": -204,
+              "delta_total_steps": -1573,
+              "delta_mean_queries": -3.4000000000000004,
+              "delta_mean_steps": -26.21666666666664
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 60,
+              "win": 9,
+              "loss": 0,
+              "tie": 51,
+              "both_success": 50,
+              "both_failure": 1,
+              "delta_pp": 15.0,
+              "ci95_pp": [
+                6.666666666666667,
+                23.333333333333332
+              ],
+              "task_net": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0,
+                2,
+                1,
+                2
+              ],
+              "delta_total_queries": -209,
+              "delta_total_steps": -1694,
+              "delta_mean_queries": -3.4833333333333343,
+              "delta_mean_steps": -28.23333333333332
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 60,
+              "win": 0,
+              "loss": 1,
+              "tie": 59,
+              "both_success": 59,
+              "both_failure": 0,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -5.0,
+                0.0
+              ],
+              "task_net": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": -7,
+              "delta_total_steps": -120,
+              "delta_mean_queries": -0.11666666666666714,
+              "delta_mean_steps": -2.0
+            }
+          },
+          "by_seed": {
+            "42": {
+              "arms": {
+                "heuristic": {
+                  "n": 30,
+                  "successes": 25,
+                  "success_rate": 0.8333333333333334,
+                  "total_queries": 344,
+                  "mean_queries": 11.466666666666667,
+                  "total_steps": 4962,
+                  "mean_steps": 165.4
+                },
+                "hold": {
+                  "n": 30,
+                  "successes": 25,
+                  "success_rate": 0.8333333333333334,
+                  "total_queries": 343,
+                  "mean_queries": 11.433333333333334,
+                  "total_steps": 4963,
+                  "mean_steps": 165.43333333333334
+                },
+                "guided": {
+                  "n": 30,
+                  "successes": 29,
+                  "success_rate": 0.9666666666666667,
+                  "total_queries": 246,
+                  "mean_queries": 8.2,
+                  "total_steps": 4220,
+                  "mean_steps": 140.66666666666666
+                },
+                "servo": {
+                  "n": 30,
+                  "successes": 30,
+                  "success_rate": 1.0,
+                  "total_queries": 250,
+                  "mean_queries": 8.333333333333334,
+                  "total_steps": 4339,
+                  "mean_steps": 144.63333333333333
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 0,
+                  "tie": 30,
+                  "both_success": 25,
+                  "both_failure": 5,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": -1,
+                  "delta_total_steps": 1,
+                  "delta_mean_queries": -0.033333333333333215,
+                  "delta_mean_steps": 0.03333333333333144
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 4,
+                  "loss": 0,
+                  "tie": 26,
+                  "both_success": 25,
+                  "both_failure": 1,
+                  "delta_pp": 13.333333333333334,
+                  "ci95_pp": [
+                    3.3333333333333335,
+                    23.333333333333332
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "delta_total_queries": -98,
+                  "delta_total_steps": -742,
+                  "delta_mean_queries": -3.2666666666666675,
+                  "delta_mean_steps": -24.73333333333335
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 5,
+                  "loss": 0,
+                  "tie": 25,
+                  "both_success": 25,
+                  "both_failure": 0,
+                  "delta_pp": 16.666666666666668,
+                  "ci95_pp": [
+                    3.3333333333333335,
+                    30.0
+                  ],
+                  "task_net": [
+                    2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "delta_total_queries": -94,
+                  "delta_total_steps": -623,
+                  "delta_mean_queries": -3.133333333333333,
+                  "delta_mean_steps": -20.76666666666668
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 30,
+                  "win": 4,
+                  "loss": 0,
+                  "tie": 26,
+                  "both_success": 25,
+                  "both_failure": 1,
+                  "delta_pp": 13.333333333333334,
+                  "ci95_pp": [
+                    3.3333333333333335,
+                    23.333333333333332
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "delta_total_queries": -97,
+                  "delta_total_steps": -743,
+                  "delta_mean_queries": -3.2333333333333343,
+                  "delta_mean_steps": -24.76666666666668
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 1,
+                  "tie": 29,
+                  "both_success": 29,
+                  "both_failure": 0,
+                  "delta_pp": -3.3333333333333335,
+                  "ci95_pp": [
+                    -10.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": -4,
+                  "delta_total_steps": -119,
+                  "delta_mean_queries": -0.13333333333333464,
+                  "delta_mean_steps": -3.9666666666666686
+                }
+              }
+            },
+            "137": {
+              "arms": {
+                "heuristic": {
+                  "n": 30,
+                  "successes": 25,
+                  "success_rate": 0.8333333333333334,
+                  "total_queries": 351,
+                  "mean_queries": 11.7,
+                  "total_steps": 5027,
+                  "mean_steps": 167.56666666666666
+                },
+                "hold": {
+                  "n": 30,
+                  "successes": 25,
+                  "success_rate": 0.8333333333333334,
+                  "total_queries": 350,
+                  "mean_queries": 11.666666666666666,
+                  "total_steps": 5027,
+                  "mean_steps": 167.56666666666666
+                },
+                "guided": {
+                  "n": 30,
+                  "successes": 30,
+                  "success_rate": 1.0,
+                  "total_queries": 238,
+                  "mean_queries": 7.933333333333334,
+                  "total_steps": 4076,
+                  "mean_steps": 135.86666666666667
+                },
+                "servo": {
+                  "n": 30,
+                  "successes": 30,
+                  "success_rate": 1.0,
+                  "total_queries": 241,
+                  "mean_queries": 8.033333333333333,
+                  "total_steps": 4077,
+                  "mean_steps": 135.9
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 0,
+                  "tie": 30,
+                  "both_success": 25,
+                  "both_failure": 5,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": -1,
+                  "delta_total_steps": 0,
+                  "delta_mean_queries": -0.033333333333333215,
+                  "delta_mean_steps": 0.0
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 5,
+                  "loss": 0,
+                  "tie": 25,
+                  "both_success": 25,
+                  "both_failure": 0,
+                  "delta_pp": 16.666666666666668,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    26.666666666666668
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1
+                  ],
+                  "delta_total_queries": -113,
+                  "delta_total_steps": -951,
+                  "delta_mean_queries": -3.7666666666666657,
+                  "delta_mean_steps": -31.69999999999999
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 5,
+                  "loss": 0,
+                  "tie": 25,
+                  "both_success": 25,
+                  "both_failure": 0,
+                  "delta_pp": 16.666666666666668,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    26.666666666666668
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1
+                  ],
+                  "delta_total_queries": -110,
+                  "delta_total_steps": -950,
+                  "delta_mean_queries": -3.666666666666666,
+                  "delta_mean_steps": -31.666666666666657
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 30,
+                  "win": 5,
+                  "loss": 0,
+                  "tie": 25,
+                  "both_success": 25,
+                  "both_failure": 0,
+                  "delta_pp": 16.666666666666668,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    26.666666666666668
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    1
+                  ],
+                  "delta_total_queries": -112,
+                  "delta_total_steps": -951,
+                  "delta_mean_queries": -3.7333333333333325,
+                  "delta_mean_steps": -31.69999999999999
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 0,
+                  "tie": 30,
+                  "both_success": 30,
+                  "both_failure": 0,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": -3,
+                  "delta_total_steps": -1,
+                  "delta_mean_queries": -0.09999999999999964,
+                  "delta_mean_steps": -0.03333333333333144
+                }
+              }
+            }
+          }
+        },
+        "B": {
+          "arms": {
+            "heuristic": {
+              "n": 60,
+              "successes": 53,
+              "success_rate": 0.8833333333333333,
+              "total_queries": 716,
+              "mean_queries": 11.933333333333334,
+              "total_steps": 10103,
+              "mean_steps": 168.38333333333333
+            },
+            "hold": {
+              "n": 60,
+              "successes": 53,
+              "success_rate": 0.8833333333333333,
+              "total_queries": 716,
+              "mean_queries": 11.933333333333334,
+              "total_steps": 10103,
+              "mean_steps": 168.38333333333333
+            },
+            "guided": {
+              "n": 60,
+              "successes": 58,
+              "success_rate": 0.9666666666666667,
+              "total_queries": 523,
+              "mean_queries": 8.716666666666667,
+              "total_steps": 8792,
+              "mean_steps": 146.53333333333333
+            },
+            "servo": {
+              "n": 60,
+              "successes": 59,
+              "success_rate": 0.9833333333333333,
+              "total_queries": 508,
+              "mean_queries": 8.466666666666667,
+              "total_steps": 8675,
+              "mean_steps": 144.58333333333334
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 0,
+              "loss": 0,
+              "tie": 60,
+              "both_success": 53,
+              "both_failure": 7,
+              "delta_pp": 0.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "task_net": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": 0,
+              "delta_total_steps": 0,
+              "delta_mean_queries": 0.0,
+              "delta_mean_steps": 0.0
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 6,
+              "loss": 1,
+              "tie": 53,
+              "both_success": 52,
+              "both_failure": 1,
+              "delta_pp": 8.333333333333334,
+              "ci95_pp": [
+                3.3333333333333335,
+                13.333333333333334
+              ],
+              "task_net": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ],
+              "delta_total_queries": -193,
+              "delta_total_steps": -1311,
+              "delta_mean_queries": -3.216666666666667,
+              "delta_mean_steps": -21.849999999999994
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 6,
+              "loss": 0,
+              "tie": 54,
+              "both_success": 53,
+              "both_failure": 1,
+              "delta_pp": 10.0,
+              "ci95_pp": [
+                5.0,
+                15.0
+              ],
+              "task_net": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              "delta_total_queries": -208,
+              "delta_total_steps": -1428,
+              "delta_mean_queries": -3.466666666666667,
+              "delta_mean_steps": -23.799999999999983
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 60,
+              "win": 6,
+              "loss": 1,
+              "tie": 53,
+              "both_success": 52,
+              "both_failure": 1,
+              "delta_pp": 8.333333333333334,
+              "ci95_pp": [
+                3.3333333333333335,
+                13.333333333333334
+              ],
+              "task_net": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ],
+              "delta_total_queries": -193,
+              "delta_total_steps": -1311,
+              "delta_mean_queries": -3.216666666666667,
+              "delta_mean_steps": -21.849999999999994
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 60,
+              "win": 0,
+              "loss": 1,
+              "tie": 59,
+              "both_success": 58,
+              "both_failure": 1,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -5.0,
+                0.0
+              ],
+              "task_net": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": 15,
+              "delta_total_steps": 117,
+              "delta_mean_queries": 0.25,
+              "delta_mean_steps": 1.9499999999999886
+            }
+          },
+          "by_seed": {
+            "42": {
+              "arms": {
+                "heuristic": {
+                  "n": 30,
+                  "successes": 26,
+                  "success_rate": 0.8666666666666667,
+                  "total_queries": 364,
+                  "mean_queries": 12.133333333333333,
+                  "total_steps": 5110,
+                  "mean_steps": 170.33333333333334
+                },
+                "hold": {
+                  "n": 30,
+                  "successes": 26,
+                  "success_rate": 0.8666666666666667,
+                  "total_queries": 364,
+                  "mean_queries": 12.133333333333333,
+                  "total_steps": 5110,
+                  "mean_steps": 170.33333333333334
+                },
+                "guided": {
+                  "n": 30,
+                  "successes": 29,
+                  "success_rate": 0.9666666666666667,
+                  "total_queries": 260,
+                  "mean_queries": 8.666666666666666,
+                  "total_steps": 4345,
+                  "mean_steps": 144.83333333333334
+                },
+                "servo": {
+                  "n": 30,
+                  "successes": 29,
+                  "success_rate": 0.9666666666666667,
+                  "total_queries": 261,
+                  "mean_queries": 8.7,
+                  "total_steps": 4408,
+                  "mean_steps": 146.93333333333334
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 0,
+                  "tie": 30,
+                  "both_success": 26,
+                  "both_failure": 4,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": 0,
+                  "delta_total_steps": 0,
+                  "delta_mean_queries": 0.0,
+                  "delta_mean_steps": 0.0
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 3,
+                  "loss": 0,
+                  "tie": 27,
+                  "both_success": 26,
+                  "both_failure": 1,
+                  "delta_pp": 10.0,
+                  "ci95_pp": [
+                    0.0,
+                    20.0
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "delta_total_queries": -104,
+                  "delta_total_steps": -765,
+                  "delta_mean_queries": -3.466666666666667,
+                  "delta_mean_steps": -25.5
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 3,
+                  "loss": 0,
+                  "tie": 27,
+                  "both_success": 26,
+                  "both_failure": 1,
+                  "delta_pp": 10.0,
+                  "ci95_pp": [
+                    0.0,
+                    20.0
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "delta_total_queries": -103,
+                  "delta_total_steps": -702,
+                  "delta_mean_queries": -3.4333333333333336,
+                  "delta_mean_steps": -23.400000000000006
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 30,
+                  "win": 3,
+                  "loss": 0,
+                  "tie": 27,
+                  "both_success": 26,
+                  "both_failure": 1,
+                  "delta_pp": 10.0,
+                  "ci95_pp": [
+                    0.0,
+                    20.0
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "delta_total_queries": -104,
+                  "delta_total_steps": -765,
+                  "delta_mean_queries": -3.466666666666667,
+                  "delta_mean_steps": -25.5
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 0,
+                  "tie": 30,
+                  "both_success": 29,
+                  "both_failure": 1,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": -1,
+                  "delta_total_steps": -63,
+                  "delta_mean_queries": -0.033333333333333215,
+                  "delta_mean_steps": -2.0999999999999943
+                }
+              }
+            },
+            "137": {
+              "arms": {
+                "heuristic": {
+                  "n": 30,
+                  "successes": 27,
+                  "success_rate": 0.9,
+                  "total_queries": 352,
+                  "mean_queries": 11.733333333333333,
+                  "total_steps": 4993,
+                  "mean_steps": 166.43333333333334
+                },
+                "hold": {
+                  "n": 30,
+                  "successes": 27,
+                  "success_rate": 0.9,
+                  "total_queries": 352,
+                  "mean_queries": 11.733333333333333,
+                  "total_steps": 4993,
+                  "mean_steps": 166.43333333333334
+                },
+                "guided": {
+                  "n": 30,
+                  "successes": 29,
+                  "success_rate": 0.9666666666666667,
+                  "total_queries": 263,
+                  "mean_queries": 8.766666666666667,
+                  "total_steps": 4447,
+                  "mean_steps": 148.23333333333332
+                },
+                "servo": {
+                  "n": 30,
+                  "successes": 30,
+                  "success_rate": 1.0,
+                  "total_queries": 247,
+                  "mean_queries": 8.233333333333333,
+                  "total_steps": 4267,
+                  "mean_steps": 142.23333333333332
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 0,
+                  "tie": 30,
+                  "both_success": 27,
+                  "both_failure": 3,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": 0,
+                  "delta_total_steps": 0,
+                  "delta_mean_queries": 0.0,
+                  "delta_mean_steps": 0.0
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 3,
+                  "loss": 1,
+                  "tie": 26,
+                  "both_success": 26,
+                  "both_failure": 0,
+                  "delta_pp": 6.666666666666667,
+                  "ci95_pp": [
+                    -6.666666666666667,
+                    20.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "delta_total_queries": -89,
+                  "delta_total_steps": -546,
+                  "delta_mean_queries": -2.966666666666665,
+                  "delta_mean_steps": -18.200000000000017
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 3,
+                  "loss": 0,
+                  "tie": 27,
+                  "both_success": 27,
+                  "both_failure": 0,
+                  "delta_pp": 10.0,
+                  "ci95_pp": [
+                    0.0,
+                    20.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "delta_total_queries": -105,
+                  "delta_total_steps": -726,
+                  "delta_mean_queries": -3.5,
+                  "delta_mean_steps": -24.200000000000017
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 30,
+                  "win": 3,
+                  "loss": 1,
+                  "tie": 26,
+                  "both_success": 26,
+                  "both_failure": 0,
+                  "delta_pp": 6.666666666666667,
+                  "ci95_pp": [
+                    -6.666666666666667,
+                    20.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    1
+                  ],
+                  "delta_total_queries": -89,
+                  "delta_total_steps": -546,
+                  "delta_mean_queries": -2.966666666666665,
+                  "delta_mean_steps": -18.200000000000017
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 1,
+                  "tie": 29,
+                  "both_success": 29,
+                  "both_failure": 0,
+                  "delta_pp": -3.3333333333333335,
+                  "ci95_pp": [
+                    -10.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": 16,
+                  "delta_total_steps": 180,
+                  "delta_mean_queries": 0.533333333333335,
+                  "delta_mean_steps": 6.0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stress": {
+      "arms": {
+        "heuristic": {
+          "n": 120,
+          "successes": 96,
+          "success_rate": 0.8,
+          "total_queries": 1595,
+          "mean_queries": 13.291666666666666,
+          "total_steps": 22332,
+          "mean_steps": 186.1
+        },
+        "hold": {
+          "n": 120,
+          "successes": 95,
+          "success_rate": 0.7916666666666666,
+          "total_queries": 1476,
+          "mean_queries": 12.3,
+          "total_steps": 22784,
+          "mean_steps": 189.86666666666667
+        },
+        "guided": {
+          "n": 120,
+          "successes": 113,
+          "success_rate": 0.9416666666666667,
+          "total_queries": 1026,
+          "mean_queries": 8.55,
+          "total_steps": 19124,
+          "mean_steps": 159.36666666666667
+        },
+        "servo": {
+          "n": 120,
+          "successes": 115,
+          "success_rate": 0.9583333333333334,
+          "total_queries": 1045,
+          "mean_queries": 8.708333333333334,
+          "total_steps": 19382,
+          "mean_steps": 161.51666666666668
+        }
+      },
+      "comparisons": {
+        "hold_minus_heuristic": {
+          "candidate": "hold",
+          "reference": "heuristic",
+          "n_pairs": 120,
+          "win": 10,
+          "loss": 11,
+          "tie": 99,
+          "both_success": 85,
+          "both_failure": 14,
+          "delta_pp": -0.8333333333333334,
+          "ci95_pp": [
+            -8.333333333333334,
+            8.333333333333334
+          ],
+          "task_net": [
+            0,
+            -1,
+            -2,
+            0,
+            0,
+            1,
+            0,
+            -1,
+            4,
+            -2
+          ],
+          "delta_total_queries": -119,
+          "delta_total_steps": 452,
+          "delta_mean_queries": -0.9916666666666654,
+          "delta_mean_steps": 3.76666666666668
+        },
+        "guided_minus_heuristic": {
+          "candidate": "guided",
+          "reference": "heuristic",
+          "n_pairs": 120,
+          "win": 21,
+          "loss": 4,
+          "tie": 95,
+          "both_success": 92,
+          "both_failure": 3,
+          "delta_pp": 14.166666666666666,
+          "ci95_pp": [
+            8.333333333333334,
+            20.0
+          ],
+          "task_net": [
+            2,
+            0,
+            1,
+            1,
+            0,
+            3,
+            1,
+            3,
+            3,
+            3
+          ],
+          "delta_total_queries": -569,
+          "delta_total_steps": -3208,
+          "delta_mean_queries": -4.741666666666665,
+          "delta_mean_steps": -26.73333333333332
+        },
+        "servo_minus_heuristic": {
+          "candidate": "servo",
+          "reference": "heuristic",
+          "n_pairs": 120,
+          "win": 23,
+          "loss": 4,
+          "tie": 93,
+          "both_success": 92,
+          "both_failure": 1,
+          "delta_pp": 15.833333333333334,
+          "ci95_pp": [
+            6.666666666666667,
+            25.833333333333332
+          ],
+          "task_net": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            5,
+            1,
+            2,
+            5,
+            3
+          ],
+          "delta_total_queries": -550,
+          "delta_total_steps": -2950,
+          "delta_mean_queries": -4.583333333333332,
+          "delta_mean_steps": -24.583333333333314
+        },
+        "guided_minus_hold": {
+          "candidate": "guided",
+          "reference": "hold",
+          "n_pairs": 120,
+          "win": 23,
+          "loss": 5,
+          "tie": 92,
+          "both_success": 90,
+          "both_failure": 2,
+          "delta_pp": 15.0,
+          "ci95_pp": [
+            6.666666666666667,
+            24.166666666666668
+          ],
+          "task_net": [
+            2,
+            1,
+            3,
+            1,
+            0,
+            2,
+            1,
+            4,
+            -1,
+            5
+          ],
+          "delta_total_queries": -450,
+          "delta_total_steps": -3660,
+          "delta_mean_queries": -3.75,
+          "delta_mean_steps": -30.5
+        },
+        "guided_minus_servo": {
+          "candidate": "guided",
+          "reference": "servo",
+          "n_pairs": 120,
+          "win": 3,
+          "loss": 5,
+          "tie": 112,
+          "both_success": 110,
+          "both_failure": 2,
+          "delta_pp": -1.6666666666666667,
+          "ci95_pp": [
+            -7.5,
+            3.3333333333333335
+          ],
+          "task_net": [
+            -1,
+            0,
+            1,
+            1,
+            0,
+            -2,
+            0,
+            1,
+            -2,
+            0
+          ],
+          "delta_total_queries": -19,
+          "delta_total_steps": -258,
+          "delta_mean_queries": -0.15833333333333321,
+          "delta_mean_steps": -2.1500000000000057
+        }
+      },
+      "by_seed": {
+        "42": {
+          "arms": {
+            "heuristic": {
+              "n": 60,
+              "successes": 49,
+              "success_rate": 0.8166666666666667,
+              "total_queries": 785,
+              "mean_queries": 13.083333333333334,
+              "total_steps": 10895,
+              "mean_steps": 181.58333333333334
+            },
+            "hold": {
+              "n": 60,
+              "successes": 47,
+              "success_rate": 0.7833333333333333,
+              "total_queries": 724,
+              "mean_queries": 12.066666666666666,
+              "total_steps": 11170,
+              "mean_steps": 186.16666666666666
+            },
+            "guided": {
+              "n": 60,
+              "successes": 54,
+              "success_rate": 0.9,
+              "total_queries": 533,
+              "mean_queries": 8.883333333333333,
+              "total_steps": 9774,
+              "mean_steps": 162.9
+            },
+            "servo": {
+              "n": 60,
+              "successes": 56,
+              "success_rate": 0.9333333333333333,
+              "total_queries": 543,
+              "mean_queries": 9.05,
+              "total_steps": 9885,
+              "mean_steps": 164.75
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 5,
+              "loss": 7,
+              "tie": 48,
+              "both_success": 42,
+              "both_failure": 6,
+              "delta_pp": -3.3333333333333335,
+              "ci95_pp": [
+                -13.333333333333334,
+                6.666666666666667
+              ],
+              "task_net": [
+                0,
+                0,
+                -2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                -2
+              ],
+              "delta_total_queries": -61,
+              "delta_total_steps": 275,
+              "delta_mean_queries": -1.0166666666666675,
+              "delta_mean_steps": 4.583333333333314
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 8,
+              "loss": 3,
+              "tie": 49,
+              "both_success": 46,
+              "both_failure": 3,
+              "delta_pp": 8.333333333333334,
+              "ci95_pp": [
+                0.0,
+                16.666666666666668
+              ],
+              "task_net": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                -1,
+                2,
+                0,
+                1
+              ],
+              "delta_total_queries": -252,
+              "delta_total_steps": -1121,
+              "delta_mean_queries": -4.200000000000001,
+              "delta_mean_steps": -18.683333333333337
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 11,
+              "loss": 4,
+              "tie": 45,
+              "both_success": 45,
+              "both_failure": 0,
+              "delta_pp": 11.666666666666666,
+              "ci95_pp": [
+                1.6666666666666667,
+                21.666666666666668
+              ],
+              "task_net": [
+                2,
+                0,
+                0,
+                0,
+                0,
+                2,
+                -1,
+                1,
+                2,
+                1
+              ],
+              "delta_total_queries": -242,
+              "delta_total_steps": -1010,
+              "delta_mean_queries": -4.033333333333333,
+              "delta_mean_steps": -16.833333333333343
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 60,
+              "win": 11,
+              "loss": 4,
+              "tie": 45,
+              "both_success": 43,
+              "both_failure": 2,
+              "delta_pp": 11.666666666666666,
+              "ci95_pp": [
+                0.0,
+                23.333333333333332
+              ],
+              "task_net": [
+                1,
+                0,
+                2,
+                1,
+                0,
+                1,
+                -1,
+                1,
+                -1,
+                3
+              ],
+              "delta_total_queries": -191,
+              "delta_total_steps": -1396,
+              "delta_mean_queries": -3.1833333333333336,
+              "delta_mean_steps": -23.26666666666665
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 60,
+              "win": 2,
+              "loss": 4,
+              "tie": 54,
+              "both_success": 52,
+              "both_failure": 2,
+              "delta_pp": -3.3333333333333335,
+              "ci95_pp": [
+                -13.333333333333334,
+                5.0
+              ],
+              "task_net": [
+                -1,
+                0,
+                0,
+                1,
+                0,
+                -1,
+                0,
+                1,
+                -2,
+                0
+              ],
+              "delta_total_queries": -10,
+              "delta_total_steps": -111,
+              "delta_mean_queries": -0.16666666666666785,
+              "delta_mean_steps": -1.8499999999999943
+            }
+          }
+        },
+        "137": {
+          "arms": {
+            "heuristic": {
+              "n": 60,
+              "successes": 47,
+              "success_rate": 0.7833333333333333,
+              "total_queries": 810,
+              "mean_queries": 13.5,
+              "total_steps": 11437,
+              "mean_steps": 190.61666666666667
+            },
+            "hold": {
+              "n": 60,
+              "successes": 48,
+              "success_rate": 0.8,
+              "total_queries": 752,
+              "mean_queries": 12.533333333333333,
+              "total_steps": 11614,
+              "mean_steps": 193.56666666666666
+            },
+            "guided": {
+              "n": 60,
+              "successes": 59,
+              "success_rate": 0.9833333333333333,
+              "total_queries": 493,
+              "mean_queries": 8.216666666666667,
+              "total_steps": 9350,
+              "mean_steps": 155.83333333333334
+            },
+            "servo": {
+              "n": 60,
+              "successes": 59,
+              "success_rate": 0.9833333333333333,
+              "total_queries": 502,
+              "mean_queries": 8.366666666666667,
+              "total_steps": 9497,
+              "mean_steps": 158.28333333333333
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 5,
+              "loss": 4,
+              "tie": 51,
+              "both_success": 43,
+              "both_failure": 8,
+              "delta_pp": 1.6666666666666667,
+              "ci95_pp": [
+                -10.0,
+                15.0
+              ],
+              "task_net": [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                -2,
+                3,
+                0
+              ],
+              "delta_total_queries": -58,
+              "delta_total_steps": 177,
+              "delta_mean_queries": -0.9666666666666668,
+              "delta_mean_steps": 2.9499999999999886
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 13,
+              "loss": 1,
+              "tie": 46,
+              "both_success": 46,
+              "both_failure": 0,
+              "delta_pp": 20.0,
+              "ci95_pp": [
+                10.0,
+                30.0
+              ],
+              "task_net": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                2,
+                2,
+                1,
+                3,
+                2
+              ],
+              "delta_total_queries": -317,
+              "delta_total_steps": -2087,
+              "delta_mean_queries": -5.283333333333333,
+              "delta_mean_steps": -34.78333333333333
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 12,
+              "loss": 0,
+              "tie": 48,
+              "both_success": 47,
+              "both_failure": 1,
+              "delta_pp": 20.0,
+              "ci95_pp": [
+                8.333333333333334,
+                31.666666666666668
+              ],
+              "task_net": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                3,
+                2,
+                1,
+                3,
+                2
+              ],
+              "delta_total_queries": -308,
+              "delta_total_steps": -1940,
+              "delta_mean_queries": -5.133333333333333,
+              "delta_mean_steps": -32.33333333333334
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 60,
+              "win": 12,
+              "loss": 1,
+              "tie": 47,
+              "both_success": 47,
+              "both_failure": 0,
+              "delta_pp": 18.333333333333332,
+              "ci95_pp": [
+                8.333333333333334,
+                28.333333333333332
+              ],
+              "task_net": [
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                2,
+                3,
+                0,
+                2
+              ],
+              "delta_total_queries": -259,
+              "delta_total_steps": -2264,
+              "delta_mean_queries": -4.316666666666666,
+              "delta_mean_steps": -37.73333333333332
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 60,
+              "win": 1,
+              "loss": 1,
+              "tie": 58,
+              "both_success": 58,
+              "both_failure": 0,
+              "delta_pp": 0.0,
+              "ci95_pp": [
+                -5.0,
+                5.0
+              ],
+              "task_net": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                -1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": -9,
+              "delta_total_steps": -147,
+              "delta_mean_queries": -0.15000000000000036,
+              "delta_mean_steps": -2.4499999999999886
+            }
+          }
+        }
+      },
+      "by_block": {
+        "A": {
+          "arms": {
+            "heuristic": {
+              "n": 60,
+              "successes": 48,
+              "success_rate": 0.8,
+              "total_queries": 772,
+              "mean_queries": 12.866666666666667,
+              "total_steps": 10874,
+              "mean_steps": 181.23333333333332
+            },
+            "hold": {
+              "n": 60,
+              "successes": 49,
+              "success_rate": 0.8166666666666667,
+              "total_queries": 707,
+              "mean_queries": 11.783333333333333,
+              "total_steps": 11021,
+              "mean_steps": 183.68333333333334
+            },
+            "guided": {
+              "n": 60,
+              "successes": 59,
+              "success_rate": 0.9833333333333333,
+              "total_queries": 481,
+              "mean_queries": 8.016666666666667,
+              "total_steps": 9164,
+              "mean_steps": 152.73333333333332
+            },
+            "servo": {
+              "n": 60,
+              "successes": 60,
+              "success_rate": 1.0,
+              "total_queries": 480,
+              "mean_queries": 8.0,
+              "total_steps": 9218,
+              "mean_steps": 153.63333333333333
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 5,
+              "loss": 4,
+              "tie": 51,
+              "both_success": 44,
+              "both_failure": 7,
+              "delta_pp": 1.6666666666666667,
+              "ci95_pp": [
+                -8.333333333333334,
+                11.666666666666666
+              ],
+              "task_net": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                -1,
+                0,
+                -1,
+                2,
+                -1
+              ],
+              "delta_total_queries": -65,
+              "delta_total_steps": 147,
+              "delta_mean_queries": -1.083333333333334,
+              "delta_mean_steps": 2.450000000000017
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 11,
+              "loss": 0,
+              "tie": 49,
+              "both_success": 48,
+              "both_failure": 1,
+              "delta_pp": 18.333333333333332,
+              "ci95_pp": [
+                8.333333333333334,
+                28.333333333333332
+              ],
+              "task_net": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                2,
+                1,
+                3,
+                2
+              ],
+              "delta_total_queries": -291,
+              "delta_total_steps": -1710,
+              "delta_mean_queries": -4.85,
+              "delta_mean_steps": -28.5
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 12,
+              "loss": 0,
+              "tie": 48,
+              "both_success": 48,
+              "both_failure": 0,
+              "delta_pp": 20.0,
+              "ci95_pp": [
+                10.0,
+                30.0
+              ],
+              "task_net": [
+                2,
+                0,
+                0,
+                1,
+                0,
+                1,
+                2,
+                1,
+                3,
+                2
+              ],
+              "delta_total_queries": -292,
+              "delta_total_steps": -1656,
+              "delta_mean_queries": -4.866666666666667,
+              "delta_mean_steps": -27.599999999999994
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 60,
+              "win": 10,
+              "loss": 0,
+              "tie": 50,
+              "both_success": 49,
+              "both_failure": 1,
+              "delta_pp": 16.666666666666668,
+              "ci95_pp": [
+                6.666666666666667,
+                28.333333333333332
+              ],
+              "task_net": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                2,
+                2,
+                1,
+                3
+              ],
+              "delta_total_queries": -226,
+              "delta_total_steps": -1857,
+              "delta_mean_queries": -3.7666666666666657,
+              "delta_mean_steps": -30.950000000000017
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 60,
+              "win": 0,
+              "loss": 1,
+              "tie": 59,
+              "both_success": 59,
+              "both_failure": 0,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -5.0,
+                0.0
+              ],
+              "task_net": [
+                -1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": 1,
+              "delta_total_steps": -54,
+              "delta_mean_queries": 0.016666666666667496,
+              "delta_mean_steps": -0.9000000000000057
+            }
+          },
+          "by_seed": {
+            "42": {
+              "arms": {
+                "heuristic": {
+                  "n": 30,
+                  "successes": 24,
+                  "success_rate": 0.8,
+                  "total_queries": 380,
+                  "mean_queries": 12.666666666666666,
+                  "total_steps": 5363,
+                  "mean_steps": 178.76666666666668
+                },
+                "hold": {
+                  "n": 30,
+                  "successes": 23,
+                  "success_rate": 0.7666666666666667,
+                  "total_queries": 361,
+                  "mean_queries": 12.033333333333333,
+                  "total_steps": 5640,
+                  "mean_steps": 188.0
+                },
+                "guided": {
+                  "n": 30,
+                  "successes": 29,
+                  "success_rate": 0.9666666666666667,
+                  "total_queries": 247,
+                  "mean_queries": 8.233333333333333,
+                  "total_steps": 4649,
+                  "mean_steps": 154.96666666666667
+                },
+                "servo": {
+                  "n": 30,
+                  "successes": 30,
+                  "success_rate": 1.0,
+                  "total_queries": 250,
+                  "mean_queries": 8.333333333333334,
+                  "total_steps": 4726,
+                  "mean_steps": 157.53333333333333
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 2,
+                  "loss": 3,
+                  "tie": 25,
+                  "both_success": 21,
+                  "both_failure": 4,
+                  "delta_pp": -3.3333333333333335,
+                  "ci95_pp": [
+                    -13.333333333333334,
+                    6.666666666666667
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    -1
+                  ],
+                  "delta_total_queries": -19,
+                  "delta_total_steps": 277,
+                  "delta_mean_queries": -0.6333333333333329,
+                  "delta_mean_steps": 9.23333333333332
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 5,
+                  "loss": 0,
+                  "tie": 25,
+                  "both_success": 24,
+                  "both_failure": 1,
+                  "delta_pp": 16.666666666666668,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    26.666666666666668
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "delta_total_queries": -133,
+                  "delta_total_steps": -714,
+                  "delta_mean_queries": -4.433333333333334,
+                  "delta_mean_steps": -23.80000000000001
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 6,
+                  "loss": 0,
+                  "tie": 24,
+                  "both_success": 24,
+                  "both_failure": 0,
+                  "delta_pp": 20.0,
+                  "ci95_pp": [
+                    10.0,
+                    30.0
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "delta_total_queries": -130,
+                  "delta_total_steps": -637,
+                  "delta_mean_queries": -4.333333333333332,
+                  "delta_mean_steps": -21.23333333333335
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 30,
+                  "win": 6,
+                  "loss": 0,
+                  "tie": 24,
+                  "both_success": 23,
+                  "both_failure": 1,
+                  "delta_pp": 20.0,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    33.333333333333336
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    2
+                  ],
+                  "delta_total_queries": -114,
+                  "delta_total_steps": -991,
+                  "delta_mean_queries": -3.8000000000000007,
+                  "delta_mean_steps": -33.03333333333333
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 1,
+                  "tie": 29,
+                  "both_success": 29,
+                  "both_failure": 0,
+                  "delta_pp": -3.3333333333333335,
+                  "ci95_pp": [
+                    -10.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": -3,
+                  "delta_total_steps": -77,
+                  "delta_mean_queries": -0.10000000000000142,
+                  "delta_mean_steps": -2.566666666666663
+                }
+              }
+            },
+            "137": {
+              "arms": {
+                "heuristic": {
+                  "n": 30,
+                  "successes": 24,
+                  "success_rate": 0.8,
+                  "total_queries": 392,
+                  "mean_queries": 13.066666666666666,
+                  "total_steps": 5511,
+                  "mean_steps": 183.7
+                },
+                "hold": {
+                  "n": 30,
+                  "successes": 26,
+                  "success_rate": 0.8666666666666667,
+                  "total_queries": 346,
+                  "mean_queries": 11.533333333333333,
+                  "total_steps": 5381,
+                  "mean_steps": 179.36666666666667
+                },
+                "guided": {
+                  "n": 30,
+                  "successes": 30,
+                  "success_rate": 1.0,
+                  "total_queries": 234,
+                  "mean_queries": 7.8,
+                  "total_steps": 4515,
+                  "mean_steps": 150.5
+                },
+                "servo": {
+                  "n": 30,
+                  "successes": 30,
+                  "success_rate": 1.0,
+                  "total_queries": 230,
+                  "mean_queries": 7.666666666666667,
+                  "total_steps": 4492,
+                  "mean_steps": 149.73333333333332
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 3,
+                  "loss": 1,
+                  "tie": 26,
+                  "both_success": 23,
+                  "both_failure": 3,
+                  "delta_pp": 6.666666666666667,
+                  "ci95_pp": [
+                    -6.666666666666667,
+                    23.333333333333332
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    2,
+                    0
+                  ],
+                  "delta_total_queries": -46,
+                  "delta_total_steps": -130,
+                  "delta_mean_queries": -1.5333333333333332,
+                  "delta_mean_steps": -4.333333333333314
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 6,
+                  "loss": 0,
+                  "tie": 24,
+                  "both_success": 24,
+                  "both_failure": 0,
+                  "delta_pp": 20.0,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    33.333333333333336
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    2,
+                    1
+                  ],
+                  "delta_total_queries": -158,
+                  "delta_total_steps": -996,
+                  "delta_mean_queries": -5.266666666666667,
+                  "delta_mean_steps": -33.19999999999999
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 6,
+                  "loss": 0,
+                  "tie": 24,
+                  "both_success": 24,
+                  "both_failure": 0,
+                  "delta_pp": 20.0,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    33.333333333333336
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    0,
+                    2,
+                    1
+                  ],
+                  "delta_total_queries": -162,
+                  "delta_total_steps": -1019,
+                  "delta_mean_queries": -5.3999999999999995,
+                  "delta_mean_steps": -33.96666666666667
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 30,
+                  "win": 4,
+                  "loss": 0,
+                  "tie": 26,
+                  "both_success": 26,
+                  "both_failure": 0,
+                  "delta_pp": 13.333333333333334,
+                  "ci95_pp": [
+                    3.3333333333333335,
+                    23.333333333333332
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    0,
+                    1
+                  ],
+                  "delta_total_queries": -112,
+                  "delta_total_steps": -866,
+                  "delta_mean_queries": -3.7333333333333334,
+                  "delta_mean_steps": -28.866666666666674
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 30,
+                  "win": 0,
+                  "loss": 0,
+                  "tie": 30,
+                  "both_success": 30,
+                  "both_failure": 0,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": 4,
+                  "delta_total_steps": 23,
+                  "delta_mean_queries": 0.13333333333333286,
+                  "delta_mean_steps": 0.7666666666666799
+                }
+              }
+            }
+          }
+        },
+        "B": {
+          "arms": {
+            "heuristic": {
+              "n": 60,
+              "successes": 48,
+              "success_rate": 0.8,
+              "total_queries": 823,
+              "mean_queries": 13.716666666666667,
+              "total_steps": 11458,
+              "mean_steps": 190.96666666666667
+            },
+            "hold": {
+              "n": 60,
+              "successes": 46,
+              "success_rate": 0.7666666666666667,
+              "total_queries": 769,
+              "mean_queries": 12.816666666666666,
+              "total_steps": 11763,
+              "mean_steps": 196.05
+            },
+            "guided": {
+              "n": 60,
+              "successes": 54,
+              "success_rate": 0.9,
+              "total_queries": 545,
+              "mean_queries": 9.083333333333334,
+              "total_steps": 9960,
+              "mean_steps": 166.0
+            },
+            "servo": {
+              "n": 60,
+              "successes": 55,
+              "success_rate": 0.9166666666666666,
+              "total_queries": 565,
+              "mean_queries": 9.416666666666666,
+              "total_steps": 10164,
+              "mean_steps": 169.4
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 5,
+              "loss": 7,
+              "tie": 48,
+              "both_success": 41,
+              "both_failure": 7,
+              "delta_pp": -3.3333333333333335,
+              "ci95_pp": [
+                -15.0,
+                10.0
+              ],
+              "task_net": [
+                -1,
+                -1,
+                -2,
+                -1,
+                0,
+                2,
+                0,
+                0,
+                2,
+                -1
+              ],
+              "delta_total_queries": -54,
+              "delta_total_steps": 305,
+              "delta_mean_queries": -0.9000000000000004,
+              "delta_mean_steps": 5.083333333333343
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 10,
+              "loss": 4,
+              "tie": 46,
+              "both_success": 44,
+              "both_failure": 2,
+              "delta_pp": 10.0,
+              "ci95_pp": [
+                0.0,
+                20.0
+              ],
+              "task_net": [
+                1,
+                0,
+                1,
+                0,
+                0,
+                2,
+                -1,
+                2,
+                0,
+                1
+              ],
+              "delta_total_queries": -278,
+              "delta_total_steps": -1498,
+              "delta_mean_queries": -4.633333333333333,
+              "delta_mean_steps": -24.96666666666667
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 60,
+              "win": 11,
+              "loss": 4,
+              "tie": 45,
+              "both_success": 44,
+              "both_failure": 1,
+              "delta_pp": 11.666666666666666,
+              "ci95_pp": [
+                -1.6666666666666667,
+                26.666666666666668
+              ],
+              "task_net": [
+                1,
+                0,
+                0,
+                -1,
+                0,
+                4,
+                -1,
+                1,
+                2,
+                1
+              ],
+              "delta_total_queries": -258,
+              "delta_total_steps": -1294,
+              "delta_mean_queries": -4.300000000000001,
+              "delta_mean_steps": -21.566666666666663
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 60,
+              "win": 13,
+              "loss": 5,
+              "tie": 42,
+              "both_success": 41,
+              "both_failure": 1,
+              "delta_pp": 13.333333333333334,
+              "ci95_pp": [
+                -1.6666666666666667,
+                28.333333333333332
+              ],
+              "task_net": [
+                2,
+                1,
+                3,
+                1,
+                0,
+                0,
+                -1,
+                2,
+                -2,
+                2
+              ],
+              "delta_total_queries": -224,
+              "delta_total_steps": -1803,
+              "delta_mean_queries": -3.7333333333333325,
+              "delta_mean_steps": -30.05000000000001
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 60,
+              "win": 3,
+              "loss": 4,
+              "tie": 53,
+              "both_success": 51,
+              "both_failure": 2,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -13.333333333333334,
+                8.333333333333334
+              ],
+              "task_net": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                -2,
+                0,
+                1,
+                -2,
+                0
+              ],
+              "delta_total_queries": -20,
+              "delta_total_steps": -204,
+              "delta_mean_queries": -0.33333333333333215,
+              "delta_mean_steps": -3.4000000000000057
+            }
+          },
+          "by_seed": {
+            "42": {
+              "arms": {
+                "heuristic": {
+                  "n": 30,
+                  "successes": 25,
+                  "success_rate": 0.8333333333333334,
+                  "total_queries": 405,
+                  "mean_queries": 13.5,
+                  "total_steps": 5532,
+                  "mean_steps": 184.4
+                },
+                "hold": {
+                  "n": 30,
+                  "successes": 24,
+                  "success_rate": 0.8,
+                  "total_queries": 363,
+                  "mean_queries": 12.1,
+                  "total_steps": 5530,
+                  "mean_steps": 184.33333333333334
+                },
+                "guided": {
+                  "n": 30,
+                  "successes": 25,
+                  "success_rate": 0.8333333333333334,
+                  "total_queries": 286,
+                  "mean_queries": 9.533333333333333,
+                  "total_steps": 5125,
+                  "mean_steps": 170.83333333333334
+                },
+                "servo": {
+                  "n": 30,
+                  "successes": 26,
+                  "success_rate": 0.8666666666666667,
+                  "total_queries": 293,
+                  "mean_queries": 9.766666666666667,
+                  "total_steps": 5159,
+                  "mean_steps": 171.96666666666667
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 3,
+                  "loss": 4,
+                  "tie": 23,
+                  "both_success": 21,
+                  "both_failure": 2,
+                  "delta_pp": -3.3333333333333335,
+                  "ci95_pp": [
+                    -23.333333333333332,
+                    16.666666666666668
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    -2,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    -1
+                  ],
+                  "delta_total_queries": -42,
+                  "delta_total_steps": -2,
+                  "delta_mean_queries": -1.4000000000000004,
+                  "delta_mean_steps": -0.06666666666666288
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 3,
+                  "loss": 3,
+                  "tie": 24,
+                  "both_success": 22,
+                  "both_failure": 2,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    -20.0,
+                    16.666666666666668
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    -2,
+                    1,
+                    -1,
+                    0
+                  ],
+                  "delta_total_queries": -119,
+                  "delta_total_steps": -407,
+                  "delta_mean_queries": -3.966666666666667,
+                  "delta_mean_steps": -13.566666666666663
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 5,
+                  "loss": 4,
+                  "tie": 21,
+                  "both_success": 21,
+                  "both_failure": 0,
+                  "delta_pp": 3.3333333333333335,
+                  "ci95_pp": [
+                    -20.0,
+                    23.333333333333332
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    -1,
+                    0,
+                    2,
+                    -2,
+                    0,
+                    1,
+                    0
+                  ],
+                  "delta_total_queries": -112,
+                  "delta_total_steps": -373,
+                  "delta_mean_queries": -3.7333333333333325,
+                  "delta_mean_steps": -12.433333333333337
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 30,
+                  "win": 5,
+                  "loss": 4,
+                  "tie": 21,
+                  "both_success": 20,
+                  "both_failure": 1,
+                  "delta_pp": 3.3333333333333335,
+                  "ci95_pp": [
+                    -23.333333333333332,
+                    26.666666666666668
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    2,
+                    1,
+                    0,
+                    0,
+                    -2,
+                    0,
+                    -2,
+                    1
+                  ],
+                  "delta_total_queries": -77,
+                  "delta_total_steps": -405,
+                  "delta_mean_queries": -2.5666666666666664,
+                  "delta_mean_steps": -13.5
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 30,
+                  "win": 2,
+                  "loss": 3,
+                  "tie": 25,
+                  "both_success": 23,
+                  "both_failure": 2,
+                  "delta_pp": -3.3333333333333335,
+                  "ci95_pp": [
+                    -20.0,
+                    13.333333333333334
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    -1,
+                    0,
+                    1,
+                    -2,
+                    0
+                  ],
+                  "delta_total_queries": -7,
+                  "delta_total_steps": -34,
+                  "delta_mean_queries": -0.23333333333333428,
+                  "delta_mean_steps": -1.1333333333333258
+                }
+              }
+            },
+            "137": {
+              "arms": {
+                "heuristic": {
+                  "n": 30,
+                  "successes": 23,
+                  "success_rate": 0.7666666666666667,
+                  "total_queries": 418,
+                  "mean_queries": 13.933333333333334,
+                  "total_steps": 5926,
+                  "mean_steps": 197.53333333333333
+                },
+                "hold": {
+                  "n": 30,
+                  "successes": 22,
+                  "success_rate": 0.7333333333333333,
+                  "total_queries": 406,
+                  "mean_queries": 13.533333333333333,
+                  "total_steps": 6233,
+                  "mean_steps": 207.76666666666668
+                },
+                "guided": {
+                  "n": 30,
+                  "successes": 29,
+                  "success_rate": 0.9666666666666667,
+                  "total_queries": 259,
+                  "mean_queries": 8.633333333333333,
+                  "total_steps": 4835,
+                  "mean_steps": 161.16666666666666
+                },
+                "servo": {
+                  "n": 30,
+                  "successes": 29,
+                  "success_rate": 0.9666666666666667,
+                  "total_queries": 272,
+                  "mean_queries": 9.066666666666666,
+                  "total_steps": 5005,
+                  "mean_steps": 166.83333333333334
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 2,
+                  "loss": 3,
+                  "tie": 25,
+                  "both_success": 20,
+                  "both_failure": 5,
+                  "delta_pp": -3.3333333333333335,
+                  "ci95_pp": [
+                    -16.666666666666668,
+                    10.0
+                  ],
+                  "task_net": [
+                    -1,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    -1,
+                    1,
+                    0
+                  ],
+                  "delta_total_queries": -12,
+                  "delta_total_steps": 307,
+                  "delta_mean_queries": -0.40000000000000036,
+                  "delta_mean_steps": 10.233333333333348
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 7,
+                  "loss": 1,
+                  "tie": 22,
+                  "both_success": 22,
+                  "both_failure": 0,
+                  "delta_pp": 20.0,
+                  "ci95_pp": [
+                    10.0,
+                    30.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "delta_total_queries": -159,
+                  "delta_total_steps": -1091,
+                  "delta_mean_queries": -5.300000000000001,
+                  "delta_mean_steps": -36.366666666666674
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 30,
+                  "win": 6,
+                  "loss": 0,
+                  "tie": 24,
+                  "both_success": 23,
+                  "both_failure": 1,
+                  "delta_pp": 20.0,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    33.333333333333336
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    1,
+                    1,
+                    1,
+                    1
+                  ],
+                  "delta_total_queries": -146,
+                  "delta_total_steps": -921,
+                  "delta_mean_queries": -4.866666666666667,
+                  "delta_mean_steps": -30.69999999999999
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 30,
+                  "win": 8,
+                  "loss": 1,
+                  "tie": 21,
+                  "both_success": 21,
+                  "both_failure": 0,
+                  "delta_pp": 23.333333333333332,
+                  "ci95_pp": [
+                    10.0,
+                    36.666666666666664
+                  ],
+                  "task_net": [
+                    1,
+                    1,
+                    1,
+                    0,
+                    0,
+                    0,
+                    1,
+                    2,
+                    0,
+                    1
+                  ],
+                  "delta_total_queries": -147,
+                  "delta_total_steps": -1398,
+                  "delta_mean_queries": -4.9,
+                  "delta_mean_steps": -46.60000000000002
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 30,
+                  "win": 1,
+                  "loss": 1,
+                  "tie": 28,
+                  "both_success": 28,
+                  "both_failure": 0,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    -10.0,
+                    10.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": -13,
+                  "delta_total_steps": -170,
+                  "delta_mean_queries": -0.43333333333333357,
+                  "delta_mean_steps": -5.666666666666686
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "equal": {
+      "arms": {
+        "heuristic": {
+          "n": 240,
+          "successes": 199,
+          "success_rate": 0.8291666666666667,
+          "total_queries": 3006,
+          "mean_queries": 12.525,
+          "total_steps": 42424,
+          "mean_steps": 176.76666666666668
+        },
+        "hold": {
+          "n": 240,
+          "successes": 198,
+          "success_rate": 0.825,
+          "total_queries": 2885,
+          "mean_queries": 12.020833333333334,
+          "total_steps": 42877,
+          "mean_steps": 178.65416666666667
+        },
+        "guided": {
+          "n": 240,
+          "successes": 230,
+          "success_rate": 0.9583333333333334,
+          "total_queries": 2033,
+          "mean_queries": 8.470833333333333,
+          "total_steps": 36212,
+          "mean_steps": 150.88333333333333
+        },
+        "servo": {
+          "n": 240,
+          "successes": 234,
+          "success_rate": 0.975,
+          "total_queries": 2044,
+          "mean_queries": 8.516666666666667,
+          "total_steps": 36473,
+          "mean_steps": 151.97083333333333
+        }
+      },
+      "comparisons": {
+        "hold_minus_heuristic": {
+          "candidate": "hold",
+          "reference": "heuristic",
+          "n_pairs": 240,
+          "win": 10,
+          "loss": 11,
+          "tie": 219,
+          "both_success": 188,
+          "both_failure": 31,
+          "delta_pp": -0.4166666666666667,
+          "ci95_pp": [
+            -4.166666666666667,
+            4.166666666666667
+          ],
+          "task_net": [
+            0,
+            -1,
+            -2,
+            0,
+            0,
+            1,
+            0,
+            -1,
+            4,
+            -2
+          ],
+          "delta_total_queries": -121,
+          "delta_total_steps": 453,
+          "delta_mean_queries": -0.5041666666666664,
+          "delta_mean_steps": 1.8874999999999886
+        },
+        "guided_minus_heuristic": {
+          "candidate": "guided",
+          "reference": "heuristic",
+          "n_pairs": 240,
+          "win": 36,
+          "loss": 5,
+          "tie": 199,
+          "both_success": 194,
+          "both_failure": 5,
+          "delta_pp": 12.916666666666666,
+          "ci95_pp": [
+            7.083333333333333,
+            18.75
+          ],
+          "task_net": [
+            4,
+            0,
+            2,
+            2,
+            0,
+            5,
+            1,
+            6,
+            5,
+            6
+          ],
+          "delta_total_queries": -973,
+          "delta_total_steps": -6212,
+          "delta_mean_queries": -4.054166666666667,
+          "delta_mean_steps": -25.883333333333354
+        },
+        "servo_minus_heuristic": {
+          "candidate": "servo",
+          "reference": "heuristic",
+          "n_pairs": 240,
+          "win": 39,
+          "loss": 4,
+          "tie": 197,
+          "both_success": 195,
+          "both_failure": 2,
+          "delta_pp": 14.583333333333334,
+          "ci95_pp": [
+            7.083333333333333,
+            22.5
+          ],
+          "task_net": [
+            6,
+            0,
+            1,
+            1,
+            0,
+            8,
+            1,
+            5,
+            7,
+            6
+          ],
+          "delta_total_queries": -962,
+          "delta_total_steps": -5951,
+          "delta_mean_queries": -4.008333333333333,
+          "delta_mean_steps": -24.79583333333335
+        },
+        "guided_minus_hold": {
+          "candidate": "guided",
+          "reference": "hold",
+          "n_pairs": 240,
+          "win": 38,
+          "loss": 6,
+          "tie": 196,
+          "both_success": 192,
+          "both_failure": 4,
+          "delta_pp": 13.333333333333334,
+          "ci95_pp": [
+            7.083333333333333,
+            20.416666666666668
+          ],
+          "task_net": [
+            4,
+            1,
+            4,
+            2,
+            0,
+            4,
+            1,
+            7,
+            1,
+            8
+          ],
+          "delta_total_queries": -852,
+          "delta_total_steps": -6665,
+          "delta_mean_queries": -3.5500000000000007,
+          "delta_mean_steps": -27.770833333333343
+        },
+        "guided_minus_servo": {
+          "candidate": "guided",
+          "reference": "servo",
+          "n_pairs": 240,
+          "win": 3,
+          "loss": 7,
+          "tie": 230,
+          "both_success": 227,
+          "both_failure": 3,
+          "delta_pp": -1.6666666666666667,
+          "ci95_pp": [
+            -5.416666666666667,
+            1.6666666666666667
+          ],
+          "task_net": [
+            -2,
+            0,
+            1,
+            1,
+            0,
+            -3,
+            0,
+            1,
+            -2,
+            0
+          ],
+          "delta_total_queries": -11,
+          "delta_total_steps": -261,
+          "delta_mean_queries": -0.04583333333333428,
+          "delta_mean_steps": -1.0875000000000057
+        }
+      },
+      "by_seed": {
+        "42": {
+          "arms": {
+            "heuristic": {
+              "n": 120,
+              "successes": 100,
+              "success_rate": 0.8333333333333334,
+              "total_queries": 1493,
+              "mean_queries": 12.441666666666666,
+              "total_steps": 20967,
+              "mean_steps": 174.725
+            },
+            "hold": {
+              "n": 120,
+              "successes": 98,
+              "success_rate": 0.8166666666666667,
+              "total_queries": 1431,
+              "mean_queries": 11.925,
+              "total_steps": 21243,
+              "mean_steps": 177.025
+            },
+            "guided": {
+              "n": 120,
+              "successes": 112,
+              "success_rate": 0.9333333333333333,
+              "total_queries": 1039,
+              "mean_queries": 8.658333333333333,
+              "total_steps": 18339,
+              "mean_steps": 152.825
+            },
+            "servo": {
+              "n": 120,
+              "successes": 115,
+              "success_rate": 0.9583333333333334,
+              "total_queries": 1054,
+              "mean_queries": 8.783333333333333,
+              "total_steps": 18632,
+              "mean_steps": 155.26666666666668
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 5,
+              "loss": 7,
+              "tie": 108,
+              "both_success": 93,
+              "both_failure": 15,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -6.666666666666667,
+                3.3333333333333335
+              ],
+              "task_net": [
+                0,
+                0,
+                -2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                -2
+              ],
+              "delta_total_queries": -62,
+              "delta_total_steps": 276,
+              "delta_mean_queries": -0.5166666666666657,
+              "delta_mean_steps": 2.3000000000000114
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 15,
+              "loss": 3,
+              "tie": 102,
+              "both_success": 97,
+              "both_failure": 5,
+              "delta_pp": 10.0,
+              "ci95_pp": [
+                2.5,
+                17.5
+              ],
+              "task_net": [
+                3,
+                0,
+                0,
+                1,
+                0,
+                3,
+                -1,
+                3,
+                1,
+                2
+              ],
+              "delta_total_queries": -454,
+              "delta_total_steps": -2628,
+              "delta_mean_queries": -3.783333333333333,
+              "delta_mean_steps": -21.900000000000006
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 19,
+              "loss": 4,
+              "tie": 97,
+              "both_success": 96,
+              "both_failure": 1,
+              "delta_pp": 12.5,
+              "ci95_pp": [
+                3.3333333333333335,
+                22.5
+              ],
+              "task_net": [
+                5,
+                0,
+                0,
+                0,
+                0,
+                4,
+                -1,
+                2,
+                3,
+                2
+              ],
+              "delta_total_queries": -439,
+              "delta_total_steps": -2335,
+              "delta_mean_queries": -3.658333333333333,
+              "delta_mean_steps": -19.458333333333314
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 120,
+              "win": 18,
+              "loss": 4,
+              "tie": 98,
+              "both_success": 94,
+              "both_failure": 4,
+              "delta_pp": 11.666666666666666,
+              "ci95_pp": [
+                3.3333333333333335,
+                20.0
+              ],
+              "task_net": [
+                3,
+                0,
+                2,
+                1,
+                0,
+                3,
+                -1,
+                2,
+                0,
+                4
+              ],
+              "delta_total_queries": -392,
+              "delta_total_steps": -2904,
+              "delta_mean_queries": -3.2666666666666675,
+              "delta_mean_steps": -24.200000000000017
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 120,
+              "win": 2,
+              "loss": 5,
+              "tie": 113,
+              "both_success": 110,
+              "both_failure": 3,
+              "delta_pp": -2.5,
+              "ci95_pp": [
+                -7.5,
+                2.5
+              ],
+              "task_net": [
+                -2,
+                0,
+                0,
+                1,
+                0,
+                -1,
+                0,
+                1,
+                -2,
+                0
+              ],
+              "delta_total_queries": -15,
+              "delta_total_steps": -293,
+              "delta_mean_queries": -0.125,
+              "delta_mean_steps": -2.4416666666666913
+            }
+          }
+        },
+        "137": {
+          "arms": {
+            "heuristic": {
+              "n": 120,
+              "successes": 99,
+              "success_rate": 0.825,
+              "total_queries": 1513,
+              "mean_queries": 12.608333333333333,
+              "total_steps": 21457,
+              "mean_steps": 178.80833333333334
+            },
+            "hold": {
+              "n": 120,
+              "successes": 100,
+              "success_rate": 0.8333333333333334,
+              "total_queries": 1454,
+              "mean_queries": 12.116666666666667,
+              "total_steps": 21634,
+              "mean_steps": 180.28333333333333
+            },
+            "guided": {
+              "n": 120,
+              "successes": 118,
+              "success_rate": 0.9833333333333333,
+              "total_queries": 994,
+              "mean_queries": 8.283333333333333,
+              "total_steps": 17873,
+              "mean_steps": 148.94166666666666
+            },
+            "servo": {
+              "n": 120,
+              "successes": 119,
+              "success_rate": 0.9916666666666667,
+              "total_queries": 990,
+              "mean_queries": 8.25,
+              "total_steps": 17841,
+              "mean_steps": 148.675
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 5,
+              "loss": 4,
+              "tie": 111,
+              "both_success": 95,
+              "both_failure": 16,
+              "delta_pp": 0.8333333333333334,
+              "ci95_pp": [
+                -5.0,
+                7.5
+              ],
+              "task_net": [
+                0,
+                -1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                -2,
+                3,
+                0
+              ],
+              "delta_total_queries": -59,
+              "delta_total_steps": 177,
+              "delta_mean_queries": -0.49166666666666536,
+              "delta_mean_steps": 1.4749999999999943
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 21,
+              "loss": 2,
+              "tie": 97,
+              "both_success": 97,
+              "both_failure": 0,
+              "delta_pp": 15.833333333333334,
+              "ci95_pp": [
+                9.166666666666666,
+                23.333333333333332
+              ],
+              "task_net": [
+                1,
+                0,
+                2,
+                1,
+                0,
+                2,
+                2,
+                3,
+                4,
+                4
+              ],
+              "delta_total_queries": -519,
+              "delta_total_steps": -3584,
+              "delta_mean_queries": -4.324999999999999,
+              "delta_mean_steps": -29.866666666666674
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 20,
+              "loss": 0,
+              "tie": 100,
+              "both_success": 99,
+              "both_failure": 1,
+              "delta_pp": 16.666666666666668,
+              "ci95_pp": [
+                9.166666666666666,
+                25.0
+              ],
+              "task_net": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                4,
+                2,
+                3,
+                4,
+                4
+              ],
+              "delta_total_queries": -523,
+              "delta_total_steps": -3616,
+              "delta_mean_queries": -4.3583333333333325,
+              "delta_mean_steps": -30.133333333333326
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 120,
+              "win": 20,
+              "loss": 2,
+              "tie": 98,
+              "both_success": 98,
+              "both_failure": 0,
+              "delta_pp": 15.0,
+              "ci95_pp": [
+                8.333333333333334,
+                23.333333333333332
+              ],
+              "task_net": [
+                1,
+                1,
+                2,
+                1,
+                0,
+                1,
+                2,
+                5,
+                1,
+                4
+              ],
+              "delta_total_queries": -460,
+              "delta_total_steps": -3761,
+              "delta_mean_queries": -3.833333333333334,
+              "delta_mean_steps": -31.34166666666667
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 120,
+              "win": 1,
+              "loss": 2,
+              "tie": 117,
+              "both_success": 117,
+              "both_failure": 0,
+              "delta_pp": -0.8333333333333334,
+              "ci95_pp": [
+                -5.0,
+                2.5
+              ],
+              "task_net": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                -2,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": 4,
+              "delta_total_steps": 32,
+              "delta_mean_queries": 0.033333333333333215,
+              "delta_mean_steps": 0.2666666666666515
+            }
+          }
+        }
+      },
+      "by_block": {
+        "A": {
+          "arms": {
+            "heuristic": {
+              "n": 120,
+              "successes": 98,
+              "success_rate": 0.8166666666666667,
+              "total_queries": 1467,
+              "mean_queries": 12.225,
+              "total_steps": 20863,
+              "mean_steps": 173.85833333333332
+            },
+            "hold": {
+              "n": 120,
+              "successes": 99,
+              "success_rate": 0.825,
+              "total_queries": 1400,
+              "mean_queries": 11.666666666666666,
+              "total_steps": 21011,
+              "mean_steps": 175.09166666666667
+            },
+            "guided": {
+              "n": 120,
+              "successes": 118,
+              "success_rate": 0.9833333333333333,
+              "total_queries": 965,
+              "mean_queries": 8.041666666666666,
+              "total_steps": 17460,
+              "mean_steps": 145.5
+            },
+            "servo": {
+              "n": 120,
+              "successes": 120,
+              "success_rate": 1.0,
+              "total_queries": 971,
+              "mean_queries": 8.091666666666667,
+              "total_steps": 17634,
+              "mean_steps": 146.95
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 5,
+              "loss": 4,
+              "tie": 111,
+              "both_success": 94,
+              "both_failure": 17,
+              "delta_pp": 0.8333333333333334,
+              "ci95_pp": [
+                -4.166666666666667,
+                5.833333333333333
+              ],
+              "task_net": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                -1,
+                0,
+                -1,
+                2,
+                -1
+              ],
+              "delta_total_queries": -67,
+              "delta_total_steps": 148,
+              "delta_mean_queries": -0.5583333333333336,
+              "delta_mean_steps": 1.2333333333333485
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 20,
+              "loss": 0,
+              "tie": 100,
+              "both_success": 98,
+              "both_failure": 2,
+              "delta_pp": 16.666666666666668,
+              "ci95_pp": [
+                9.166666666666666,
+                24.166666666666668
+              ],
+              "task_net": [
+                2,
+                0,
+                0,
+                2,
+                0,
+                3,
+                2,
+                3,
+                4,
+                4
+              ],
+              "delta_total_queries": -502,
+              "delta_total_steps": -3403,
+              "delta_mean_queries": -4.183333333333334,
+              "delta_mean_steps": -28.35833333333332
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 22,
+              "loss": 0,
+              "tie": 98,
+              "both_success": 98,
+              "both_failure": 0,
+              "delta_pp": 18.333333333333332,
+              "ci95_pp": [
+                10.0,
+                26.666666666666668
+              ],
+              "task_net": [
+                4,
+                0,
+                0,
+                2,
+                0,
+                3,
+                2,
+                3,
+                4,
+                4
+              ],
+              "delta_total_queries": -496,
+              "delta_total_steps": -3229,
+              "delta_mean_queries": -4.133333333333333,
+              "delta_mean_steps": -26.90833333333333
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 120,
+              "win": 19,
+              "loss": 0,
+              "tie": 101,
+              "both_success": 99,
+              "both_failure": 2,
+              "delta_pp": 15.833333333333334,
+              "ci95_pp": [
+                7.5,
+                25.0
+              ],
+              "task_net": [
+                1,
+                0,
+                0,
+                1,
+                0,
+                4,
+                2,
+                4,
+                2,
+                5
+              ],
+              "delta_total_queries": -435,
+              "delta_total_steps": -3551,
+              "delta_mean_queries": -3.625,
+              "delta_mean_steps": -29.59166666666667
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 120,
+              "win": 0,
+              "loss": 2,
+              "tie": 118,
+              "both_success": 118,
+              "both_failure": 0,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -5.0,
+                0.0
+              ],
+              "task_net": [
+                -2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "delta_total_queries": -6,
+              "delta_total_steps": -174,
+              "delta_mean_queries": -0.05000000000000071,
+              "delta_mean_steps": -1.4499999999999886
+            }
+          },
+          "by_seed": {
+            "42": {
+              "arms": {
+                "heuristic": {
+                  "n": 60,
+                  "successes": 49,
+                  "success_rate": 0.8166666666666667,
+                  "total_queries": 724,
+                  "mean_queries": 12.066666666666666,
+                  "total_steps": 10325,
+                  "mean_steps": 172.08333333333334
+                },
+                "hold": {
+                  "n": 60,
+                  "successes": 48,
+                  "success_rate": 0.8,
+                  "total_queries": 704,
+                  "mean_queries": 11.733333333333333,
+                  "total_steps": 10603,
+                  "mean_steps": 176.71666666666667
+                },
+                "guided": {
+                  "n": 60,
+                  "successes": 58,
+                  "success_rate": 0.9666666666666667,
+                  "total_queries": 493,
+                  "mean_queries": 8.216666666666667,
+                  "total_steps": 8869,
+                  "mean_steps": 147.81666666666666
+                },
+                "servo": {
+                  "n": 60,
+                  "successes": 60,
+                  "success_rate": 1.0,
+                  "total_queries": 500,
+                  "mean_queries": 8.333333333333334,
+                  "total_steps": 9065,
+                  "mean_steps": 151.08333333333334
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 2,
+                  "loss": 3,
+                  "tie": 55,
+                  "both_success": 46,
+                  "both_failure": 9,
+                  "delta_pp": -1.6666666666666667,
+                  "ci95_pp": [
+                    -6.666666666666667,
+                    3.3333333333333335
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    -1
+                  ],
+                  "delta_total_queries": -20,
+                  "delta_total_steps": 278,
+                  "delta_mean_queries": -0.3333333333333339,
+                  "delta_mean_steps": 4.633333333333326
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 9,
+                  "loss": 0,
+                  "tie": 51,
+                  "both_success": 49,
+                  "both_failure": 2,
+                  "delta_pp": 15.0,
+                  "ci95_pp": [
+                    8.333333333333334,
+                    21.666666666666668
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    2,
+                    1,
+                    2
+                  ],
+                  "delta_total_queries": -231,
+                  "delta_total_steps": -1456,
+                  "delta_mean_queries": -3.8499999999999996,
+                  "delta_mean_steps": -24.26666666666668
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 11,
+                  "loss": 0,
+                  "tie": 49,
+                  "both_success": 49,
+                  "both_failure": 0,
+                  "delta_pp": 18.333333333333332,
+                  "ci95_pp": [
+                    8.333333333333334,
+                    28.333333333333332
+                  ],
+                  "task_net": [
+                    3,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    2,
+                    1,
+                    2
+                  ],
+                  "delta_total_queries": -224,
+                  "delta_total_steps": -1260,
+                  "delta_mean_queries": -3.7333333333333325,
+                  "delta_mean_steps": -21.0
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 60,
+                  "win": 10,
+                  "loss": 0,
+                  "tie": 50,
+                  "both_success": 48,
+                  "both_failure": 2,
+                  "delta_pp": 16.666666666666668,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    26.666666666666668
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    1,
+                    2,
+                    1,
+                    3
+                  ],
+                  "delta_total_queries": -211,
+                  "delta_total_steps": -1734,
+                  "delta_mean_queries": -3.5166666666666657,
+                  "delta_mean_steps": -28.900000000000006
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 60,
+                  "win": 0,
+                  "loss": 2,
+                  "tie": 58,
+                  "both_success": 58,
+                  "both_failure": 0,
+                  "delta_pp": -3.3333333333333335,
+                  "ci95_pp": [
+                    -10.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    -2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": -7,
+                  "delta_total_steps": -196,
+                  "delta_mean_queries": -0.11666666666666714,
+                  "delta_mean_steps": -3.26666666666668
+                }
+              }
+            },
+            "137": {
+              "arms": {
+                "heuristic": {
+                  "n": 60,
+                  "successes": 49,
+                  "success_rate": 0.8166666666666667,
+                  "total_queries": 743,
+                  "mean_queries": 12.383333333333333,
+                  "total_steps": 10538,
+                  "mean_steps": 175.63333333333333
+                },
+                "hold": {
+                  "n": 60,
+                  "successes": 51,
+                  "success_rate": 0.85,
+                  "total_queries": 696,
+                  "mean_queries": 11.6,
+                  "total_steps": 10408,
+                  "mean_steps": 173.46666666666667
+                },
+                "guided": {
+                  "n": 60,
+                  "successes": 60,
+                  "success_rate": 1.0,
+                  "total_queries": 472,
+                  "mean_queries": 7.866666666666666,
+                  "total_steps": 8591,
+                  "mean_steps": 143.18333333333334
+                },
+                "servo": {
+                  "n": 60,
+                  "successes": 60,
+                  "success_rate": 1.0,
+                  "total_queries": 471,
+                  "mean_queries": 7.85,
+                  "total_steps": 8569,
+                  "mean_steps": 142.81666666666666
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 3,
+                  "loss": 1,
+                  "tie": 56,
+                  "both_success": 48,
+                  "both_failure": 8,
+                  "delta_pp": 3.3333333333333335,
+                  "ci95_pp": [
+                    -3.3333333333333335,
+                    11.666666666666666
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    -1,
+                    2,
+                    0
+                  ],
+                  "delta_total_queries": -47,
+                  "delta_total_steps": -130,
+                  "delta_mean_queries": -0.7833333333333332,
+                  "delta_mean_steps": -2.166666666666657
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 11,
+                  "loss": 0,
+                  "tie": 49,
+                  "both_success": 49,
+                  "both_failure": 0,
+                  "delta_pp": 18.333333333333332,
+                  "ci95_pp": [
+                    8.333333333333334,
+                    28.333333333333332
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    2,
+                    1,
+                    1,
+                    3,
+                    2
+                  ],
+                  "delta_total_queries": -271,
+                  "delta_total_steps": -1947,
+                  "delta_mean_queries": -4.516666666666667,
+                  "delta_mean_steps": -32.44999999999999
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 11,
+                  "loss": 0,
+                  "tie": 49,
+                  "both_success": 49,
+                  "both_failure": 0,
+                  "delta_pp": 18.333333333333332,
+                  "ci95_pp": [
+                    8.333333333333334,
+                    28.333333333333332
+                  ],
+                  "task_net": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    0,
+                    2,
+                    1,
+                    1,
+                    3,
+                    2
+                  ],
+                  "delta_total_queries": -272,
+                  "delta_total_steps": -1969,
+                  "delta_mean_queries": -4.533333333333333,
+                  "delta_mean_steps": -32.81666666666666
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 60,
+                  "win": 9,
+                  "loss": 0,
+                  "tie": 51,
+                  "both_success": 51,
+                  "both_failure": 0,
+                  "delta_pp": 15.0,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    23.333333333333332
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    2,
+                    1,
+                    2,
+                    1,
+                    2
+                  ],
+                  "delta_total_queries": -224,
+                  "delta_total_steps": -1817,
+                  "delta_mean_queries": -3.7333333333333334,
+                  "delta_mean_steps": -30.28333333333333
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 60,
+                  "win": 0,
+                  "loss": 0,
+                  "tie": 60,
+                  "both_success": 60,
+                  "both_failure": 0,
+                  "delta_pp": 0.0,
+                  "ci95_pp": [
+                    0.0,
+                    0.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": 1,
+                  "delta_total_steps": 22,
+                  "delta_mean_queries": 0.016666666666666607,
+                  "delta_mean_steps": 0.36666666666667425
+                }
+              }
+            }
+          }
+        },
+        "B": {
+          "arms": {
+            "heuristic": {
+              "n": 120,
+              "successes": 101,
+              "success_rate": 0.8416666666666667,
+              "total_queries": 1539,
+              "mean_queries": 12.825,
+              "total_steps": 21561,
+              "mean_steps": 179.675
+            },
+            "hold": {
+              "n": 120,
+              "successes": 99,
+              "success_rate": 0.825,
+              "total_queries": 1485,
+              "mean_queries": 12.375,
+              "total_steps": 21866,
+              "mean_steps": 182.21666666666667
+            },
+            "guided": {
+              "n": 120,
+              "successes": 112,
+              "success_rate": 0.9333333333333333,
+              "total_queries": 1068,
+              "mean_queries": 8.9,
+              "total_steps": 18752,
+              "mean_steps": 156.26666666666668
+            },
+            "servo": {
+              "n": 120,
+              "successes": 114,
+              "success_rate": 0.95,
+              "total_queries": 1073,
+              "mean_queries": 8.941666666666666,
+              "total_steps": 18839,
+              "mean_steps": 156.99166666666667
+            }
+          },
+          "comparisons": {
+            "hold_minus_heuristic": {
+              "candidate": "hold",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 5,
+              "loss": 7,
+              "tie": 108,
+              "both_success": 94,
+              "both_failure": 14,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -7.5,
+                5.0
+              ],
+              "task_net": [
+                -1,
+                -1,
+                -2,
+                -1,
+                0,
+                2,
+                0,
+                0,
+                2,
+                -1
+              ],
+              "delta_total_queries": -54,
+              "delta_total_steps": 305,
+              "delta_mean_queries": -0.4499999999999993,
+              "delta_mean_steps": 2.541666666666657
+            },
+            "guided_minus_heuristic": {
+              "candidate": "guided",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 16,
+              "loss": 5,
+              "tie": 99,
+              "both_success": 96,
+              "both_failure": 3,
+              "delta_pp": 9.166666666666666,
+              "ci95_pp": [
+                2.5,
+                15.0
+              ],
+              "task_net": [
+                2,
+                0,
+                2,
+                0,
+                0,
+                2,
+                -1,
+                3,
+                1,
+                2
+              ],
+              "delta_total_queries": -471,
+              "delta_total_steps": -2809,
+              "delta_mean_queries": -3.924999999999999,
+              "delta_mean_steps": -23.40833333333333
+            },
+            "servo_minus_heuristic": {
+              "candidate": "servo",
+              "reference": "heuristic",
+              "n_pairs": 120,
+              "win": 17,
+              "loss": 4,
+              "tie": 99,
+              "both_success": 97,
+              "both_failure": 2,
+              "delta_pp": 10.833333333333334,
+              "ci95_pp": [
+                1.6666666666666667,
+                20.0
+              ],
+              "task_net": [
+                2,
+                0,
+                1,
+                -1,
+                0,
+                5,
+                -1,
+                2,
+                3,
+                2
+              ],
+              "delta_total_queries": -466,
+              "delta_total_steps": -2722,
+              "delta_mean_queries": -3.883333333333333,
+              "delta_mean_steps": -22.683333333333337
+            },
+            "guided_minus_hold": {
+              "candidate": "guided",
+              "reference": "hold",
+              "n_pairs": 120,
+              "win": 19,
+              "loss": 6,
+              "tie": 95,
+              "both_success": 93,
+              "both_failure": 2,
+              "delta_pp": 10.833333333333334,
+              "ci95_pp": [
+                1.6666666666666667,
+                20.0
+              ],
+              "task_net": [
+                3,
+                1,
+                4,
+                1,
+                0,
+                0,
+                -1,
+                3,
+                -1,
+                3
+              ],
+              "delta_total_queries": -417,
+              "delta_total_steps": -3114,
+              "delta_mean_queries": -3.4749999999999996,
+              "delta_mean_steps": -25.94999999999999
+            },
+            "guided_minus_servo": {
+              "candidate": "guided",
+              "reference": "servo",
+              "n_pairs": 120,
+              "win": 3,
+              "loss": 5,
+              "tie": 112,
+              "both_success": 109,
+              "both_failure": 3,
+              "delta_pp": -1.6666666666666667,
+              "ci95_pp": [
+                -8.333333333333334,
+                4.166666666666667
+              ],
+              "task_net": [
+                0,
+                0,
+                1,
+                1,
+                0,
+                -3,
+                0,
+                1,
+                -2,
+                0
+              ],
+              "delta_total_queries": -5,
+              "delta_total_steps": -87,
+              "delta_mean_queries": -0.041666666666666075,
+              "delta_mean_steps": -0.7249999999999943
+            }
+          },
+          "by_seed": {
+            "42": {
+              "arms": {
+                "heuristic": {
+                  "n": 60,
+                  "successes": 51,
+                  "success_rate": 0.85,
+                  "total_queries": 769,
+                  "mean_queries": 12.816666666666666,
+                  "total_steps": 10642,
+                  "mean_steps": 177.36666666666667
+                },
+                "hold": {
+                  "n": 60,
+                  "successes": 50,
+                  "success_rate": 0.8333333333333334,
+                  "total_queries": 727,
+                  "mean_queries": 12.116666666666667,
+                  "total_steps": 10640,
+                  "mean_steps": 177.33333333333334
+                },
+                "guided": {
+                  "n": 60,
+                  "successes": 54,
+                  "success_rate": 0.9,
+                  "total_queries": 546,
+                  "mean_queries": 9.1,
+                  "total_steps": 9470,
+                  "mean_steps": 157.83333333333334
+                },
+                "servo": {
+                  "n": 60,
+                  "successes": 55,
+                  "success_rate": 0.9166666666666666,
+                  "total_queries": 554,
+                  "mean_queries": 9.233333333333333,
+                  "total_steps": 9567,
+                  "mean_steps": 159.45
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 3,
+                  "loss": 4,
+                  "tie": 53,
+                  "both_success": 47,
+                  "both_failure": 6,
+                  "delta_pp": -1.6666666666666667,
+                  "ci95_pp": [
+                    -11.666666666666666,
+                    8.333333333333334
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    -2,
+                    -1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    -1
+                  ],
+                  "delta_total_queries": -42,
+                  "delta_total_steps": -2,
+                  "delta_mean_queries": -0.6999999999999993,
+                  "delta_mean_steps": -0.03333333333333144
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 6,
+                  "loss": 3,
+                  "tie": 51,
+                  "both_success": 48,
+                  "both_failure": 3,
+                  "delta_pp": 5.0,
+                  "ci95_pp": [
+                    -6.666666666666667,
+                    16.666666666666668
+                  ],
+                  "task_net": [
+                    2,
+                    0,
+                    0,
+                    0,
+                    0,
+                    2,
+                    -2,
+                    1,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": -223,
+                  "delta_total_steps": -1172,
+                  "delta_mean_queries": -3.716666666666667,
+                  "delta_mean_steps": -19.53333333333333
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 8,
+                  "loss": 4,
+                  "tie": 48,
+                  "both_success": 47,
+                  "both_failure": 1,
+                  "delta_pp": 6.666666666666667,
+                  "ci95_pp": [
+                    -8.333333333333334,
+                    21.666666666666668
+                  ],
+                  "task_net": [
+                    2,
+                    0,
+                    0,
+                    -1,
+                    0,
+                    3,
+                    -2,
+                    0,
+                    2,
+                    0
+                  ],
+                  "delta_total_queries": -215,
+                  "delta_total_steps": -1075,
+                  "delta_mean_queries": -3.583333333333334,
+                  "delta_mean_steps": -17.916666666666686
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 60,
+                  "win": 8,
+                  "loss": 4,
+                  "tie": 48,
+                  "both_success": 46,
+                  "both_failure": 2,
+                  "delta_pp": 6.666666666666667,
+                  "ci95_pp": [
+                    -6.666666666666667,
+                    18.333333333333332
+                  ],
+                  "task_net": [
+                    2,
+                    0,
+                    2,
+                    1,
+                    0,
+                    1,
+                    -2,
+                    0,
+                    -1,
+                    1
+                  ],
+                  "delta_total_queries": -181,
+                  "delta_total_steps": -1170,
+                  "delta_mean_queries": -3.0166666666666675,
+                  "delta_mean_steps": -19.5
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 60,
+                  "win": 2,
+                  "loss": 3,
+                  "tie": 55,
+                  "both_success": 52,
+                  "both_failure": 3,
+                  "delta_pp": -1.6666666666666667,
+                  "ci95_pp": [
+                    -10.0,
+                    6.666666666666667
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    -1,
+                    0,
+                    1,
+                    -2,
+                    0
+                  ],
+                  "delta_total_queries": -8,
+                  "delta_total_steps": -97,
+                  "delta_mean_queries": -0.13333333333333286,
+                  "delta_mean_steps": -1.6166666666666458
+                }
+              }
+            },
+            "137": {
+              "arms": {
+                "heuristic": {
+                  "n": 60,
+                  "successes": 50,
+                  "success_rate": 0.8333333333333334,
+                  "total_queries": 770,
+                  "mean_queries": 12.833333333333334,
+                  "total_steps": 10919,
+                  "mean_steps": 181.98333333333332
+                },
+                "hold": {
+                  "n": 60,
+                  "successes": 49,
+                  "success_rate": 0.8166666666666667,
+                  "total_queries": 758,
+                  "mean_queries": 12.633333333333333,
+                  "total_steps": 11226,
+                  "mean_steps": 187.1
+                },
+                "guided": {
+                  "n": 60,
+                  "successes": 58,
+                  "success_rate": 0.9666666666666667,
+                  "total_queries": 522,
+                  "mean_queries": 8.7,
+                  "total_steps": 9282,
+                  "mean_steps": 154.7
+                },
+                "servo": {
+                  "n": 60,
+                  "successes": 59,
+                  "success_rate": 0.9833333333333333,
+                  "total_queries": 519,
+                  "mean_queries": 8.65,
+                  "total_steps": 9272,
+                  "mean_steps": 154.53333333333333
+                }
+              },
+              "comparisons": {
+                "hold_minus_heuristic": {
+                  "candidate": "hold",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 2,
+                  "loss": 3,
+                  "tie": 55,
+                  "both_success": 47,
+                  "both_failure": 8,
+                  "delta_pp": -1.6666666666666667,
+                  "ci95_pp": [
+                    -8.333333333333334,
+                    5.0
+                  ],
+                  "task_net": [
+                    -1,
+                    -1,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    -1,
+                    1,
+                    0
+                  ],
+                  "delta_total_queries": -12,
+                  "delta_total_steps": 307,
+                  "delta_mean_queries": -0.20000000000000107,
+                  "delta_mean_steps": 5.116666666666674
+                },
+                "guided_minus_heuristic": {
+                  "candidate": "guided",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 10,
+                  "loss": 2,
+                  "tie": 48,
+                  "both_success": 48,
+                  "both_failure": 0,
+                  "delta_pp": 13.333333333333334,
+                  "ci95_pp": [
+                    5.0,
+                    23.333333333333332
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0,
+                    0,
+                    1,
+                    2,
+                    1,
+                    2
+                  ],
+                  "delta_total_queries": -248,
+                  "delta_total_steps": -1637,
+                  "delta_mean_queries": -4.133333333333335,
+                  "delta_mean_steps": -27.28333333333333
+                },
+                "servo_minus_heuristic": {
+                  "candidate": "servo",
+                  "reference": "heuristic",
+                  "n_pairs": 60,
+                  "win": 9,
+                  "loss": 0,
+                  "tie": 51,
+                  "both_success": 50,
+                  "both_failure": 1,
+                  "delta_pp": 15.0,
+                  "ci95_pp": [
+                    6.666666666666667,
+                    23.333333333333332
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    2,
+                    1,
+                    2,
+                    1,
+                    2
+                  ],
+                  "delta_total_queries": -251,
+                  "delta_total_steps": -1647,
+                  "delta_mean_queries": -4.183333333333334,
+                  "delta_mean_steps": -27.44999999999999
+                },
+                "guided_minus_hold": {
+                  "candidate": "guided",
+                  "reference": "hold",
+                  "n_pairs": 60,
+                  "win": 11,
+                  "loss": 2,
+                  "tie": 47,
+                  "both_success": 47,
+                  "both_failure": 0,
+                  "delta_pp": 15.0,
+                  "ci95_pp": [
+                    3.3333333333333335,
+                    26.666666666666668
+                  ],
+                  "task_net": [
+                    1,
+                    1,
+                    2,
+                    0,
+                    0,
+                    -1,
+                    1,
+                    3,
+                    0,
+                    2
+                  ],
+                  "delta_total_queries": -236,
+                  "delta_total_steps": -1944,
+                  "delta_mean_queries": -3.9333333333333336,
+                  "delta_mean_steps": -32.400000000000006
+                },
+                "guided_minus_servo": {
+                  "candidate": "guided",
+                  "reference": "servo",
+                  "n_pairs": 60,
+                  "win": 1,
+                  "loss": 2,
+                  "tie": 57,
+                  "both_success": 57,
+                  "both_failure": 0,
+                  "delta_pp": -1.6666666666666667,
+                  "ci95_pp": [
+                    -10.0,
+                    5.0
+                  ],
+                  "task_net": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    -2,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "delta_total_queries": 3,
+                  "delta_total_steps": 10,
+                  "delta_mean_queries": 0.049999999999998934,
+                  "delta_mean_steps": 0.1666666666666572
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "stability": {
+    "comparison": "guided_minus_heuristic",
+    "passed": true,
+    "checks": {
+      "strict_gain_each_condition": true,
+      "nonnegative_each_condition_seed": true,
+      "strict_gain_each_equal_block_seed": true,
+      "positive_equal_ci95_lower": true
+    },
+    "condition_net": {
+      "final": 14,
+      "stress": 17
+    },
+    "condition_seed_net": {
+      "final/42": 7,
+      "final/137": 7,
+      "stress/42": 5,
+      "stress/137": 12
+    },
+    "equal_block_seed_net": {
+      "A/42": 9,
+      "A/137": 11,
+      "B/42": 3,
+      "B/137": 8
+    },
+    "equal_ci95_lower_pp": 7.083333333333333
+  }
+}

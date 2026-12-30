@@ -1,0 +1,124 @@
+{
+  "base": {
+    "repo": "lerobot/smolvla_base",
+    "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "files": {
+      "config.json": {
+        "size": 2299,
+        "git_sha1": "36d4d51c1b01be11b2c7a074ab34bf5ee6db9021"
+      },
+      "model.safetensors": {
+        "size": 906712520,
+        "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb"
+      },
+      "policy_postprocessor.json": {
+        "size": 660,
+        "git_sha1": "6f8997e5be18c67bad9377dd2cd9622ba38b5ae3"
+      },
+      "policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+        "size": 640,
+        "sha256": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8"
+      },
+      "policy_preprocessor.json": {
+        "size": 1872,
+        "git_sha1": "4df8f7cbce54095074f9cf31b663e5af5c006f85"
+      },
+      "policy_preprocessor_step_5_normalizer_processor.safetensors": {
+        "size": 640,
+        "sha256": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8"
+      }
+    }
+  },
+  "vlm": {
+    "repo": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+    "files": {
+      "added_tokens.json": {
+        "size": 4739,
+        "git_sha1": "71dc811700b6aa9274d3697ee7d4fb2d5375e766"
+      },
+      "chat_template.json": {
+        "size": 517,
+        "git_sha1": "98b2b9d2f85a5c6c6b6c70ecf74e41d4b7d5d849"
+      },
+      "config.json": {
+        "size": 3767,
+        "git_sha1": "2463e842695989a207176fdb249327a494b05cfb"
+      },
+      "generation_config.json": {
+        "size": 136,
+        "git_sha1": "eace9aa6d392fd94dbe0c90825074c53fd7ecd4a"
+      },
+      "merges.txt": {
+        "size": 466391,
+        "git_sha1": "69503b13f727ba3812b6803e97442a6de05ef5eb"
+      },
+      "preprocessor_config.json": {
+        "size": 599,
+        "git_sha1": "bf7669a38692ad141d333db3be18bd55cb6e2c59"
+      },
+      "processor_config.json": {
+        "size": 67,
+        "git_sha1": "83df8c48da1f41e1a9129a4bc2aba000eb2b529f"
+      },
+      "special_tokens_map.json": {
+        "size": 868,
+        "git_sha1": "2b5aee28d56c0e9d89ff6bc70818fba986a90ca9"
+      },
+      "tokenizer.json": {
+        "size": 3548256,
+        "git_sha1": "a4005d1cf3170a31600a5c96f95768166cbc2b28"
+      },
+      "tokenizer_config.json": {
+        "size": 28713,
+        "git_sha1": "2e2fd27c1e4a3998998b9922d6a6866523b42069"
+      },
+      "vocab.json": {
+        "size": 800662,
+        "git_sha1": "0ad5ecc2035b7031b88afb544ee95e2d49baa484"
+      }
+    }
+  },
+  "butter": {
+    "repo": "Pipe1213/smolvla_obj_t2_n10_s2",
+    "revision": "b57d5070c6f881f3677ffdc268f6108281cd0411",
+    "files": {
+      "config.json": {
+        "size": 2580,
+        "git_sha1": "d4188f796f2ffd6c4bc698f7f1b48a6d6b0cbe86"
+      },
+      "model.safetensors": {
+        "size": 906712552,
+        "sha256": "91bcdffde5be7557870e1bc18d10f9560897082122bae2a6d31d25c8e1e8e832"
+      },
+      "policy_postprocessor.json": {
+        "size": 660,
+        "git_sha1": "0ec8146a07f9b92bc5a3c02e2d6b7d49ba6d26e8"
+      },
+      "policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+        "size": 7700,
+        "sha256": "50ade3ede59c429ef5ddb1226abcd278f91698ccfa4a40374fb9c336b0740871"
+      },
+      "policy_preprocessor.json": {
+        "size": 2077,
+        "git_sha1": "99aa2a0ec12e318019f7f2a05b6d3132220a8f03"
+      },
+      "policy_preprocessor_step_5_normalizer_processor.safetensors": {
+        "size": 7708,
+        "sha256": "b4781ef89f5466cbda6eefd549ec3a57b34171c52496b513a2544d6339e212c6"
+      },
+      "tokenizer/chat_template.jinja": {
+        "size": 403,
+        "git_sha1": "29e5b5e1984a29d63749e1d1029148087dcae130"
+      },
+      "tokenizer/tokenizer.json": {
+        "size": 3548738,
+        "git_sha1": "00cbf053834f4d07d40ef6f4846b581ff0be4704"
+      },
+      "tokenizer/tokenizer_config.json": {
+        "size": 838,
+        "git_sha1": "6f3400b24172a2d590afbd82e2bdf7376d8173c0"
+      }
+    }
+  }
+}

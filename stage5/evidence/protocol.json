@@ -1,0 +1,67 @@
+{
+  "name": "confirm",
+  "purpose": "Compare a learned short-horizon grasp correction against the Stage 4 heuristic. Frozen before confirmation. All 960 trial outcomes retained, no post-hoc subset selection.",
+  "tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "starts": [
+    14,
+    19,
+    27,
+    28,
+    32,
+    35
+  ],
+  "blocks": {
+    "A": [
+      14,
+      27,
+      32
+    ],
+    "B": [
+      19,
+      28,
+      35
+    ]
+  },
+  "seeds": [
+    42,
+    137
+  ],
+  "arms": [
+    "heuristic",
+    "hold",
+    "guided",
+    "servo"
+  ],
+  "splits": [
+    "final",
+    "stress"
+  ],
+  "methods": {
+    "heuristic": "Stage 4 unchanged 10/20 cadence from candidate gripper and measured gap retreat. No intervention.",
+    "hold": "Heuristic with local wait for gripper response after four requested closes without expected narrowing. No pose correction.",
+    "guided": "Same heuristic until policy first proposes closure inside 20 steps at t>=20. Estimate a task-conditioned pose from demonstration templates and initial image. Use a learned local transition to close pose error in three-step feedback blocks, observed-gap latch and short lift, then return to the policy. Bounded to 50 steps including any extra wait.",
+    "servo": "Same as guided with a conventional proportional pose servo in place of the learned local model."
+  },
+  "primary": "guided minus heuristic in simulation. Success always from the same simulator terminal flag within 280 steps. The recovery and any hold count toward the limit. No object ground truth, achieved success, actuator fault flag, init number or future state given to the feedback controller.",
+  "constraints": "Same two fine-tuned SmolVLA checkpoints, n=10 tasks, 6 scheduled initial states per task and each seed, 2 seeds, 2 conditions, 4 arms. Environment seed 1000. Same initial hashes. Common random numbers at matching control times. Seed = checkpoint seed + 1000000*task + 10000*init + elapsed. Memoize only identical policy calls by exact task text, noise seed and observation bytes within a single checkpoint. Count every logical policy call including hits. Fully execute every simulation step in every arm. No claims about wall-clock speed.",
+  "stress": "From first requested close clamp gripper open for exactly 14 steps. Use the identical set of starting scenes as final, the nominal condition. No retuning by condition.",
+  "acceptance": [
+    "More successes with guided than heuristic separately in both nominal and delayed-close conditions.",
+    "No negative success count difference within each condition x training seed.",
+    "Positive net wins in every block x seed averaged equally across the two scenarios.",
+    "Equal-weight mix across conditions has a paired task-cluster bootstrap 95% lower bound strictly above zero (enumerate the empirical distribution of resampling ten whole tasks with replacement)."
+  ],
+  "report": "Report normal and synthetic stress separately. Equal weighting is a robustness test, not a deployment frequency estimate. Report all arms, including guided vs servo and hold, regardless of outcome. Controller superiority and benefit of the learned dynamics over a proportional servo are distinct hypotheses. Other contrasts exploratory. No inference of equivalence from zero measured difference.",
+  "split": "Development uses the first 100 training demonstrations, previous stage 4 rollouts and pilot layouts 34,48. Confirmation starts not used for stage 4 policy evaluations or our pilot. Official finite layouts can overlap training. Both arms use the same restricted catalog. Counts do not represent unseen objects or real robots."
+}

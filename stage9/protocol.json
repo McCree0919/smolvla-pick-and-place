@@ -1,0 +1,34 @@
+{
+  "id": "stage9-place-990901",
+  "run_ids": [
+    "s9a-height-990901",
+    "s9b-release-990901",
+    "s9c-regression-990901"
+  ],
+  "policy_checkpoints": [
+    42,
+    137
+  ],
+  "master_seed": 990901,
+  "layouts_per_task": 16,
+  "delay_first_close_steps": 14,
+  "physical_tasks": [
+    3,
+    6,
+    9,
+    7
+  ],
+  "paired_arm_ids": [
+    "full",
+    "path",
+    "place",
+    "release"
+  ],
+  "data": "Only prior Stage 8 blocked cases for development. Lock before querying any new episode. Same observations, policy, seed, horizon and native predicate. All scans descriptive. No success claim for post-release stability.",
+  "A": "object 0..15 on four target scenes. Path baseline vs adaptive placement Z, fixed grip and XY control, normal release gate relative to the target.",
+  "B": "Same starts and reference, add only a timing change after a qualifying height correction. Compare release vs place and path.",
+  "C": "Disjoint rows 16..31 transfer (5 objects, 10 slots). Rows 32..47 native (10 objects), clean and first-close delay on identical resets. All four arms. Do not pool conditions.",
+  "reuse": "A real closed-loop execution for the first arm in each case. For the next arm, replay its immediate predecessor only if identical requests, actions, feedback boundaries, queries and retries. On the first difference reset and rerun that arm. Preserve all traces and audit decisions and outcomes before scoring.",
+  "placement": "High silhouette, half-gap (6.5,20) mm, XY error <27 mm, hand Z (210,280) mm > original setpoint +50 mm, four consecutive three-step descent blocks each moving <4 mm vertically. Z target = observed Z +48 mm. Same opening window relative to target, 9 open steps.",
+  "timing": "Only after that correction, hold still and keep gripping for three additional 20 Hz steps before the same release gate and opening command. Same episode and query limits."
+}

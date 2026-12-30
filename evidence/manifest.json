@@ -1,0 +1,95 @@
+{
+  "runs": {
+    "s10a-center-101001": {
+      "physical": 192,
+      "reused": 64,
+      "scores": 256,
+      "steps": 33043
+    },
+    "s10b-transit-101001": {
+      "physical": 320,
+      "reused": 192,
+      "scores": 512,
+      "steps": 55608
+    },
+    "s10c-regression-101001": {
+      "physical": 1470,
+      "reused": 3650,
+      "scores": 5120,
+      "steps": 246095
+    },
+    "s8a-height-980801": {
+      "physical": 160,
+      "reused": 96,
+      "scores": 256,
+      "steps": 33103
+    },
+    "s8b-approach-980801": {
+      "physical": 224,
+      "reused": 160,
+      "scores": 384,
+      "steps": 44237
+    },
+    "s9a-height-990901": {
+      "physical": 137,
+      "reused": 119,
+      "scores": 256,
+      "steps": 24614
+    },
+    "s9b-release-990901": {
+      "physical": 146,
+      "reused": 238,
+      "scores": 384,
+      "steps": 26746
+    },
+    "s9c-regression-990901": {
+      "physical": 1450,
+      "reused": 2390,
+      "scores": 3840,
+      "steps": 245650
+    }
+  },
+  "source_sha256": {
+    "runs/stage10/lock.json": "01fa794e91915b12b23d5cb0b8785e64340e9e578d9c0ce2e2f63145e8034576",
+    "runs/stage10/s10a-center-101001/audit.json": "42c9d60b68f8f1131542e3735410f1a53bf35e7eae72778c8bd8f276edb82920",
+    "runs/stage10/s10a-center-101001/object/rows.csv": "b41a96ca771b4f4c3c6184a75c37f0e7b62a32019edf37e68cc169dcb0179d29",
+    "runs/stage10/s10a-center-101001/object/summary.json": "3860d86b8536d15a799ec23bd122c50735ee9f719262a96a701e9b8073bd5946",
+    "runs/stage10/s10a-center-101001/summary.json": "2431e04fdcde9ecb7ad3efb4484943919cfe691ef4fcd25961a9faee2e42dceb",
+    "runs/stage10/s10b-transit-101001/audit.json": "5ab5614114d6e72c45ed1f71cfac23fd81f6549877674ac5bd0bda5d3b2d0e7e",
+    "runs/stage10/s10b-transit-101001/object/rows.csv": "3dd23a45398f84e0431e5a2269d6a01f73b78aae30eb81522b30a44e3f60a24b",
+    "runs/stage10/s10b-transit-101001/object/summary.json": "fffebcbaacb1ebe9933593517c5dcf267749380a5209b6b402b07e02ad269c15",
+    "runs/stage10/s10b-transit-101001/summary.json": "aceabcc77e5c6fe75d51aca49a71f021ea6bf5ec852a1a4dccb3737137d17657",
+    "runs/stage10/s10c-regression-101001/audit.json": "6939af63c38139b5e70f2599722148e07cee0f60e32dbcdd9e3eade71525f05a",
+    "runs/stage10/s10c-regression-101001/clean/rows.csv": "e4dc9a624ed64272b5126425a828a2d490a87a2d781e3dd707c4bd2959d64b67",
+    "runs/stage10/s10c-regression-101001/clean/summary.json": "3f84ea08b9494e73e0f24999a7cca9d57392a1c88a87d69cbd6ea1b8cc41c406",
+    "runs/stage10/s10c-regression-101001/delay/rows.csv": "0f728344dd91b3062fa38487d9aed6f5833677a7b8bf24ff062f78ecd1458a7a",
+    "runs/stage10/s10c-regression-101001/delay/summary.json": "3091d555da0b7ecc1a33b4a8381228e06b5a8dfbff02f932863f12b95c07415b",
+    "runs/stage10/s10c-regression-101001/object/rows.csv": "956d1836778f95d156d692a3c1332e381fd76325a107e6a9466bdd07e3b8041e",
+    "runs/stage10/s10c-regression-101001/object/summary.json": "70785c814d4292f8e7a7c8d2a21bdbb490ad36fd26c37bd768b052ea88a30e90",
+    "runs/stage10/s10c-regression-101001/summary.json": "9d3b21fbc9b6fd4c8e6936c0e5e528649fbb4e00fd3747a75ecb7a8d3b6b5b6c",
+    "runs/stage8/lock.json": "804ee116861bb71a4be06576135bdb18bae37ecf1b723570b248f722476b7752",
+    "runs/stage8/s8a-height-980801/audit.json": "fc088c479a942fe2a172eb0504aee6cd823f172f4105feeb6282ee8762a4e959",
+    "runs/stage8/s8a-height-980801/rows.csv": "f5df0b263a9c00cb32c6fa6b0949931a4f18de2e8bbbfba58d051de9ac059147",
+    "runs/stage8/s8a-height-980801/summary.json": "94a42d0a6aa66b95e44ab988a80b420a23242f4fa8d743585d592dc8e02ea41c",
+    "runs/stage8/s8b-approach-980801/audit.json": "88dd7d216545d350b09e6bc916fcaa9105b8e9a50028ef81b12098467ceb2d30",
+    "runs/stage8/s8b-approach-980801/rows.csv": "bfe9e98003c8eda87b917c3e409123c96b1f4afd653c6f5715dc8880dda52dc5",
+    "runs/stage8/s8b-approach-980801/summary.json": "a0b827edc2d8bddddec801b4f85a2bf3fa0f4e2601fbaeeeb46ac0a693deb47d",
+    "runs/stage9/lock.json": "921f9aadcc4a56b0cc2d681420fe51fd8391d1424a205e2c5998409ba6af31ad",
+    "runs/stage9/s9a-height-990901/audit.json": "cf59b034cfcf691db6120fc0497e6da72a04d249ccf2d1367781cd695c6131e3",
+    "runs/stage9/s9a-height-990901/object/rows.csv": "5bbe7b635a433bcfdf11343d5de44c13a4157801df7192e2b75abe41d7b5f6fc",
+    "runs/stage9/s9a-height-990901/object/summary.json": "5a55d360e1b87aca52c046d844246f679b2604ec4db7e450090761649882a5d3",
+    "runs/stage9/s9a-height-990901/summary.json": "0d8d47ed3c5af4f588e683060b7c525da498f3665526d91dd1920b7467cf99e8",
+    "runs/stage9/s9b-release-990901/audit.json": "2104dcc78adfe69efb1256eff6f8cac632d4861f547da8e166fa687ae3035378",
+    "runs/stage9/s9b-release-990901/object/rows.csv": "cf420b0356f8450eb6c47f98f63ad81b86347bc9e582aee6c22b04e817b0ff2b",
+    "runs/stage9/s9b-release-990901/object/summary.json": "f7ca44393f21b06809fa3ec59a7b9689e91f6b97c69cdbe96c6289fab745f1ed",
+    "runs/stage9/s9b-release-990901/summary.json": "6996ce171db84b487a6741d0dca0f33b232c77c5afe55a98c4288b520441bd00",
+    "runs/stage9/s9c-regression-990901/audit.json": "928e959c0cc8cec92241f8e3474cb43b3299f330e5e75cb8ba16aebe53617805",
+    "runs/stage9/s9c-regression-990901/clean/rows.csv": "35b3117398bd7b747720cefc3911db62c909995a5eb0baecf6c206318bf04004",
+    "runs/stage9/s9c-regression-990901/clean/summary.json": "b8c623cbd8c9a7f0d840d3b072933b232c327b5026ffea3566f0d6a491d06ed3",
+    "runs/stage9/s9c-regression-990901/delay/rows.csv": "a519994324c3f70e76c63acae261aa6929d52d7268658c05355f78546ccdc1be",
+    "runs/stage9/s9c-regression-990901/delay/summary.json": "ec4f20319bbb2de14127b70c8495a2943b6027c30c5eedcaed2906c3baa1b061",
+    "runs/stage9/s9c-regression-990901/object/rows.csv": "cd9e6e738f5a296a33d0e711fa3a522f928c918724271ebcf86a0fcd3e1e46a2",
+    "runs/stage9/s9c-regression-990901/object/summary.json": "9e808a54056bf67f53eafd908e776357fd285aa256dae6161707b2dd86f459df",
+    "runs/stage9/s9c-regression-990901/summary.json": "32caf60cebf5bfcf7ca94524caac1eaf2d2560e239bfef998b2918cd185b2cdb"
+  }
+}

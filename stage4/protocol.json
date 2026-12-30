@@ -1,0 +1,63 @@
+{
+  "study": "SmolVLA on LIBERO-Object. Freeze after development on start 8. No task exclusion, scoring after both paired seeds.",
+  "tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "seeds": [
+    42,
+    137
+  ],
+  "arms": [
+    "fixed10",
+    "fixed30",
+    "heuristic",
+    "adaptive",
+    "recovery",
+    "full"
+  ],
+  "reference": "fixed10",
+  "primary": "full",
+  "variants": {
+    "final": {
+      "starts": [
+        34,
+        36,
+        48
+      ],
+      "stress": false
+    },
+    "stress": {
+      "starts": [
+        49
+      ],
+      "stress": true
+    }
+  },
+  "goals": [
+    "Primary change in paired task success, full minus fixed10, on nominal starts.",
+    "Secondary query count per episode, including timeouts. On the fault split measure rescue at fixed budget.",
+    "Ablations and other contrasts are exploratory. Report negative results. No success-conditioned selection."
+  ],
+  "conditions": "All policies from lerobot/smolvla_base with the same 100 demos. Matched checkpoint seed and query-noise seed. Same observations, 10 settling steps, 280 control steps including any retreat. No reset or privileged target information. MuJoCo seed 1000. No claim of unseen placements.",
+  "noise": "seed + 1000000*task + 10000*init + elapsed",
+  "stress_fault": "Replace gripper with -1 for 14 steps from the first requested +1. Applied once to all controllers separately. Policy observes physical state only. Keep every trial regardless of net perturbation.",
+  "methods": {
+    "fixed10": "Execute 10/50 actions per query",
+    "fixed30": "Execute 30/50",
+    "heuristic": "10/20 gripper-command heuristic with measured empty aperture retreat",
+    "adaptive": "Latent model schedules 10/20/30 without recovery",
+    "recovery": "Fixed 10 with model-confirmed retreat",
+    "full": "Latent model schedules stable carry and checks aperture prediction residual or persistent empty-close forecast for a single retreat"
+  },
+  "development": "Prototypes used init 8. Train replays 0,1,2 and 4,5; dynamics diagnostics 3,6. Test starts not used for hyperparameter selection. The fixed set is small and not a benchmark-wide estimate.",
+  "report": "Exact paired McNemar descriptive only; repeated seeds and starts are not independent. Bootstrap paired task-level mean changes over the ten tasks. No pooling the stress split with the primary split."
+}

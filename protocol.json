@@ -1,0 +1,48 @@
+{
+  "task": 6,
+  "suite": "libero_object",
+  "instruction": "pick up the butter and place it in the basket",
+  "development": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "evaluation": [
+    7,
+    8,
+    9,
+    12,
+    13,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    30,
+    33,
+    37,
+    41,
+    42,
+    44,
+    45
+  ],
+  "seed": 1000,
+  "max_steps": 280,
+  "settling_steps": 10,
+  "flow_steps": 10,
+  "chunk_length": 50,
+  "arms": {
+    "chunk50": 50,
+    "replan10": 10
+  },
+  "selection": "Choose the locally trained checkpoint on development only. Use identical weights across both arms. No selection by evaluation outcomes. Official fixed starts are not certified unseen training layouts. Before any policy rollouts, replace the provisional consecutive IDs by the first 20 starts excluding development and the two closest initial camera views per train/validation demo. This heuristic does not guarantee novel layouts.",
+  "noise": "One torch CUDA generator per query, manual_seed = seed + 10000 * init + elapsed control steps. Same noise at common query times.",
+  "actions": "7 raw normalized controller commands after undoing dataset standardization. Clamp to [-1,1]. Binarize gripper sign (+1 close).",
+  "success": "Environment check_success() within 280 control steps after 10 settling steps; no excluded failures. Paired difference (replan10 minus chunk50), exact McNemar and paired bootstrap.",
+  "data": "10 episodes for fitting; 5 disjoint episodes for offline diagnostics only. State/action normalization from global statistics including other tasks and validation."
+}

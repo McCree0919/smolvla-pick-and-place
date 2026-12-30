@@ -1,0 +1,46 @@
+# Preserve the exact source bytes referenced by both frozen experiment manifests.
+/data/stats.json -text
+/inference.py -text
+/policy.py -text
+/sim/client.py -text
+/sim/multi_client.py -text
+/sim/multi_worker.py -text
+/sim/worker.py -text
+/stage4/common.py -text
+/stage4/control.py -text
+/stage4/experiment.py -text
+/stage4/fit.py -text
+/stage4/guard.py -text
+/stage4/holdout.json -text
+/stage4/observations.py -text
+/stage4/predict.py -text
+/stage4/protocol.json -text
+/stage4/rollout.py -text
+/stage4/world.py -text
+/stage4/evidence/** -text
+/stage5/*.py -text
+/stage5/protocol.json -text
+/stage5/evidence/** -text
+/stage6/*.py -text
+/stage6/*.json -text
+/stage6/evidence/** -text
+/stage4/audit.py -text
+/stage6b/*.py -text
+/stage6b/*.json -text
+/stage6b/evidence/** -text
+/stage6c/*.py -text
+/stage6c/*.json -text
+/stage6c/evidence/** -text
+/stage7/** -text
+/stage7b/** -text
+/stage7c/** -text
+
+# Keep the archived controller sources and verification tables byte-identical.
+/run.ps1 -text
+/stage8/** -text
+/stage9/** -text
+/stage10/** -text
+/evidence/** -text
+/docs/media/*.mp4 binary
+/docs/media/*.jpg binary
+/docs/media/*.png binary

@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "data/multi/t0_train.npz": "34ae95db26cb4f01c8e28c26a2672eb67e4d81df3e392abf8cf1801eb66e603f",
+    "data/multi/t1_train.npz": "d5bfba0f9627a3e19750ca203926ac7ace74cba34bfec2eef966b7bb619bcce7",
+    "data/multi/t2_train.npz": "bff118d1f436636c8fd60be57fd5773be6b4e3ef61dfa2f2379c996161cdf29a",
+    "data/multi/t3_train.npz": "a9c6a46dd4f3c303c7afda49a79d07711167909c91b68bfa599401bc07e0b2e1",
+    "data/multi/t4_train.npz": "75a1e05757ea615580087d72d0c9688145d7bfd046dd74ab0959a8ce6a851922",
+    "data/multi/t5_train.npz": "98939fc518b466d19e1874e09c4efd435d1e2c18211eef806acbc402c4b3c736",
+    "data/multi/t6_train.npz": "91dd7c837268eb384fd2d98a26d37f6210dcaa81e8cb725d8dc6aa45f7591a90",
+    "data/multi/t7_train.npz": "72db08ed69c177c8e48bbae7ee6f593839406c00899148a3b2bf61b15163f066",
+    "data/multi/t8_train.npz": "9ec044a008344f50477d26fe6d5d9de75df0c8986ee05ca114746fad61b4932c",
+    "data/multi/t9_train.npz": "ec75ad9595eb0fb297d6013f42f6a52ddc80aabc7312cfb1f24ea1547d485d7d",
+    "data/multi/t0_val.npz": "20c9646092a48bf8db9c954fbd277a7db8b8dc3626a6c496d35de1a90df4fa51",
+    "data/multi/t1_val.npz": "b4053a280c2eab0523738e6877c9c5610fc2fe53cc6c46bae284f3fcfe1ffcbb",
+    "data/multi/t2_val.npz": "114a1d13f50100da336f0c1938f997c064977e465d795e706efb72df771f1de4",
+    "data/multi/t3_val.npz": "8ca695df294ea8528b1f9560057031cba20b7683875528dfd6cfe9bcd0b407c4",
+    "data/multi/t4_val.npz": "167da2d8ad0c807272cefaf20034fcccefd697f6220010e68e2a427dac1bff9d",
+    "data/multi/t5_val.npz": "337bcfd4112e09924cb241638d0869968699aadb630d0f559553f902eafbe94b",
+    "data/multi/t6_val.npz": "990b91689c9b199bec723d0080a205cb9327762f4d50d6abb391cba7cc19aab5",
+    "data/multi/t7_val.npz": "8a202f9c0bd83f16dc7989f3d3ee02dee5008e238c6580374d55568428f97dc5",
+    "data/multi/t8_val.npz": "9e6664c0770f61f370065392cbda6d070d45b180b4a957033dc7ecf81efdf92b",
+    "data/multi/t9_val.npz": "6922ff2042c5ca69725dd0ca49ce388221c4baa222bdc57ed5e8db07b38cee3c"
+  },
+  "metrics": {
+    "train": {
+      "n": 4995,
+      "mm": 1.4777899754593111,
+      "persistence": 24.35580951701416,
+      "shuffled": 12.81857143224553
+    },
+    "val": {
+      "n": 1004,
+      "mm": 1.4579388616890288,
+      "persistence": 24.597720172560987,
+      "shuffled": 13.572832740799589
+    }
+  },
+  "sha256": "d33245ece16366db57e785992a58a6c8ad04e299a21b122b4eff3c4f01d509c4"
+}

@@ -1,0 +1,30 @@
+{
+  "policies": {
+    "42": {
+      "path": "runs/stage4/multi/s42/step-3000/model.safetensors",
+      "sha256": "a9d8b0a8f8d667f285eed81201f5183eb2cb72356e7a5baaa9bd2e93b29e7b77"
+    },
+    "137": {
+      "path": "runs/stage4/multi/s137/step-3000/model.safetensors",
+      "sha256": "fcc4e71d4103fa112413389e727884bacc77bc83002b06e756345f8ea529d619"
+    }
+  },
+  "seed": 137,
+  "checks": [
+    {
+      "task": 0,
+      "seconds": 0.05199239996727556,
+      "max_abs": 0.0
+    },
+    {
+      "task": 6,
+      "seconds": 0.040795299981255084,
+      "max_abs": 0.0
+    },
+    {
+      "task": 9,
+      "seconds": 0.0415946000139229,
+      "max_abs": 0.0
+    }
+  ]
+}

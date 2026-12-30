@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "candidate_sha256": "0ac51479eb3e08e95565f97ac5ce24b9e6229330c7089686979caef16b2a6042",
+  "rollouts_sha256": {
+    "final": "7f3beda4ba1696c9323408d8a9d20b03e562175dd83a567157a0defd2754c222",
+    "stress": "48d6ad6d83d7d55d9e348b0469d6bc5d73775e08ca121a6e214219d98034b19d"
+  },
+  "distinct_simulations": 1535,
+  "unique_steps": 240144,
+  "reused": 2065,
+  "logical_trials": 3600,
+  "options": {
+    "servo": {
+      "0": 720
+    },
+    "fixed": {
+      "2": 720
+    },
+    "prior": {
+      "1": 720
+    },
+    "grasp": {
+      "1": 660,
+      "3": 24,
+      "2": 16,
+      "0": 20
+    },
+    "wam": {
+      "1": 660,
+      "3": 24,
+      "2": 16,
+      "0": 20
+    }
+  },
+  "motions": {
+    "servo": {
+      "inactive": 720
+    },
+    "fixed": {
+      "2": 703,
+      "inactive": 17
+    },
+    "prior": {
+      "0": 699,
+      "inactive": 21
+    },
+    "grasp": {
+      "0": 703,
+      "inactive": 17
+    },
+    "wam": {
+      "0": 661,
+      "inactive": 17,
+      "1": 35,
+      "2": 6,
+      "3": 1
+    }
+  },
+  "matched_prefixes": 2880,
+  "forecasts": 720,
+  "cases": 720
+}

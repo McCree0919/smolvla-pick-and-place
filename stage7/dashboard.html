@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; base-uri 'none'; form-action 'none'">
+<title>机械臂抓取与搬运 · SmolVLA 第七阶段第一轮</title>
+<style>
+:root{--ink:#172e39;--dim:#4d6570;--sea:#067261;--ochre:#a74825;--paper:#f5f6f1;--rule:#d4ddd9;--pale:#e6f3ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1100px,92%);margin:auto}header{background:#112e38;color:#f8fffd;padding:34px 0 38px}
+.tag{letter-spacing:.06em;font-weight:650;font-size:14px;color:#85e0c7;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;line-height:1.2;margin:26px 0 12px}
+h2{font-size:clamp(22px,2.8vw,28px);margin:0 0 7px;line-height:1.4}h3{font-size:18px;margin:24px 0 8px}p{margin:8px 0;color:var(--dim);max-width:92ch}
+header p{color:#c6dae0}header b{color:#8ce8cf}header .bad{color:#ffb395}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0 12px}
+.summary div{border-top:1px solid #506871;padding-top:16px}.summary strong{display:block;line-height:1.5;font-size:clamp(24px,3.45vw,38px);letter-spacing:-.02em}
+.summary span{font-size:14px;color:#cee2e2}.summary strong.gain{color:#8ce8cf}.lead{font-size:18px}
+nav,.filters,.actions,.pages{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav{padding:18px 0 8px;gap:20px}a{color:var(--sea);text-underline-offset:4px}
+section{padding:30px 0 34px;border-bottom:1px solid var(--rule)}.note{border-left:3px solid var(--sea);padding:10px 14px;background:var(--pale);margin:16px 0;color:var(--ink);max-width:none}
+.small,summary,small{font-size:14px;color:var(--dim)}.meta{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+button,select{font:inherit;font-size:15px;color:var(--ink);border:1px solid #a2b6b4;border-radius:6px;background:#fff;padding:8px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true],.primary{background:#164f53;color:white;border-color:#164f53}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c77217;outline-offset:2px}
+.filters{margin:14px 0;gap:14px}label{font-size:14px}label select{margin-left:6px}summary{cursor:pointer;font-weight:650;color:#164f53}details{margin:14px 0}
+.scroll{overflow-x:auto;border:1px solid var(--rule);background:white;border-radius:9px;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:15px;text-align:right;white-space:nowrap}
+th,td{padding:10px 14px;border-bottom:1px solid #e7ebe8}th{color:#465c68;font-size:14px;background:#eef2ee;font-weight:600}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}tr.highlight td{background:var(--pale);font-weight:650}tr:hover td{background:#f6f8fa}
+td.text{text-align:left;white-space:normal;min-width:220px;font-size:14px;color:var(--dim)}.gain{color:var(--sea)}.bad{color:var(--ochre)}
+.gates{display:grid;grid-template-columns:repeat(2,1fr);gap:0 30px;margin:16px 0}.gate{border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;font-size:15px}
+.gate b{white-space:nowrap}.gate small{display:block}.track{display:inline-block;background:#dfe7e3;min-width:120px;width:15vw;max-width:220px;height:10px;border-radius:3px;vertical-align:middle;overflow:hidden;text-align:left}
+.track i{display:block;background:#58838e;height:100%}.highlight .track i{background:var(--sea)}
+.video,video{display:block;max-width:100%;max-height:68vh;margin:16px auto;border-radius:8px}
+code{font-size:13px;overflow-wrap:anywhere}.pages{justify-content:end}.pages span{font-size:14px}.actions{margin:14px 0}
+section:last-of-type{border:0}footer{font-size:14px;color:var(--dim);padding:0 0 35px}
+@media(max-width:720px){.gates{grid-template-columns:1fr}.summary{grid-template-columns:1fr;gap:9px}.summary div{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding-top:8px}.summary span{width:100%}body{font-size:15px}th,td{padding:9px 11px}.filters{gap:8px}.tag{font-size:12px}.lead{font-size:16px}header{padding:22px 0}nav{gap:12px}}
+@media print{body,header{background:white;color:#182e37}header p,.tag,.summary span,.summary strong.gain,header b{color:#182e37}.scroll{overflow:visible}td,th{font-size:10px;padding:4px}nav,video,button,#cases{display:none}.gates,.scroll,h2{break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><div class="tag"><span>SmolVLA　/　第七阶段　·　仅含第一轮独立验证</span><span>LIBERO 仿真　/　单卡 RTX 5080</span></div>
+<h1>完整系统能否稳定超过 42 毫米固定抓取？</h1>
+<p class="lead"><b id="verdict"></b></p>
+<div class="summary" id="summary"></div>
+<p id="priorNote"></p>
+<p>主实验覆盖 10 个任务的 640 个起点。同一起点分别使用两套微调权重，测试正常闭合与延迟闭合，共 2,560 个配对案例。</p>
+</div></header>
+<main><noscript>请在启用脚本的浏览器中打开此离线文件，查看结果和逐例记录。</noscript>
+<nav aria-label="章节"><a href="#proof">主判据</a><a href="#scores">对照与消融</a><a href="#breakdown">逐项比较</a><a href="#cases">案例明细</a><a href="#model">训练与审计</a></nav>
+<section id="proof"><h2>哪些差异能归因于模型？</h2>
+<p>固定组复用第六阶段的 42 毫米接近高度、抬升保护和原投放动作。直接视觉校正组只增加目标平面位移修正。脚本组再加入居中搬运，检验手写轨迹能解释多少收益。</p>
+<p id="attribution" class="note"></p>
+<p>训练集均值先验按各候选在训练集上的平均结果选点和校正搬运。它沿用视觉定位和夹爪反馈，选点与搬运偏移无需根据当前场景重新预测。</p>
+<h3>两项主比较有多稳健？</h3><p id="sensitivity"></p>
+<div id="gates" class="gates"></div>
+<details><summary>判据、显著性水平与不确定性</summary>
+<p>主实验给十项任务等权，两个工况各占一半。历史成绩为 945 / 960（98.4375%），本轮所有配对差值都与本轮同起点对照计算。两套权重和奇偶两组起点均需净胜固定规则，正常与延迟工况均不能退步。</p>
+<p>同时检验完整系统相对固定规则和直接视觉校正的增益。两项均须满足单侧检验水平和区间判据。本轮单侧显著性水平为 0.025，后续每轮新验证减半，各轮合计上限为 0.05。其他比较为描述性分析。</p>
+<p>主检验将同一起点的四个配对结果一起交换方法标签，精确计算至少达到观测净胜数的单侧概率。零假设要求各起点的标签独立可交换，仅成功率相等不足以保证该假设。整项任务一起交换的结果用于敏感性分析。</p>
+<p>95% 区间按十个任务整组重抽，保留同任务内的相关性。枚举得到精确的重抽分位点，十个任务的区间覆盖率仍是近似值。未见物体只有五种资产，不按十个独立类别推断。</p></details>
+</section>
+__VIDEO__
+<section id="scores"><h2>八种方法，同一起点</h2>
+<p>下方三个区域随实验选择同步更新。只有主实验决定统计结论。随机扰动、未见物体与平台放置分别使用另外的起点，每项 320 个配对案例。下表仅作描述，不与主实验合并。</p>
+<div class="scroll"><table aria-label="补充实验成功次数"><thead><tr><th>补充实验</th><th>完整系统</th><th>固定规则</th><th>训练集均值先验</th><th>完整系统对先验净胜</th></tr></thead><tbody id="secondary"></tbody></table></div>
+<p class="small">新物体共五种物理网格，仍提供源场景的位置提示。平台测试用原有物体更换放置目标，首次满足接触与位置条件即结束。</p>
+<div class="actions" id="buttons" aria-label="选择实验"></div>
+<p class="note" id="panelNote" aria-live="polite"></p>
+<div class="scroll"><table aria-label="各组成功与失败"><thead><tr><th>方法</th><th>成功率</th><th>从 0 到 100%</th><th>成功 / 总数</th><th>失败</th><th>动作选择</th></tr></thead><tbody id="scoresBody"></tbody></table></div>
+<h3>配对差值</h3><p class="small">第一组减第二组。胜、负仅计算两组结果不同的案例。差值和区间单位为百分点。两列单侧概率分别按起点和任务交换标签。</p>
+<div class="scroll"><table aria-label="配对差值"><thead><tr><th>比较</th><th>胜 / 负 / 平</th><th>净胜</th><th>差值</th><th>95% 区间</th><th>起点检验</th><th>任务检验</th><th>用途</th></tr></thead><tbody id="paired"></tbody></table></div>
+</section>
+<section id="breakdown"><h2 id="groupTitle">逐项比较</h2>
+<div class="filters"><label>完整系统对比<select id="against"></select></label>
+<label>权重种子<select id="seed"><option value="all">两套权重</option><option>42</option><option>137</option></select></label></div>
+<p id="split" class="small"></p>
+<div class="scroll"><table aria-label="逐项比较"><thead><tr><th id="groupLabel">任务</th><th>完整系统</th><th id="baselineLabel">对照组</th><th>胜 / 负 / 平</th><th>净胜</th><th>差值（百分点）</th></tr></thead><tbody id="groups"></tbody></table></div>
+<p class="small" id="groupNote"></p></section>
+<section id="cases"><div class="meta"><h2>逐例复核</h2><button class="primary" id="download">导出全部计分记录（CSV）</button></div>
+<p>每行对应同一场景、起点、工况和权重下的八种方法。场景和起点编号从零开始。下载包含第一轮全部确认案例，忽略筛选条件。</p>
+<div class="filters"><label>目标物体<select id="object"></select></label>
+<label>配对结果<select id="outcome"><option value="all">全部</option><option value="win">仅完整系统成功</option><option value="loss">仅对照成功</option><option value="miss">完整系统失败</option><option value="diff">两组不同</option></select></label></div>
+<div class="scroll"><table aria-label="配对明细"><thead id="caseHead"></thead><tbody id="caseRows"></tbody></table></div>
+<div class="pages"><span id="page" aria-live="polite"></span><button id="prev">上一页</button><button id="next">下一页</button></div></section>
+<section id="model"><h2>从动作预测到闭环控制</h2>
+<p>在开发集恢复同一抓取前状态，比较九个抓取候选。视觉定位回退时，部分候选可能重合。世界模型根据相机估计、本体感知和候选位移，预测闭合、抬升、横移、下放四个阶段的物体相对位置、接触和开度。多模型预测分歧越大，偏离固定抓取的代价越高。搬运阶段根据预测的物体偏移修正落点。</p>
+<p id="training"></p>
+<div class="scroll"><table aria-label="开发验证误差"><thead><tr><th>开发验证集</th><th>完整预测</th><th>训练集均值先验</th><th>动作错配</th><th>动作取平均</th></tr></thead><tbody id="errors"></tbody></table></div>
+<p class="small">距离误差只统计横移时仍有支撑的分支。预测误差与任务成功率分别评估。世界模型不读取物体坐标真值、扰动量或延迟标签。初始目标估计仍使用源场景指定的图像区域和位置先验。</p>
+<h3>哪些结论可以复核？</h3><p id="audit"></p>
+<p>所有方法共用 20 赫兹仿真、十步预热和 280 步上限。按仿真器首次成功判定计分，不要求松爪后长时间静置。未见物体指本项目训练与调参未使用的新资产，基础模型的预训练覆盖未知。实验无法直接推断实机表现。</p>
+<details><summary>核对实验指纹</summary><p id="hashes"></p></details>
+</section>
+<footer>SmolVLA 机械臂操作研究　·　仅含第一轮独立验证　·　离线交互报告</footer>
+</main>
+<script>
+"use strict";
+const D=__DATA__;
+const R=D.results,A=R.arms,P=R.primary.comparisons,G=R.gates;
+const names={fixed:"固定规则",direct:"直接视觉校正",script:"居中搬运脚本",prior:"训练集均值先验",grasp:"仅预测抓取",transport:"仅预测搬运",shuffle:"动作错配",full:"完整系统"};
+const method={fixed:"固定抓取，沿用原投放",direct:"用图像位移修正固定抓取",script:"视觉校正后居中搬运，无偏移预测",prior:"沿用视觉定位，按训练均值选点和校正搬运",grasp:"预测抓取位置，沿用原投放",transport:"固定抓取，只预测搬运偏移",shuffle:"将预测与候选动作错开三个位置",full:"预测抓取后果并校正搬运偏移"};
+const labels={primary:"主实验",clean:"正常闭合",delay:"延迟闭合",random:"随机扰动",object:"未见物体",platform:"跨任务平台放置"};
+const notes={primary:"正常和延迟闭合等权合并。主判据要求完整系统同时胜过固定规则与直接视觉校正。",
+clean:"正常闭合，夹爪立即执行指令。单独展示该工况的配对差值。",
+delay:"首次闭合时额外保持张开 14 步，约 0.7 秒。与正常闭合共用起点。",
+random:"目标在半径 32 毫米的圆盘内按面积均匀平移。首次闭合延迟在 0 到 18 步间均匀抽取。控制器看不到设定的扰动参数。",
+object:"五种项目内未见的物理网格各放入两个源场景，基础预训练的覆盖未知。所有方法共用源场景的位置提示和新物体指令。这项测试无法衡量任意位置的开放类别识别。",
+platform:"保留已有十类物体，改为放上直径 160 毫米的平台。需发生实际接触，目标原点不低于平台原点，水平距离小于 30 毫米。首次满足即成功，不检查松爪后的稳定性。"};
+const native=["字母汤罐头","奶油奶酪","沙拉酱","烧烤酱","番茄酱","番茄调味汁","黄油","牛奶","巧克力布丁","橙汁"];
+const mesh={can:"汽水罐",bread:"面包",bottle:"玻璃瓶",lemon:"柠檬",cereal:"麦片盒"};
+const el=id=>document.getElementById(id), txt=(id,x)=>{el(id).textContent=x}, set=(id,x)=>{el(id).innerHTML=x};
+const fmt=n=>n.toLocaleString("zh-CN"), pct=v=>v.toFixed(2)+"%", signed=(v,k=0)=>(v>0?"+":"")+v.toFixed(k);
+const pp=v=>signed(v,2), prob=v=>v<.0001?v.toExponential(3):Number(v.toPrecision(5)).toString();
+const interval=c=>c.ci95_pp?"["+c.ci95_pp.map(pp).join(", ")+"]":"—";
+const style=n=>n===0?"":n>0?"gain":"bad", color=(n,label)=>'<b class="'+style(n)+'">'+label+'</b>';
+const tr=(cells,hilite=false)=>'<tr'+(hilite?' class="highlight"':'')+'>'+cells.map(c=>"<td>"+c+"</td>").join("")+"</tr>";
+const opt=(v,n)=>'<option value="'+v+'">'+n+'</option>';
+const pair=c=>[c.wins,c.losses,c.n-c.wins-c.losses].map(fmt).join(" / ");
+const a=P.full_minus_fixed,d=P.full_minus_direct,s=P.full_minus_script,u=P.full_minus_prior;
+const diff=c=>pp(c.pp)+" 个百分点", nets=c=>c.map(n=>signed(n)).join("、");
+const failed=Object.values(G).filter(v=>!v).length;
+txt("verdict",R.passed?"主实验通过全部预登记判据。完整系统比固定规则高 "+a.pp.toFixed(2)+" 个百分点，比直接视觉校正高 "+d.pp.toFixed(2)+" 个百分点。":"有 "+failed+" 项预登记判据未通过，尚不能确认完整系统稳定且显著领先。");
+el("verdict").className=R.passed?"":"bad";
+function metric(label,value,sub,cls=""){return "<div>"+label+'<strong class="'+cls+'">'+value+"</strong><span>"+sub+"</span></div>"}
+set("summary",metric("完整系统成功率",pct(R.primary.arms.full.pct),fmt(a.success)+" / "+fmt(a.n)+" 次成功")+
+metric("本轮固定规则成功率",pct(R.primary.arms.fixed.pct),fmt(a.base_success)+" / "+fmt(a.n)+" 次成功")+
+metric("配对差值（百分点）",pp(a.pp),"95% 区间 "+interval(a),style(a.pp)));
+function winsText(n){return n===0?"成功次数相同":(n>0?"多成功 ":"少成功 ")+fmt(Math.abs(n))+" 次"}
+function relativeTo(label,c){
+  return "与"+label+"相比，完整系统"+winsText(c.net)+"，差值为 "+diff(c)+"，95% 任务分组区间为 "+interval(c)+" 个百分点。";
+}
+const prior=R.primary.arms.prior,leaders=A.filter(k=>R.primary.arms[k].success===Math.max(...A.map(x=>R.primary.arms[x].success)));
+const priorRank=leaders.includes("prior")?(leaders.length===1?"，为本轮主实验最高值":"，并列本轮主实验最高值"):"";
+txt("priorNote","训练集均值先验成功 "+fmt(prior.success)+" / "+fmt(prior.n)+" 次（"+pct(prior.pct)+"）"+priorRank+"。"+relativeTo("先验",u));
+const crossesZero=c=>c.ci95_pp[0]<=0&&c.ci95_pp[1]>=0;
+txt("attribution",relativeTo("居中搬运脚本",s)+(crossesZero(s)?"这一区间包含零。":"")+
+  "脚本与训练集均值先验均为补充对照。"+
+  (u.net<=0||s.net<=0||crossesZero(s)||crossesZero(u)?"现有证据不足以证明逐场景预测稳定胜过这两种方法。":"两项比较仅用于解释系统差异，不能据此确认预测器的独立显著收益。"));
+function pairedTest(c){
+  return "按起点交换的单侧 p 值为 "+prob(c.p_greater)+"，按整项任务交换为 "+prob(c.p_task)+
+         (c.p_task>R.alpha?"，高于":"，未超过")+"本轮阈值 "+R.alpha+"。";
+}
+const taskCount=sign=>a.task_net.filter(n=>Math.sign(n)===sign).length;
+txt("sensitivity","相对固定规则，"+taskCount(1)+" 项任务净胜、"+taskCount(0)+" 项持平、"+taskCount(-1)+" 项净负。"+pairedTest(a)+
+    "相对直接视觉校正，"+pairedTest(d)+"预登记检验按起点交换，按任务交换只用于敏感性分析。");
+set("secondary",["random","object","platform"].map(k=>{
+  const group=R.panels[k],net=group.comparisons.full_minus_prior.net;
+  return tr([labels[k],...["full","fixed","prior"].map(b=>fmt(group.arms[b].success)+" / "+fmt(group.n)),color(net,signed(net))]);
+}).join(""));
+const checks=[
+["complete_grid","全部方法与案例通过审计",fmt(R.n_scored)+" 条计分记录"],
+["above_historical","成功率严格超过历史门槛",pct(R.primary.arms.full.pct)+" 对 98.4375%"],
+["both_seeds","两套权重均净胜固定规则","种子 42、137 分别净胜 "+nets(a.seed_net)],
+["both_blocks","两组起点均净胜固定规则","偶数、奇数编号分别净胜 "+nets(a.block_net)],
+["both_conditions","两种闭合工况均未退步","正常、延迟分别净胜 "+nets(a.condition_net)],
+["fixed_p","对固定规则的单侧概率 ≤ 0.025",prob(a.p_greater)],
+["fixed_interval","对固定规则的区间下限为正",interval(a)+" 个百分点"],
+["direct_p","对直接视觉校正的单侧概率 ≤ 0.025",prob(d.p_greater)],
+["direct_interval","对直接视觉校正的区间下限为正",interval(d)+" 个百分点"]];
+set("gates",checks.map(([k,title,v])=>'<div class="gate"><div>'+title+"<small>"+v+'</small></div><b class="'+(G[k]?"gain":"bad")+'">'+(G[k]?"通过":"未通过")+"</b></div>").join(""));
+let panel="primary",page=0;
+const grouped=()=>panel==="object"?Object.values(mesh):native;
+const goal=r=>r[0]==="object"?mesh[D.meshes[r[1]]]:native[r[1]];
+const hit=(r,arm)=>(r[4]>>A.indexOf(arm))&1;
+const selected=()=>D.cases.filter(r=>(panel==="primary"?R.conditions.includes(r[0]):r[0]===panel)&&(el("seed").value==="all"||Number(el("seed").value)===r[3]));
+function stats(rows,base){
+  let wins=0,losses=0,full=0,control=0;
+  for(const r of rows){const f=hit(r,"full"),b=hit(r,base);full+=f;control+=b;wins+=+(f>b);losses+=+(f<b)}
+  return {full,control,wins,losses,n:rows.length,net:wins-losses};
+}
+function draw(){
+  for(const key of Object.keys(labels))el("b"+key).setAttribute("aria-pressed",String(panel===key));
+  const group=panel==="primary"?R.primary:R.panels[panel];
+  txt("panelNote",labels[panel]+"　·　每组 "+fmt(group.n)+" 例　"+notes[panel]);
+  set("scoresBody",["full",...A.filter(x=>x!=="full")].map(k=>{
+    const val=group.arms[k];
+    return tr([names[k],pct(val.pct),'<span class="track"><i style="width:'+val.pct+'%"></i></span>',fmt(val.success)+" / "+fmt(val.n),fmt(val.failures),method[k]],k==="full");
+  }).join(""));
+  set("paired",[...A.filter(k=>k!=="full").map(k=>"full_minus_"+k),"direct_minus_fixed"].map(key=>{
+    const c=group.comparisons[key],n=key.split("_minus_").map(x=>names[x]).join(" − ");
+    return tr([n,pair(c),color(c.net,signed(c.net)),color(c.net,pp(c.pp)),interval(c),c.p_greater==null?"—":prob(c.p_greater),c.p_task==null?"—":prob(c.p_task),c.confirmatory?"主判据":"描述"],c.confirmatory);
+  }).join(""));
+  set("object",opt("all","全部")+grouped().map(n=>opt(n,n)).join(""));
+  el("object").value="all";
+  breakdown();
+}
+function breakdown(){
+  const rows=selected(),base=el("against").value,info=stats(rows,base);
+  const special=panel==="object";
+  txt("groupTitle",labels[panel]+"　/　"+(special?"五种新物体":"十个源任务"));
+  txt("groupLabel",special?"物体 · 源场景号":"源场景号 · 物体");
+  txt("baselineLabel",names[base]);
+  txt("split",fmt(info.n)+" 个配对案例　·　完整系统对"+names[base]+"　·　净胜 "+signed(info.net)+" 次　·　差值 "+pp(100*info.net/info.n)+" 个百分点");
+  set("groups",grouped().map((name,t)=>{
+    const sample=rows.filter(r=>goal(r)===name),c=stats(sample,base);
+    const title=special?name+" · "+[...new Set(sample.map(r=>r[1]))].join("、"):t+" · "+name;
+    return tr([title,c.full+" / "+c.n,c.control+" / "+c.n,pair(c),color(c.net,signed(c.net)),pp(100*c.net/c.n)]);
+  }).join(""));
+  txt("groupNote",special?"同一物体的两个源场景合并统计。只按五种资产解读，未计算显著性或置信区间。":"切换权重只更新逐项比较与案例明细。分项结果不参与重新选择模型。");
+  page=0; cases();
+}
+function cases(){
+  const base=el("against").value,obj=el("object").value,mode=el("outcome").value;
+  const records=selected().filter(r=>{
+    const f=hit(r,"full"),b=hit(r,base);
+    return (obj==="all"||goal(r)===obj)&&({all:true,win:f>b,loss:f<b,miss:!f,diff:f!==b}[mode]);
+  });
+  const size=12,last=Math.max(0,Math.ceil(records.length/size)-1);
+  page=Math.max(0,Math.min(last,page));
+  set("caseRows",records.slice(page*size,(page+1)*size).map(r=>tr([labels[r[0]],r[1]+" · "+goal(r),r[2],r[3],...A.map(k=>hit(r,k)?'<span class="gain">成功</span>':'<span class="bad">失败</span>')])).join("")||'<tr><td colspan="12">没有符合条件的案例</td></tr>');
+  txt("page",fmt(records.length)+" 例"+(records.length?"　·　第 "+(page+1)+" / "+(last+1)+" 页":""));
+  el("prev").disabled=!page;el("next").disabled=page===last;
+}
+function download(){
+  const csv=["panel,task,init,seed,arm,success"];
+  for(const r of D.cases)for(const arm of A)csv.push([...r.slice(0,4),arm,hit(r,arm)].join(","));
+  const url=URL.createObjectURL(new Blob([csv.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="SmolVLA_Stage7.csv";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+set("buttons",Object.keys(labels).map(key=>'<button id="b'+key+'">'+labels[key]+"</button>").join(""));
+for(const key of Object.keys(labels))el("b"+key).onclick=()=>{panel=key;draw()};
+set("against",A.filter(k=>k!=="full").map(k=>opt(k,names[k])).join(""));
+el("against").value="fixed";el("seed").value=el("outcome").value="all";
+for(const k of ["against","seed"])el(k).onchange=breakdown;
+for(const k of ["object","outcome"])el(k).onchange=()=>{page=0;cases()};
+el("prev").onclick=()=>{page--;cases()};el("next").onclick=()=>{page++;cases()};
+el("download").onclick=download;
+set("caseHead","<tr>"+["工况","场景与目标","起点","种子",...A.map(a=>names[a])].map(t=>"<th>"+t+"</th>").join("")+"</tr>");
+const F=D.fit,Q=D.audit;
+txt("training","开发数据有 "+F.train+" 个训练前缀、"+F.validation+" 个留出验证前缀，另有 "+F.skips+" 个起点没有可用的闭合动作。"+F.ensemble+" 个网络共 "+fmt(F.parameters)+" 个可训练参数，训练 "+fmt(F.updates)+" 步。独立确认不计入这些数据。");
+set("errors",tr(["持物位置误差（毫米）",...F.errors.map(v=>v.toFixed(2))]));
+txt("audit","共 "+fmt(Q.cases)+" 个配对案例、"+fmt(Q.scored)+" 条计分记录。实际执行 "+fmt(Q.physical)+" 次闭环仿真、"+fmt(Q.steps)+" 个控制步，核对 "+fmt(Q.unique_queries)+" 个不同的策略查询。另有 "+fmt(Q.reuse)+" 条记录复用已验证轨迹。只有控制指令、执行动作、查询和反馈边界一致时才允许复用。");
+set("hashes",[["实验协议",R.protocol_sha256],["冻结清单",D.lock],["模型权重",D.model]].map(([k,h])=>k+"<br><code>"+h+"</code>").join("<br>"));
+draw();
+</script></body></html>

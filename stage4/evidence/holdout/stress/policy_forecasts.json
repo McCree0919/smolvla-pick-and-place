@@ -1,0 +1,17 @@
+{
+  "arm": "adaptive",
+  "horizon": 10,
+  "episodes": 40,
+  "n": 559,
+  "short_terminal_windows": 23,
+  "changed_by_fault": 83,
+  "position_mm": 13.427990611723166,
+  "persistence_mm": 61.96944767257527,
+  "gap_mae_mm": 2.54458880614471,
+  "persistence_gap_mm": 3.879404659535026,
+  "empty_tp": 29,
+  "empty_fp": 6,
+  "empty_fn": 25,
+  "empty_tn": 499,
+  "empty_brier": 0.04877076196766191
+}

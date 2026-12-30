@@ -1,0 +1,70 @@
+{
+  "name": "challenge",
+  "tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "starts": [
+    10,
+    11,
+    15,
+    16,
+    25,
+    29,
+    31,
+    39,
+    43,
+    46
+  ],
+  "seeds": [
+    42,
+    137
+  ],
+  "blocks": {
+    "A": [
+      10,
+      15,
+      25,
+      31,
+      43
+    ],
+    "B": [
+      11,
+      16,
+      29,
+      39,
+      46
+    ]
+  },
+  "splits": [
+    "final",
+    "stress"
+  ],
+  "arms": [
+    "servo",
+    "fixed",
+    "prior",
+    "wam"
+  ],
+  "primary": "wam",
+  "reference": "servo",
+  "ablation": "fixed",
+  "reference_code": "4283232 stage5.control.Control('servo') unchanged; identical target weights and SmolVLA checkpoints, seed=checkpoint+task*1000000+init*10000+t. Same 280 steps and 50-step block cap. One forced-open window of 14 steps from first close only in stress.",
+  "design": "10 starts unused by previous policy evaluations. The upstream demonstrator dataset may overlap these layouts. No training branches from confirmation starts. Run frozen reference behind a blind log during development, finalize model/configuration before opening outcomes. Analyze all 400 matched cases. All controllers receive the same policy, task, images and proprioception, no simulator labels or fault information. Fixed uses a hand-selected robust option. Prior removes observation conditioning from ranking. WAM uses an observation and action conditioned outcome model. Exact trajectories may be shared only if actions and observations are identical under deterministic replay, audit all 4 decisions.",
+  "acceptance": [
+    "Strictly above 97.5% across both conditions weighted equally",
+    "Strictly positive net gain over paired servo for each checkpoint seed pooled across starts and conditions",
+    "Strictly positive net gain over paired servo for each block pooled across seeds and conditions",
+    "At least as many successes as servo in each condition",
+    "Paired task cluster percentile bootstrap 95% lower bound above zero vs servo. Report fixed and prior separately. Attribute learning advantage only where supported by paired evidence."
+  ],
+  "limits": "Success is simulator terminal success. Report honest nulls and retain all trials. Exclude development data and any troubleshooting retries of execution failures before scoring. No early selection of a checkpoint on confirmation cases."
+}
